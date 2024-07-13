@@ -18,7 +18,14 @@ public class IndexServlet extends HttpServlet
     {
         request.setCharacterEncoding("UTF-8");
 
-        request.getRequestDispatcher("/pages/index.jsp").forward(request, response);
+        if (request.getSession().getAttribute("user") == null)
+        {
+            request.getRequestDispatcher("/login.jsp").forward(request, response);
+        }
+        else
+        {
+            request.getRequestDispatcher("/pages/index.jsp").forward(request, response);
+        }
     }
 
     @Override
