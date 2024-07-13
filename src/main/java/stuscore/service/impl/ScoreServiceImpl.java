@@ -6,43 +6,38 @@ import stuscore.entity.Score;
 import stuscore.service.ScoreService;
 
 /**
- * @Description: 学生成绩业务层实现类
+ * 学生成绩业务层实现类
  */
 public class ScoreServiceImpl implements ScoreService
 {
-
-    private ScoreDao scoreDao = new ScoreDaoImpl();
+    private final ScoreDao scoreDao = new ScoreDaoImpl();
 
     @Override
     public void add(Score score)
     {
-
         scoreDao.add(score);
     }
 
     @Override
     public void update(Score score)
     {
-
         scoreDao.update(score);
     }
 
     @Override
     public void delete(Score score)
     {
-
         scoreDao.delete(score);
     }
 
     @Override
     public void editScore(String[] sIds, String[] scores, int eId)
     {
-
         for (int i = 0; i < sIds.length; i++)
         {
             // DEBUG 修复不能清空成绩的bug
-            int sId = Integer.valueOf(sIds[i]);
-            double score = Double.valueOf(scores[i]);
+            int sId = Integer.parseInt(sIds[i]);
+            double score = Double.parseDouble(scores[i]);
             int flag = 0;
             if (scores[i] == null || scores[i].equals(""))
             {
@@ -53,7 +48,6 @@ public class ScoreServiceImpl implements ScoreService
 
             if (temp == null)
             {
-
                 temp = new Score();
                 temp.setEid(eId);
                 temp.setSid(sId);
@@ -78,17 +72,12 @@ public class ScoreServiceImpl implements ScoreService
     @Override
     public Score getScore(int sId, int eId)
     {
-
-        Score score = scoreDao.qryScore(sId, eId);
-
-        return score;
+        return scoreDao.qryScore(sId, eId);
     }
 
     @Override
     public Score getOne(int id)
     {
-
         return null;
     }
-
 }

@@ -22,15 +22,15 @@ import java.util.Map;
 @WebServlet("/exam")
 public class ExamServlet extends HttpServlet
 {
-    private ExamServiceImpl examService = new ExamServiceImpl();
+    private final ExamServiceImpl examService = new ExamServiceImpl();
 
-    private ETypeServiceImpl eTypeService = new ETypeServiceImpl();
+    private final ETypeServiceImpl eTypeService = new ETypeServiceImpl();
 
-    private EProjectServiceImpl eProjectService = new EProjectServiceImpl();
+    private final EProjectServiceImpl eProjectService = new EProjectServiceImpl();
 
-    private GradeServiceImpl gradeService = new GradeServiceImpl();
+    private final GradeServiceImpl gradeService = new GradeServiceImpl();
 
-    private StudentServiceImpl studentService = new StudentServiceImpl();
+    private final StudentServiceImpl studentService = new StudentServiceImpl();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
@@ -39,33 +39,29 @@ public class ExamServlet extends HttpServlet
 
         String action = request.getParameter("action");
 
-        if (action.equals("page"))
+        switch (action)
         {
-            pageInfo(request, response);
-        }
-        else if (action.equals("add"))
-        {
-            addInfo(request, response);
-        }
-        else if (action.equals("upd"))
-        {
-            updInfo(request, response);
-        }
-        else if (action.equals("del"))
-        {
-            delInfo(request, response);
-        }
-        else if (action.equals("addView"))
-        {
-            openAddView(request, response);
-        }
-        else if (action.equals("updView"))
-        {
-            openUpdView(request, response);
-        }
-        else if (action.equals("scoreView"))
-        {
-            openScoreView(request, response);
+            case "page":
+                pageInfo(request, response);
+                break;
+            case "add":
+                addInfo(request, response);
+                break;
+            case "upd":
+                updInfo(request, response);
+                break;
+            case "del":
+                delInfo(request, response);
+                break;
+            case "addView":
+                openAddView(request, response);
+                break;
+            case "updView":
+                openUpdView(request, response);
+                break;
+            case "scoreView":
+                openScoreView(request, response);
+                break;
         }
     }
 
@@ -77,20 +73,15 @@ public class ExamServlet extends HttpServlet
 
     /**
      * 添加考试信息
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
-    public void addInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
+    public void addInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
         String name = request.getParameter("name");
         String intro = request.getParameter("intro");
         String eTime = request.getParameter("eTime");
-        int epId = Integer.valueOf(request.getParameter("epId"));
-        int etId = Integer.valueOf(request.getParameter("etId"));
-        int gId = Integer.valueOf(request.getParameter("gId"));
+        int epId = Integer.parseInt(request.getParameter("epId"));
+        int etId = Integer.parseInt(request.getParameter("etId"));
+        int gId = Integer.parseInt(request.getParameter("gId"));
 
         Exam exam = new Exam();
         exam.setName(name);
@@ -107,21 +98,16 @@ public class ExamServlet extends HttpServlet
 
     /**
      * 修改考试信息
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
-    public void updInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
+    public void updInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
         String name = request.getParameter("name");
         String intro = request.getParameter("intro");
         String eTime = request.getParameter("eTime");
-        int epId = Integer.valueOf(request.getParameter("epId"));
-        int etId = Integer.valueOf(request.getParameter("etId"));
-        int gId = Integer.valueOf(request.getParameter("gId"));
-        int id = Integer.valueOf(request.getParameter("id"));
+        int epId = Integer.parseInt(request.getParameter("epId"));
+        int etId = Integer.parseInt(request.getParameter("etId"));
+        int gId = Integer.parseInt(request.getParameter("gId"));
+        int id = Integer.parseInt(request.getParameter("id"));
 
         Exam exam = examService.getOne(id);
         exam.setName(name);
@@ -138,15 +124,10 @@ public class ExamServlet extends HttpServlet
 
     /**
      * 删除考试信息
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
-    public void delInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
+    public void delInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
-        int id = Integer.valueOf(request.getParameter("id"));
+        int id = Integer.parseInt(request.getParameter("id"));
 
         Exam exam = examService.getOne(id);
 
@@ -157,20 +138,14 @@ public class ExamServlet extends HttpServlet
 
     /**
      * 分页查询考试信息
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
     public void pageInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        int pageIndex = Integer.valueOf(request.getParameter("pageIndex"));
-        int pageSize = Integer.valueOf(request.getParameter("pageSize"));
+        int pageIndex = Integer.parseInt(request.getParameter("pageIndex"));
+        int pageSize = Integer.parseInt(request.getParameter("pageSize"));
         String name = request.getParameter("name");
 
-        Page page = null;
-
+        Page page;
         if (name != null && !name.equals(""))
         {
             page = examService.getPageExams(pageIndex, pageSize, name);
@@ -187,11 +162,6 @@ public class ExamServlet extends HttpServlet
 
     /**
      * 打开添加考试信息页面
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
     public void openAddView(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
@@ -208,15 +178,10 @@ public class ExamServlet extends HttpServlet
 
     /**
      * 打开修改考试信息页面
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
     public void openUpdView(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        int id = Integer.valueOf(request.getParameter("id"));
+        int id = Integer.parseInt(request.getParameter("id"));
 
         Exam exam = examService.getOne(id);
         List<EProject> projects = eProjectService.getEProjects();
@@ -233,36 +198,26 @@ public class ExamServlet extends HttpServlet
 
     /**
      * 打开成绩编辑页面
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
     public void openScoreView(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        int gId = Integer.valueOf(request.getParameter("gId"));
-        int eId = Integer.valueOf(request.getParameter("eId"));
+        int gId = Integer.parseInt(request.getParameter("gId"));
+        int eId = Integer.parseInt(request.getParameter("eId"));
         String name = request.getParameter("name");
 
+        Exam exam = examService.getOne(eId);
+        List<Map<String, Object>> students;
         if (name != null && !name.equals(""))
         {
-            Exam exam = examService.getOne(eId);
-            List<Map<String, Object>> students = studentService.getStudentsWithGradeAndScore(gId, eId, name);
-
-            request.setAttribute("exam", exam);
-            request.setAttribute("students", students);
+            students = studentService.getStudentsWithGradeAndScore(gId, eId, name);
         }
         else
         {
-            Exam exam = examService.getOne(eId);
-            List<Map<String, Object>> students = studentService.getStudentsWithGradeAndScore(gId, eId);
-
-            request.setAttribute("exam", exam);
-            request.setAttribute("students", students);
+            students = studentService.getStudentsWithGradeAndScore(gId, eId);
         }
+        request.setAttribute("exam", exam);
+        request.setAttribute("students", students);
 
         request.getRequestDispatcher("/pages/exam/score.jsp").forward(request, response);
-
     }
 }

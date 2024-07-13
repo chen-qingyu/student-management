@@ -11,12 +11,10 @@ import java.sql.SQLException;
  */
 public class ScoreDaoImpl extends BaseDao implements ScoreDao
 {
-
     @Override
     public void add(Score score)
     {
-
-        String sql = "INSERT INTO score (eid, sid, score) " + "VALUES (?, ?, ?)";
+        String sql = "INSERT INTO score (eid, sid, score) VALUES (?, ?, ?)";
 
         add(sql, score.getEid(), score.getSid(), score.getScore());
     }
@@ -24,7 +22,6 @@ public class ScoreDaoImpl extends BaseDao implements ScoreDao
     @Override
     public void update(Score score)
     {
-
         String sql = "UPDATE score SET score = ? WHERE eid = ? AND sid = ?";
 
         update(sql, score.getScore(), score.getEid(), score.getSid());
@@ -33,7 +30,6 @@ public class ScoreDaoImpl extends BaseDao implements ScoreDao
     @Override
     public void delete(Score score)
     {
-
         String sql = "DELETE FROM score WHERE eid = ? AND sid = ?";
 
         delete(sql, score.getEid(), score.getSid());
@@ -42,18 +38,15 @@ public class ScoreDaoImpl extends BaseDao implements ScoreDao
     @Override
     public Score qryOne(int id)
     {
-
-
         return null;
     }
 
     @Override
     public Score qryScore(int sId, int eId)
     {
+        String sql = "SELECT eid, sid, score FROM score WHERE eid = ? AND sid = ?";
 
-        String sql = "SELECT eid, sid, score " + "FROM score WHERE eid = ? AND sid = ?";
-
-        ResultSet rs = getResl(sql, eId, sId);
+        ResultSet rs = getRes(sql, eId, sId);
 
         Score score = null;
 
@@ -61,7 +54,6 @@ public class ScoreDaoImpl extends BaseDao implements ScoreDao
         {
             while (rs.next())
             {
-
                 score = new Score();
                 score.setEid(rs.getInt("eid"));
                 score.setSid(rs.getInt("sid"));
@@ -70,7 +62,6 @@ public class ScoreDaoImpl extends BaseDao implements ScoreDao
         }
         catch (SQLException e)
         {
-
             e.printStackTrace();
         }
 

@@ -18,13 +18,13 @@ import java.util.Map;
  */
 public class ExamServiceImpl implements ExamService
 {
-    private ExamDaoImpl examDao = new ExamDaoImpl();
+    private final ExamDaoImpl examDao = new ExamDaoImpl();
 
-    private ETypeDaoImpl eTypeDao = new ETypeDaoImpl();
+    private final ETypeDaoImpl eTypeDao = new ETypeDaoImpl();
 
-    private EProjectDaoImpl eProjectDao = new EProjectDaoImpl();
+    private final EProjectDaoImpl eProjectDao = new EProjectDaoImpl();
 
-    private GradeDaoImpl gradeDao = new GradeDaoImpl();
+    private final GradeDaoImpl gradeDao = new GradeDaoImpl();
 
     @Override
     public void add(Exam exam)
@@ -47,9 +47,7 @@ public class ExamServiceImpl implements ExamService
     @Override
     public Exam getOne(int id)
     {
-        Exam exam = examDao.qryOne(id);
-
-        return exam;
+        return examDao.qryOne(id);
     }
 
     @Override
@@ -73,7 +71,6 @@ public class ExamServiceImpl implements ExamService
                 map.put("pname", eProject.getName());
                 map.put("gname", grade.getName());
             }
-
         }
 
         return page;

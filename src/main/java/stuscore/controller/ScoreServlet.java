@@ -16,38 +16,33 @@ import java.io.IOException;
 @WebServlet("/score")
 public class ScoreServlet extends HttpServlet
 {
-
-    private ScoreService scoreService = new ScoreServiceImpl();
+    private final ScoreService scoreService = new ScoreServiceImpl();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-
         request.setCharacterEncoding("UTF-8");
 
         String action = request.getParameter("action");
 
         if (action.equals("edit"))
         {
-
-            editScore(request, response);
+            editScore(request);
         }
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-
         doGet(request, response);
     }
 
 
-    protected void editScore(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
+    protected void editScore(HttpServletRequest request)
     {
-
         String[] sIds = request.getParameterValues("sIds[]");
         String[] scores = request.getParameterValues("scores[]");
-        int eId = Integer.valueOf(request.getParameter("eId"));
+        int eId = Integer.parseInt(request.getParameter("eId"));
 
         scoreService.editScore(sIds, scores, eId);
     }

@@ -5,7 +5,6 @@ package stuscore.entity;
  */
 public class EProject
 {
-
     private int id;
 
     private String name;

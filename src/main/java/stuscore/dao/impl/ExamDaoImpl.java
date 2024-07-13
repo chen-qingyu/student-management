@@ -19,7 +19,7 @@ public class ExamDaoImpl extends BaseDao implements ExamDao
     @Override
     public void add(Exam exam)
     {
-        String sql = "INSERT INTO exam (name, etime, intro, epid, etid, gid) " + "VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO exam (name, etime, intro, epid, etid, gid) VALUES (?, ?, ?, ?, ?, ?)";
 
         add(sql, exam.getName(), exam.geteTime(), exam.getIntro(), exam.getEpId(), exam.getEtId(), exam.getgId());
     }
@@ -27,7 +27,7 @@ public class ExamDaoImpl extends BaseDao implements ExamDao
     @Override
     public void update(Exam exam)
     {
-        String sql = "UPDATE exam SET name = ?, etime = ?, intro = ?, " + "epid = ?, etid = ?, gid = ? WHERE id = ?";
+        String sql = "UPDATE exam SET name = ?, etime = ?, intro = ?, epid = ?, etid = ?, gid = ? WHERE id = ?";
 
         update(sql, exam.getName(), exam.geteTime(), exam.getIntro(), exam.getEpId(), exam.getEtId(), exam.getgId(), exam.getId());
     }
@@ -48,9 +48,9 @@ public class ExamDaoImpl extends BaseDao implements ExamDao
     @Override
     public Exam qryOne(int id)
     {
-        String sql = "SELECT id, name, etime, intro, epid, etid, gid " + "FROM exam WHERE id = ?";
+        String sql = "SELECT id, name, etime, intro, epid, etid, gid FROM exam WHERE id = ?";
 
-        ResultSet rs = getResl(sql, id);
+        ResultSet rs = getRes(sql, id);
 
         Exam exam = null;
 
@@ -83,15 +83,15 @@ public class ExamDaoImpl extends BaseDao implements ExamDao
 
         String qrySql = "SELECT id, name, etime, intro, epid, etid, gid FROM exam LIMIT ?, ?";
 
-        List<Map<String, Object>> resl = new ArrayList<Map<String, Object>>();
+        List<Map<String, Object>> res = new ArrayList<>();
 
-        ResultSet rs = getResl(qrySql, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
 
         try
         {
             while (rs.next())
             {
-                Map<String, Object> map = new HashMap<String, Object>();
+                Map<String, Object> map = new HashMap<>();
 
                 map.put("id", rs.getInt("id"));
                 map.put("name", rs.getString("name"));
@@ -101,14 +101,14 @@ public class ExamDaoImpl extends BaseDao implements ExamDao
                 map.put("etid", rs.getInt("etid"));
                 map.put("gid", rs.getInt("gid"));
 
-                resl.add(map);
+                res.add(map);
             }
         }
         catch (SQLException e)
         {
             e.printStackTrace();
         }
-        catch (NullPointerException e)
+        catch (NullPointerException ignored)
         {
         }
 
@@ -121,7 +121,7 @@ public class ExamDaoImpl extends BaseDao implements ExamDao
         page.setPageIndex(pageIndex);
         page.setPageSize(pageSize);
         page.setPageTotal(pageTotal);
-        page.setData(resl);
+        page.setData(res);
 
         return page;
     }
@@ -131,18 +131,17 @@ public class ExamDaoImpl extends BaseDao implements ExamDao
     {
         Page page = new Page();
 
-        // DEBUG MySQL 5.0似乎无法识别CONCAT ()这种，需要去掉空格，且加了单引号无法识别?，所以直接字符串链接。
-        String qrySql = "SELECT id, name, etime, intro, epid, etid, gid " + "FROM exam WHERE name LIKE CONCAT('%', '" + name + "', '%') LIMIT ?, ?";
+        String qrySql = "SELECT id, name, etime, intro, epid, etid, gid FROM exam WHERE name LIKE CONCAT('%', '" + name + "', '%') LIMIT ?, ?";
 
-        List<Map<String, Object>> resl = new ArrayList<Map<String, Object>>();
+        List<Map<String, Object>> res = new ArrayList<>();
 
-        ResultSet rs = getResl(qrySql, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
 
         try
         {
             while (rs.next())
             {
-                Map<String, Object> map = new HashMap<String, Object>();
+                Map<String, Object> map = new HashMap<>();
 
                 map.put("id", rs.getInt("id"));
                 map.put("name", rs.getString("name"));
@@ -152,7 +151,7 @@ public class ExamDaoImpl extends BaseDao implements ExamDao
                 map.put("etid", rs.getInt("etid"));
                 map.put("gid", rs.getInt("gid"));
 
-                resl.add(map);
+                res.add(map);
             }
         }
         catch (SQLException e)
@@ -169,7 +168,7 @@ public class ExamDaoImpl extends BaseDao implements ExamDao
         page.setPageIndex(pageIndex);
         page.setPageSize(pageSize);
         page.setPageTotal(pageTotal);
-        page.setData(resl);
+        page.setData(res);
 
         return page;
     }

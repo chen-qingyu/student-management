@@ -16,11 +16,9 @@ import java.util.Map;
  */
 public class ETypeDaoImpl extends BaseDao implements ETypeDao
 {
-
     @Override
     public void add(EType eType)
     {
-
         String sql = "INSERT INTO etype (name, comm) VALUES (?, ?)";
 
         add(sql, eType.getName(), eType.getComm());
@@ -29,7 +27,6 @@ public class ETypeDaoImpl extends BaseDao implements ETypeDao
     @Override
     public void update(EType eType)
     {
-
         String sql = "UPDATE etype SET name = ?, comm = ? WHERE id = ?";
 
         update(sql, eType.getName(), eType.getComm(), eType.getId());
@@ -38,7 +35,6 @@ public class ETypeDaoImpl extends BaseDao implements ETypeDao
     @Override
     public void delete(EType eType)
     {
-
         String sql = "DELETE FROM etype WHERE id = ?";
 
         delete(sql, eType.getId());
@@ -47,10 +43,9 @@ public class ETypeDaoImpl extends BaseDao implements ETypeDao
     @Override
     public EType qryOne(int id)
     {
-
         String sql = "SELECT id, name, comm FROM etype WHERE id = ?";
 
-        ResultSet rs = getResl(sql, id);
+        ResultSet rs = getRes(sql, id);
 
         EType eType = null;
 
@@ -58,7 +53,6 @@ public class ETypeDaoImpl extends BaseDao implements ETypeDao
         {
             while (rs.next())
             {
-
                 eType = new EType();
                 eType.setId(rs.getInt("id"));
                 eType.setName(rs.getString("name"));
@@ -67,7 +61,6 @@ public class ETypeDaoImpl extends BaseDao implements ETypeDao
         }
         catch (SQLException e)
         {
-
             e.printStackTrace();
         }
 
@@ -77,10 +70,9 @@ public class ETypeDaoImpl extends BaseDao implements ETypeDao
     @Override
     public EType qryETypeByName(String name)
     {
-
         String sql = "SELECT id, name, comm FROM etype WHERE name = ?";
 
-        ResultSet rs = getResl(sql, name);
+        ResultSet rs = getRes(sql, name);
 
         EType eType = null;
 
@@ -97,7 +89,6 @@ public class ETypeDaoImpl extends BaseDao implements ETypeDao
         }
         catch (SQLException e)
         {
-
             e.printStackTrace();
         }
 
@@ -107,31 +98,29 @@ public class ETypeDaoImpl extends BaseDao implements ETypeDao
     @Override
     public Page qryETypes(int pageIndex, int pageSize)
     {
-
         Page page = new Page();
 
         String qrySql = "SELECT id, name, comm FROM etype LIMIT ?, ?";
 
-        List<Map<String, Object>> resl = new ArrayList<Map<String, Object>>();
+        List<Map<String, Object>> res = new ArrayList<>();
 
-        ResultSet rs = getResl(qrySql, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
 
         try
         {
             while (rs.next())
             {
-                Map<String, Object> map = new HashMap<String, Object>();
+                Map<String, Object> map = new HashMap<>();
 
                 map.put("id", rs.getInt("id"));
                 map.put("name", rs.getString("name"));
                 map.put("comm", rs.getString("comm"));
 
-                resl.add(map);
+                res.add(map);
             }
         }
         catch (SQLException e)
         {
-
             e.printStackTrace();
         }
 
@@ -144,7 +133,7 @@ public class ETypeDaoImpl extends BaseDao implements ETypeDao
         page.setPageIndex(pageIndex);
         page.setPageSize(pageSize);
         page.setPageTotal(pageTotal);
-        page.setData(resl);
+        page.setData(res);
 
         return page;
     }
@@ -152,26 +141,25 @@ public class ETypeDaoImpl extends BaseDao implements ETypeDao
     @Override
     public Page qryETypes(int pageIndex, int pageSize, String name)
     {
-
         Page page = new Page();
 
         String qrySql = "SELECT id, name, comm FROM etype WHERE name LIKE CONCAT('%', ?, '%') LIMIT ?, ?";
 
-        List<Map<String, Object>> resl = new ArrayList<Map<String, Object>>();
+        List<Map<String, Object>> res = new ArrayList<>();
 
-        ResultSet rs = getResl(qrySql, name, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = getRes(qrySql, name, (pageIndex - 1) * pageSize, pageSize);
 
         try
         {
             while (rs.next())
             {
-                Map<String, Object> map = new HashMap<String, Object>();
+                Map<String, Object> map = new HashMap<>();
 
                 map.put("id", rs.getInt("id"));
                 map.put("name", rs.getString("name"));
                 map.put("comm", rs.getString("comm"));
 
-                resl.add(map);
+                res.add(map);
             }
         }
         catch (SQLException e)
@@ -189,7 +177,7 @@ public class ETypeDaoImpl extends BaseDao implements ETypeDao
         page.setPageIndex(pageIndex);
         page.setPageSize(pageSize);
         page.setPageTotal(pageTotal);
-        page.setData(resl);
+        page.setData(res);
 
         return page;
     }
@@ -197,18 +185,16 @@ public class ETypeDaoImpl extends BaseDao implements ETypeDao
     @Override
     public List<EType> qryETypes()
     {
-
         String sql = "SELECT id, name, comm FROM etype";
 
-        ResultSet rs = getResl(sql);
+        ResultSet rs = getRes(sql);
 
-        List<EType> eTypes = new ArrayList<EType>();
+        List<EType> eTypes = new ArrayList<>();
 
         try
         {
             while (rs.next())
             {
-
                 EType eType = new EType();
 
                 eType.setId(rs.getInt("id"));
@@ -220,11 +206,9 @@ public class ETypeDaoImpl extends BaseDao implements ETypeDao
         }
         catch (SQLException e)
         {
-
             e.printStackTrace();
         }
 
         return eTypes;
     }
-
 }

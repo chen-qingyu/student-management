@@ -10,8 +10,6 @@ public abstract class BaseDao
 {
     /**
      * 获取数据库连接
-     *
-     * @return 数据库连接对象
      */
     public Connection getConn() throws ClassNotFoundException, SQLException
     {
@@ -26,39 +24,24 @@ public abstract class BaseDao
     }
 
     /**
-     * 创建数据处理执行器
-     *
-     * @param conn 数据库连接
-     * @param sql  执行SQL
-     * @return 数据处理执行器
-     */
-    public PreparedStatement createPstmt(Connection conn, String sql) throws SQLException
-    {
-        return conn.prepareStatement(sql);
-    }
-
-    /**
      * 获取查询结果集合
-     *
-     * @param sql    执行SQL
-     * @param params 附加参数
      */
-    public ResultSet getResl(String sql, Object... params)
+    public ResultSet getRes(String sql, Object... params)
     {
-        ResultSet resl = null;
+        ResultSet res = null;
 
         try
         {
             Connection conn = getConn();
 
-            PreparedStatement pstmt = createPstmt(conn, sql);
+            PreparedStatement stmt = conn.prepareStatement(sql);
 
             for (int i = 0; i < params.length; i++)
             {
-                pstmt.setObject((i + 1), params[i]);
+                stmt.setObject((i + 1), params[i]);
             }
 
-            resl = pstmt.executeQuery();
+            res = stmt.executeQuery();
 
         }
         catch (ClassNotFoundException | SQLException e)
@@ -66,7 +49,7 @@ public abstract class BaseDao
             e.printStackTrace();
         }
 
-        return resl;
+        return res;
     }
 
     public void close(Connection conn, PreparedStatement stmt) throws SQLException
@@ -84,27 +67,23 @@ public abstract class BaseDao
 
     /**
      * 数据更新
-     *
-     * @param sql    执行SQL
-     * @param params SQL 执行参数
      */
     public void execUpdate(String sql, Object... params)
     {
-        Connection conn;
         try
         {
-            conn = getConn();
+            Connection conn = getConn();
 
-            PreparedStatement pstmt = createPstmt(conn, sql);
+            PreparedStatement stmt = conn.prepareStatement(sql);
 
             for (int i = 0; i < params.length; i++)
             {
-                pstmt.setObject((i + 1), params[i]);
+                stmt.setObject((i + 1), params[i]);
             }
 
-            pstmt.executeUpdate();
+            stmt.executeUpdate();
 
-            close(conn, pstmt);
+            close(conn, stmt);
 
         }
         catch (ClassNotFoundException | SQLException e)
@@ -116,9 +95,6 @@ public abstract class BaseDao
 
     /**
      * 添加数据
-     *
-     * @param sql    执行SQL
-     * @param params SQL占位符对应参数
      */
     public void add(String sql, Object... params)
     {
@@ -127,9 +103,6 @@ public abstract class BaseDao
 
     /**
      * 修改数据
-     *
-     * @param sql    执行SQL
-     * @param params SQL占位符对应参数
      */
     public void update(String sql, Object... params)
     {
@@ -138,9 +111,6 @@ public abstract class BaseDao
 
     /**
      * 删除数据
-     *
-     * @param sql    执行SQL
-     * @param params SQL占位符对应参数
      */
     public void delete(String sql, Object... params)
     {
@@ -149,15 +119,12 @@ public abstract class BaseDao
 
     /**
      * 获取数据总量
-     *
-     * @param sql    执行SQL
-     * @param params 附加参数
      */
     public int qryCount(String sql, Object... params)
     {
         int count = 0;
 
-        ResultSet rs = getResl(sql, params);
+        ResultSet rs = getRes(sql, params);
 
         try
         {

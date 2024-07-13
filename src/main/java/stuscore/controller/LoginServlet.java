@@ -17,13 +17,11 @@ import java.io.IOException;
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet
 {
-
-    private UserService userService = new UserServiceImpl();
+    private final UserService userService = new UserServiceImpl();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-
         request.setCharacterEncoding("UTF-8");
 
         String userName = request.getParameter("userName");
@@ -33,22 +31,18 @@ public class LoginServlet extends HttpServlet
 
         if (user == null)
         {
-
             request.setAttribute("error", "用户名输入错误");
             request.getRequestDispatcher("/login.jsp").forward(request, response);
         }
         else
         {
-
             if (user.getPassWord().equals(passWord))
             {
-
                 request.getSession().setAttribute("user", user);
                 response.sendRedirect("/stuscore/");
             }
             else
             {
-
                 request.setAttribute("error", "用户密码输入错误");
                 request.getRequestDispatcher("/login.jsp").forward(request, response);
             }
@@ -58,8 +52,6 @@ public class LoginServlet extends HttpServlet
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-
-
         doGet(request, response);
     }
 }

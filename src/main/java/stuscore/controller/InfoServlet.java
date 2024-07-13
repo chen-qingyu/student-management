@@ -18,25 +18,21 @@ import java.io.IOException;
 @WebServlet("/info")
 public class InfoServlet extends HttpServlet
 {
-
-    private UserService userService = new UserServiceImpl();
+    private final UserService userService = new UserServiceImpl();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-
         request.setCharacterEncoding("UTF-8");
 
         String action = request.getParameter("action");
 
         if (action.equals("updInfo"))
         {
-
             updInfo(request, response);
         }
         else if (action.equals("updPwd"))
         {
-
             updPwd(request, response);
         }
     }
@@ -44,20 +40,13 @@ public class InfoServlet extends HttpServlet
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-
-
         doGet(request, response);
     }
 
     /**
      * 更改个人信息
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
-    public void updInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
+    public void updInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
 
         String userName = request.getParameter("userName");
@@ -76,15 +65,9 @@ public class InfoServlet extends HttpServlet
 
     /**
      * 修改密码
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
     public void updPwd(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-
         String oldPwd = request.getParameter("oldPwd");
         String newPwd = request.getParameter("newPwd");
 
@@ -92,7 +75,6 @@ public class InfoServlet extends HttpServlet
 
         if (oldPwd.equals(user.getPassWord()))
         {
-
             user.setPassWord(newPwd);
 
             userService.update(user);
@@ -103,7 +85,6 @@ public class InfoServlet extends HttpServlet
         }
         else
         {
-
             request.setAttribute("error", "原始密码输入有误");
 
             request.getRequestDispatcher("/pages/info/pwd.jsp").forward(request, response);

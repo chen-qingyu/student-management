@@ -22,52 +22,43 @@ import java.util.Map;
  */
 public class StudentServiceImpl implements StudentService
 {
+    private final StudentDao studentDao = new StudentDaoImpl();
 
-    private StudentDao studentDao = new StudentDaoImpl();
+    private final GradeDao gradeDao = new GradeDaoImpl();
 
-    private GradeDao gradeDao = new GradeDaoImpl();
-
-    private ScoreDao scoreDao = new ScoreDaoImpl();
+    private final ScoreDao scoreDao = new ScoreDaoImpl();
 
     @Override
     public void add(Student student)
     {
-
         studentDao.add(student);
     }
 
     @Override
     public void update(Student student)
     {
-
         studentDao.update(student);
     }
 
     @Override
     public void delete(Student student)
     {
-
         studentDao.delete(student);
     }
 
     @Override
     public Student getOne(int id)
     {
-
-        Student student = studentDao.qryOne(id);
-
-        return student;
+        return studentDao.qryOne(id);
     }
 
     @Override
     public Page getPageStudent(int pageIndex, int pageSize)
     {
-
         Page page = studentDao.qryStudents(pageIndex, pageSize);
 
         for (Map<String, Object> map : page.getData())
         {
-
             int gId = (int) map.get("gid");
 
             Grade grade = gradeDao.qryOne(gId);
@@ -81,12 +72,10 @@ public class StudentServiceImpl implements StudentService
     @Override
     public Page getPageStudent(int pageIndex, int pageSize, String name)
     {
-
         Page page = studentDao.qryStudents(pageIndex, pageSize, name);
 
         for (Map<String, Object> map : page.getData())
         {
-
             int gId = (int) map.get("gid");
 
             Grade grade = gradeDao.qryOne(gId);
@@ -100,15 +89,13 @@ public class StudentServiceImpl implements StudentService
     @Override
     public List<Map<String, Object>> getStudentsWithGradeAndScore(int gId, int eId)
     {
-
-        List<Map<String, Object>> resl = new ArrayList<Map<String, Object>>();
+        List<Map<String, Object>> res = new ArrayList<>();
 
         List<Student> students = studentDao.qryStudentsByGId(gId);
 
         for (Student student : students)
         {
-
-            Map<String, Object> temp = new HashMap<String, Object>();
+            Map<String, Object> temp = new HashMap<>();
             temp.put("id", student.getId());
             temp.put("name", student.getName());
             temp.put("sex", student.getSex());
@@ -125,29 +112,26 @@ public class StudentServiceImpl implements StudentService
                 temp.put("score", score.getScore());
             }
 
-
             Grade grade = gradeDao.qryOne(gId);
             temp.put("gid", grade.getId());
             temp.put("gname", grade.getName());
 
-            resl.add(temp);
+            res.add(temp);
         }
 
-        return resl;
+        return res;
     }
 
     @Override
     public List<Map<String, Object>> getStudentsWithGradeAndScore(int gId, int eId, String name)
     {
-
-        List<Map<String, Object>> resl = new ArrayList<Map<String, Object>>();
+        List<Map<String, Object>> res = new ArrayList<>();
 
         List<Student> students = studentDao.qryStudentsByGIdAndName(gId, name);
 
         for (Student student : students)
         {
-
-            Map<String, Object> temp = new HashMap<String, Object>();
+            Map<String, Object> temp = new HashMap<>();
             temp.put("id", student.getId());
             temp.put("name", student.getName());
             temp.put("sex", student.getSex());
@@ -164,15 +148,13 @@ public class StudentServiceImpl implements StudentService
                 temp.put("score", score.getScore());
             }
 
-
             Grade grade = gradeDao.qryOne(gId);
             temp.put("gid", grade.getId());
             temp.put("gname", grade.getName());
 
-            resl.add(temp);
+            res.add(temp);
         }
 
-        return resl;
+        return res;
     }
-
 }

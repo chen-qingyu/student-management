@@ -5,7 +5,6 @@ package stuscore.entity;
  */
 public class Score
 {
-
     private int eid;
 
     private int sid;

@@ -10,31 +10,27 @@ import java.util.List;
  */
 public interface GradeService extends Service<Grade>
 {
-
     /**
      * 年级是否存在
      *
      * @param name 年级名称
-     * @return
      */
-    public boolean isExitGrade(String name);
+    boolean isExitGrade(String name);
 
     /**
      * 依据名称查询年级信息
      *
      * @param name 年级名称
-     * @return
      */
-    public Grade getGradeByName(String name);
+    Grade getGradeByName(String name);
 
     /**
      * 分页查询年级信息
      *
      * @param pageIndex 当前页码
      * @param pageSize  每页数据量
-     * @return
      */
-    public Page getPageGrades(int pageIndex, int pageSize);
+    Page getPageGrades(int pageIndex, int pageSize);
 
     /**
      * 分页查询年级信息
@@ -42,14 +38,11 @@ public interface GradeService extends Service<Grade>
      * @param pageIndex 当前页码
      * @param pageSize  每页数据量
      * @param name      年级名称
-     * @return
      */
-    public Page getPageGrades(int pageIndex, int pageSize, String name);
+    Page getPageGrades(int pageIndex, int pageSize, String name);
 
     /**
      * 获取所有年级信息
-     *
-     * @return
      */
-    public List<Grade> getGrades();
+    List<Grade> getGrades();
 }

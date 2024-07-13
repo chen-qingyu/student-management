@@ -10,31 +10,27 @@ import java.util.List;
  */
 public interface EProjectService extends Service<EProject>
 {
-
     /**
      * 考试科目是否存在
      *
      * @param name 考试科目名称
-     * @return
      */
-    public boolean isExitProjectByName(String name);
+    boolean isExitProjectByName(String name);
 
     /**
      * 依据名称查询考试科目信息
      *
      * @param name 考试科目名称
-     * @return
      */
-    public EProject getEProjectByName(String name);
+    EProject getEProjectByName(String name);
 
     /**
      * 分页查询考试科目信息
      *
      * @param pageIndex 当前页码
      * @param pageSize  每页数据量
-     * @return
      */
-    public Page getPageEProjects(int pageIndex, int pageSize);
+    Page getPageEProjects(int pageIndex, int pageSize);
 
     /**
      * 分页查询考试科目信息
@@ -42,14 +38,11 @@ public interface EProjectService extends Service<EProject>
      * @param pageIndex 当前页码
      * @param pageSize  每页数据量
      * @param name      考试科目名称
-     * @return
      */
-    public Page getPageEProjects(int pageIndex, int pageSize, String name);
+    Page getPageEProjects(int pageIndex, int pageSize, String name);
 
     /**
      * 获取全部考试科目信息
-     *
-     * @return
      */
-    public List<EProject> getEProjects();
+    List<EProject> getEProjects();
 }

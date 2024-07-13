@@ -16,11 +16,9 @@ import java.util.Map;
  */
 public class GradeDaoImpl extends BaseDao implements GradeDao
 {
-
     @Override
     public void add(Grade grade)
     {
-
         String sql = "INSERT INTO grade (name, comm) VALUES (?, ?)";
 
         add(sql, grade.getName(), grade.getComm());
@@ -29,7 +27,6 @@ public class GradeDaoImpl extends BaseDao implements GradeDao
     @Override
     public void update(Grade grade)
     {
-
         String sql = "UPDATE grade SET name = ?, comm = ? WHERE id = ?";
 
         update(sql, grade.getName(), grade.getComm(), grade.getId());
@@ -38,7 +35,6 @@ public class GradeDaoImpl extends BaseDao implements GradeDao
     @Override
     public void delete(Grade grade)
     {
-
         String sql = "DELETE FROM grade WHERE id = ?";
 
         delete(sql, grade.getId());
@@ -47,10 +43,9 @@ public class GradeDaoImpl extends BaseDao implements GradeDao
     @Override
     public Grade qryOne(int id)
     {
-
         String sql = "SELECT id, name, comm FROM grade WHERE id = ?";
 
-        ResultSet rs = getResl(sql, id);
+        ResultSet rs = getRes(sql, id);
 
         Grade grade = null;
 
@@ -58,7 +53,6 @@ public class GradeDaoImpl extends BaseDao implements GradeDao
         {
             while (rs.next())
             {
-
                 grade = new Grade();
                 grade.setId(rs.getInt("id"));
                 grade.setName(rs.getString("name"));
@@ -69,7 +63,7 @@ public class GradeDaoImpl extends BaseDao implements GradeDao
         {
             e.printStackTrace();
         }
-        catch (NullPointerException e)
+        catch (NullPointerException ignored)
         {
         }
 
@@ -79,10 +73,9 @@ public class GradeDaoImpl extends BaseDao implements GradeDao
     @Override
     public Grade qryGradeByName(String name)
     {
-
         String sql = "SELECT id, name, comm FROM grade WHERE name = ?";
 
-        ResultSet rs = getResl(sql, name);
+        ResultSet rs = getRes(sql, name);
 
         Grade grade = null;
 
@@ -90,7 +83,6 @@ public class GradeDaoImpl extends BaseDao implements GradeDao
         {
             while (rs.next())
             {
-
                 grade = new Grade();
                 grade.setId(rs.getInt("id"));
                 grade.setName(rs.getString("name"));
@@ -99,7 +91,6 @@ public class GradeDaoImpl extends BaseDao implements GradeDao
         }
         catch (SQLException e)
         {
-
             e.printStackTrace();
         }
 
@@ -109,26 +100,25 @@ public class GradeDaoImpl extends BaseDao implements GradeDao
     @Override
     public Page qryGrades(int pageIndex, int pageSize)
     {
-
         Page page = new Page();
 
         String qrySql = "SELECT id, name, comm FROM grade LIMIT ?, ?";
 
-        List<Map<String, Object>> resl = new ArrayList<Map<String, Object>>();
+        List<Map<String, Object>> res = new ArrayList<>();
 
-        ResultSet rs = getResl(qrySql, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
 
         try
         {
             while (rs.next())
             {
-                Map<String, Object> map = new HashMap<String, Object>();
+                Map<String, Object> map = new HashMap<>();
 
                 map.put("id", rs.getInt("id"));
                 map.put("name", rs.getString("name"));
                 map.put("comm", rs.getString("comm"));
 
-                resl.add(map);
+                res.add(map);
             }
         }
         catch (SQLException e)
@@ -146,7 +136,7 @@ public class GradeDaoImpl extends BaseDao implements GradeDao
         page.setPageIndex(pageIndex);
         page.setPageSize(pageSize);
         page.setPageTotal(pageTotal);
-        page.setData(resl);
+        page.setData(res);
 
         return page;
     }
@@ -154,31 +144,29 @@ public class GradeDaoImpl extends BaseDao implements GradeDao
     @Override
     public Page qryGrades(int pageIndex, int pageSize, String name)
     {
-
         Page page = new Page();
 
         String qrySql = "SELECT id, name, comm FROM grade WHERE name LIKE CONCAT('%', '" + name + "', '%') LIMIT ?, ?";
 
-        List<Map<String, Object>> resl = new ArrayList<Map<String, Object>>();
+        List<Map<String, Object>> res = new ArrayList<>();
 
-        ResultSet rs = getResl(qrySql, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
 
         try
         {
             while (rs.next())
             {
-                Map<String, Object> map = new HashMap<String, Object>();
+                Map<String, Object> map = new HashMap<>();
 
                 map.put("id", rs.getInt("id"));
                 map.put("name", rs.getString("name"));
                 map.put("comm", rs.getString("comm"));
 
-                resl.add(map);
+                res.add(map);
             }
         }
         catch (SQLException e)
         {
-
             e.printStackTrace();
         }
 
@@ -191,7 +179,7 @@ public class GradeDaoImpl extends BaseDao implements GradeDao
         page.setPageIndex(pageIndex);
         page.setPageSize(pageSize);
         page.setPageTotal(pageTotal);
-        page.setData(resl);
+        page.setData(res);
 
         return page;
     }
@@ -199,18 +187,16 @@ public class GradeDaoImpl extends BaseDao implements GradeDao
     @Override
     public List<Grade> qryGrades()
     {
-
         String sql = "SELECT id, name, comm FROM grade";
 
-        ResultSet rs = getResl(sql);
+        ResultSet rs = getRes(sql);
 
-        List<Grade> grades = new ArrayList<Grade>();
+        List<Grade> grades = new ArrayList<>();
 
         try
         {
             while (rs.next())
             {
-
                 Grade grade = new Grade();
 
                 grade.setId(rs.getInt("id"));
@@ -222,11 +208,9 @@ public class GradeDaoImpl extends BaseDao implements GradeDao
         }
         catch (SQLException e)
         {
-
             e.printStackTrace();
         }
 
         return grades;
     }
-
 }

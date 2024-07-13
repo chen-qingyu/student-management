@@ -16,11 +16,9 @@ import java.util.Map;
  */
 public class UserDaoImpl extends BaseDao implements UserDao
 {
-
     @Override
     public void add(User user)
     {
-
         String sql = "INSERT INTO user (username, password, type, createtime, comm) VALUES (?, ?, ?, ?, ?)";
 
         add(sql, user.getUserName(), user.getPassWord(), user.getType(), user.getCreateTime(), user.getComm());
@@ -29,7 +27,6 @@ public class UserDaoImpl extends BaseDao implements UserDao
     @Override
     public void update(User user)
     {
-
         String sql = "UPDATE user SET username = ?, password = ?, type = ?, createtime = ?, comm = ? WHERE id = ?";
 
         update(sql, user.getUserName(), user.getPassWord(), user.getType(), user.getCreateTime(), user.getComm(), user.getId());
@@ -38,7 +35,6 @@ public class UserDaoImpl extends BaseDao implements UserDao
     @Override
     public void delete(User user)
     {
-
         String sql = "DELETE FROM user WHERE id = ?";
 
         delete(sql, user.getId());
@@ -47,10 +43,9 @@ public class UserDaoImpl extends BaseDao implements UserDao
     @Override
     public User qryOne(int id)
     {
-
         String sql = "SELECT id, username, password, type, createtime, comm FROM user WHERE id = ?";
 
-        ResultSet rs = getResl(sql, id);
+        ResultSet rs = getRes(sql, id);
 
         User user = null;
 
@@ -69,7 +64,6 @@ public class UserDaoImpl extends BaseDao implements UserDao
         }
         catch (SQLException e)
         {
-
             e.printStackTrace();
         }
 
@@ -79,10 +73,9 @@ public class UserDaoImpl extends BaseDao implements UserDao
     @Override
     public User qryUserByName(String userName)
     {
-
         String sql = "SELECT id, username, password, type, createtime, comm FROM user WHERE username = ?";
 
-        ResultSet rs = getResl(sql, userName);
+        ResultSet rs = getRes(sql, userName);
 
         User user = null;
 
@@ -113,14 +106,13 @@ public class UserDaoImpl extends BaseDao implements UserDao
     @Override
     public Page qryPageUsers(int pageIndex, int pageSize)
     {
-
         Page page = new Page();
 
-        String sql = "SELECT id, username, password, type, " + "createtime, comm FROM user LIMIT ?, ?";
+        String sql = "SELECT id, username, password, type, createtime, comm FROM user LIMIT ?, ?";
 
-        ResultSet rs = getResl(sql, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = getRes(sql, (pageIndex - 1) * pageSize, pageSize);
 
-        List<Map<String, Object>> resl = new ArrayList<>();
+        List<Map<String, Object>> res = new ArrayList<>();
 
         try
         {
@@ -135,12 +127,11 @@ public class UserDaoImpl extends BaseDao implements UserDao
                 map.put("createTime", rs.getString("createtime"));
                 map.put("comm", rs.getString("comm"));
 
-                resl.add(map);
+                res.add(map);
             }
         }
         catch (SQLException e)
         {
-
             e.printStackTrace();
         }
 
@@ -153,7 +144,7 @@ public class UserDaoImpl extends BaseDao implements UserDao
         page.setPageIndex(pageIndex);
         page.setPageSize(pageSize);
         page.setPageTotal(pageTotal);
-        page.setData(resl);
+        page.setData(res);
 
         return page;
     }
@@ -161,14 +152,13 @@ public class UserDaoImpl extends BaseDao implements UserDao
     @Override
     public Page qryPageUsers(int pageIndex, int pageSize, String userName)
     {
-
         Page page = new Page();
 
-        String sql = "SELECT id, username, password, type, " + "createtime, comm FROM user WHERE username LIKE CONCAT('%', ?, '%') LIMIT ?, ? ";
+        String sql = "SELECT id, username, password, type, createtime, comm FROM user WHERE username LIKE CONCAT('%', ?, '%') LIMIT ?, ? ";
 
-        ResultSet rs = getResl(sql, userName, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = getRes(sql, userName, (pageIndex - 1) * pageSize, pageSize);
 
-        List<Map<String, Object>> resl = new ArrayList<>();
+        List<Map<String, Object>> res = new ArrayList<>();
 
         try
         {
@@ -183,12 +173,11 @@ public class UserDaoImpl extends BaseDao implements UserDao
                 map.put("createTime", rs.getString("createtime"));
                 map.put("comm", rs.getString("comm"));
 
-                resl.add(map);
+                res.add(map);
             }
         }
         catch (SQLException e)
         {
-
             e.printStackTrace();
         }
 
@@ -201,9 +190,8 @@ public class UserDaoImpl extends BaseDao implements UserDao
         page.setPageIndex(pageIndex);
         page.setPageSize(pageSize);
         page.setPageTotal(pageTotal);
-        page.setData(resl);
+        page.setData(res);
 
         return page;
     }
-
 }

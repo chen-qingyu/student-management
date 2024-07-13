@@ -13,82 +13,59 @@ import java.util.List;
  */
 public class ETypeServiceImpl implements ETypeService
 {
-
-    private ETypeDao eTypeDao = new ETypeDaoImpl();
+    private final ETypeDao eTypeDao = new ETypeDaoImpl();
 
     @Override
     public void add(EType eType)
     {
-
         eTypeDao.add(eType);
     }
 
     @Override
     public void update(EType eType)
     {
-
         eTypeDao.update(eType);
     }
 
     @Override
     public void delete(EType eType)
     {
-
         eTypeDao.delete(eType);
     }
 
     @Override
     public EType getOne(int id)
     {
-
-        EType eType = eTypeDao.qryOne(id);
-
-        return eType;
+        return eTypeDao.qryOne(id);
     }
 
     @Override
     public boolean isExitTypeByName(String name)
     {
-
-        EType eType = getETypeByName(name);
-
-        return eType == null ? false : true;
+        return getETypeByName(name) != null;
     }
 
     @Override
     public EType getETypeByName(String name)
     {
-
-        EType eType = eTypeDao.qryETypeByName(name);
-
-        return eType;
+        return eTypeDao.qryETypeByName(name);
     }
 
     @Override
     public Page getPageETypes(int pageIndex, int pageSize)
     {
-
-        Page page = eTypeDao.qryETypes(pageIndex, pageSize);
-
-        return page;
+        return eTypeDao.qryETypes(pageIndex, pageSize);
     }
 
     @Override
     public Page getPageETypes(int pageIndex, int pageSize, String name)
     {
-
-        Page page = eTypeDao.qryETypes(pageIndex, pageSize, name);
-
-        return page;
+        return eTypeDao.qryETypes(pageIndex, pageSize, name);
     }
 
     @Override
     public List<EType> getETypes()
     {
-
-        List<EType> eTypes = eTypeDao.qryETypes();
-
-        return eTypes.size() > 0 ? eTypes : null;
+        return eTypeDao.qryETypes();
     }
-
 }

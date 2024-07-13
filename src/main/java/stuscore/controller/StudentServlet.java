@@ -22,75 +22,57 @@ import java.util.List;
 @WebServlet("/student")
 public class StudentServlet extends HttpServlet
 {
+    private final StudentService studentService = new StudentServiceImpl();
 
-    private StudentService studentService = new StudentServiceImpl();
-
-    private GradeService gradeService = new GradeServiceImpl();
+    private final GradeService gradeService = new GradeServiceImpl();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-
         response.setContentType("text/html;charset=utf-8");
         request.setCharacterEncoding("UTF-8");
 
         String action = request.getParameter("action");
 
-        if (action.equals("page"))
+        switch (action)
         {
-
-            pageInfo(request, response);
-        }
-        else if (action.equals("add"))
-        {
-
-            addInfo(request, response);
-        }
-        else if (action.equals("upd"))
-        {
-
-            updInfo(request, response);
-        }
-        else if (action.equals("del"))
-        {
-
-            delInfo(request, response);
-        }
-        else if (action.equals("addView"))
-        {
-
-            openAddView(request, response);
-        }
-        else if (action.equals("updView"))
-        {
-
-            openUpdView(request, response);
+            case "page":
+                pageInfo(request, response);
+                break;
+            case "add":
+                addInfo(request, response);
+                break;
+            case "upd":
+                updInfo(request, response);
+                break;
+            case "del":
+                delInfo(request, response);
+                break;
+            case "addView":
+                openAddView(request, response);
+                break;
+            case "updView":
+                openUpdView(request, response);
+                break;
         }
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-
         doGet(request, response);
     }
 
     /**
      * 添加学生信息
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
-    public void addInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
+    public void addInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
-
         String name = request.getParameter("name");
-        int sex = Integer.valueOf(request.getParameter("sex"));
-        int age = Integer.valueOf(request.getParameter("age"));
+        int sex = Integer.parseInt(request.getParameter("sex"));
+        int age = Integer.parseInt(request.getParameter("age"));
         String comm = request.getParameter("comm");
-        int gId = Integer.valueOf(request.getParameter("gid"));
+        int gId = Integer.parseInt(request.getParameter("gid"));
 
         Student student = new Student();
         student.setName(name);
@@ -106,21 +88,15 @@ public class StudentServlet extends HttpServlet
 
     /**
      * 修改学生信息
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
-    public void updInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
+    public void updInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
-
-        int id = Integer.valueOf(request.getParameter("id"));
+        int id = Integer.parseInt(request.getParameter("id"));
         String name = request.getParameter("name");
-        int sex = Integer.valueOf(request.getParameter("sex"));
-        int age = Integer.valueOf(request.getParameter("age"));
+        int sex = Integer.parseInt(request.getParameter("sex"));
+        int age = Integer.parseInt(request.getParameter("age"));
         String comm = request.getParameter("comm");
-        int gId = Integer.valueOf(request.getParameter("gid"));
+        int gId = Integer.parseInt(request.getParameter("gid"));
 
         Student student = studentService.getOne(id);
         student.setName(name);
@@ -136,16 +112,10 @@ public class StudentServlet extends HttpServlet
 
     /**
      * 删除学生信息
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
-    public void delInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
+    public void delInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
-
-        int id = Integer.valueOf(request.getParameter("id"));
+        int id = Integer.parseInt(request.getParameter("id"));
 
         Student student = studentService.getOne(id);
 
@@ -156,29 +126,20 @@ public class StudentServlet extends HttpServlet
 
     /**
      * 分页查询学生信息
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
     public void pageInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-
-        int pageIndex = Integer.valueOf(request.getParameter("pageIndex"));
-        int pageSize = Integer.valueOf(request.getParameter("pageSize"));
+        int pageIndex = Integer.parseInt(request.getParameter("pageIndex"));
+        int pageSize = Integer.parseInt(request.getParameter("pageSize"));
         String name = request.getParameter("name");
 
-        Page page = null;
-
+        Page page;
         if (name != null && !name.equals(""))
         {
-
             page = studentService.getPageStudent(pageIndex, pageSize, name);
         }
         else
         {
-
             page = studentService.getPageStudent(pageIndex, pageSize);
         }
 
@@ -189,15 +150,9 @@ public class StudentServlet extends HttpServlet
 
     /**
      * 打开添加学生信息页面
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
     public void openAddView(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-
         List<Grade> grades = gradeService.getGrades();
 
         request.setAttribute("grades", grades);
@@ -207,16 +162,10 @@ public class StudentServlet extends HttpServlet
 
     /**
      * 打开修改学生信息页面
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
      */
     public void openUpdView(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-
-        int id = Integer.valueOf(request.getParameter("id"));
+        int id = Integer.parseInt(request.getParameter("id"));
 
         Student student = studentService.getOne(id);
 

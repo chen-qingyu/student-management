@@ -5,7 +5,6 @@ package stuscore.entity;
  */
 public class User
 {
-
     private int id;
 
     private String userName;

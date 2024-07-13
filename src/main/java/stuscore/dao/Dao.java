@@ -11,21 +11,21 @@ public interface Dao<T>
      *
      * @param t 要添加的实体信息
      */
-    public void add(T t);
+    void add(T t);
 
     /**
      * 更新数据
      *
      * @param t 要更新的实体信息
      */
-    public void update(T t);
+    void update(T t);
 
     /**
      * 删除数据
      *
      * @param t 要删除的实体信息
      */
-    public void delete(T t);
+    void delete(T t);
 
     /**
      * 依据编号查询实体信息
@@ -33,5 +33,5 @@ public interface Dao<T>
      * @param id 实体编号
      * @return 指定编号的实体信息
      */
-    public T qryOne(int id);
+    T qryOne(int id);
 }

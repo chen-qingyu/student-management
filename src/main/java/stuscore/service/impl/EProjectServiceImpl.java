@@ -13,82 +13,59 @@ import java.util.List;
  */
 public class EProjectServiceImpl implements EProjectService
 {
-
-    private EProjectDao eProjectDao = new EProjectDaoImpl();
+    private final EProjectDao eProjectDao = new EProjectDaoImpl();
 
     @Override
     public void add(EProject eProject)
     {
-
         eProjectDao.add(eProject);
     }
 
     @Override
     public void update(EProject eProject)
     {
-
         eProjectDao.update(eProject);
     }
 
     @Override
     public void delete(EProject eProject)
     {
-
         eProjectDao.delete(eProject);
     }
 
     @Override
     public EProject getOne(int id)
     {
-
-        EProject eProject = eProjectDao.qryOne(id);
-
-        return eProject;
+        return eProjectDao.qryOne(id);
     }
 
     @Override
     public boolean isExitProjectByName(String name)
     {
-
-        EProject eProject = getEProjectByName(name);
-
-        return eProject == null ? false : true;
+        return getEProjectByName(name) != null;
     }
 
     @Override
     public EProject getEProjectByName(String name)
     {
-
-        EProject eProject = eProjectDao.qryEProjectByName(name);
-
-        return eProject;
+        return eProjectDao.qryEProjectByName(name);
     }
 
     @Override
     public Page getPageEProjects(int pageIndex, int pageSize)
     {
-
-        Page page = eProjectDao.qryEProjects(pageIndex, pageSize);
-
-        return page;
+        return eProjectDao.qryEProjects(pageIndex, pageSize);
     }
 
     @Override
     public Page getPageEProjects(int pageIndex, int pageSize, String name)
     {
-
-        Page page = eProjectDao.qryEProjects(pageIndex, pageSize, name);
-
-        return page;
+        return eProjectDao.qryEProjects(pageIndex, pageSize, name);
     }
 
     @Override
     public List<EProject> getEProjects()
     {
-
-        List<EProject> eProjects = eProjectDao.qryEProjects();
-
-        return eProjects.size() > 0 ? eProjects : null;
+        return eProjectDao.qryEProjects();
     }
-
 }

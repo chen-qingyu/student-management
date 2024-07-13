@@ -6,12 +6,64 @@
   <component name="ChangeListManager">
     <list default="true" id="e7ac0562-4ecd-4208-8a05-e680e105f677" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/WebContent/pages/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/WebContent/pages/index.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/comm/Page.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/comm/Page.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/controller/EProjectServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/controller/EProjectServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/controller/ETypeServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/controller/ETypeServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/controller/ExamServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/controller/ExamServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/controller/GradeServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/controller/GradeServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/controller/IndexServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/controller/IndexServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/controller/InfoServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/controller/InfoServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/controller/LoginServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/controller/LoginServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/controller/LogoutServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/controller/LogoutServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/controller/ScoreServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/controller/ScoreServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/controller/StudentServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/controller/StudentServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/controller/UserServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/controller/UserServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/Dao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/Dao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/EProjectDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/EProjectDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/ETypeDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/ETypeDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/ExamDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/ExamDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/GradeDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/GradeDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/ScoreDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/ScoreDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/StudentDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/StudentDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/UserDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/BaseDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/BaseDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/EProjectDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/EProjectDaoImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/ETypeDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/ETypeDaoImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/ExamDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/ExamDaoImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/GradeDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/GradeDaoImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/ScoreDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/ScoreDaoImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/StudentDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/StudentDaoImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/UserDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/dao/impl/UserDaoImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/entity/EProject.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/entity/EProject.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/entity/EType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/entity/EType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/entity/Grade.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/entity/Grade.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/entity/Score.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/entity/Score.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/entity/Student.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/entity/Student.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/entity/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/entity/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/EProjectService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/EProjectService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/ETypeService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/ETypeService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/ExamService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/ExamService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/GradeService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/GradeService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/ScoreService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/ScoreService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/Service.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/Service.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/StudentService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/StudentService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/impl/EProjectServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/impl/EProjectServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/impl/ETypeServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/impl/ETypeServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/impl/ExamServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/impl/ExamServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/impl/GradeServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/impl/GradeServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/impl/ScoreServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/impl/ScoreServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/impl/StudentServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/impl/StudentServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/service/impl/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/stuscore/service/impl/UserServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/stuscore/utils/DateUtils.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FormatOnSaveOptions">
+    <option name="myRunOnSave" value="true" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -26,6 +78,9 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
+  <component name="OptimizeOnSaveOptions">
+    <option name="myRunOnSave" value="true" />
+  </component>
   <component name="ProjectId" id="2j6GyaMQaHiwoXLm4pAWlmTPl6h" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true">
     <ConfirmationsSetting value="2" id="Add" />
@@ -34,18 +89,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;jdk.selected.JAVA_MODULE&quot;: &quot;11&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "code.cleanup.on.save": "true",
+    "jdk.selected.JAVA_MODULE": "11",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "rearrange.code.on.save": "true",
+    "settings.editor.selected.configurable": "preferences.sourceCode.Java"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="StuScore" type="com.poratu.idea.plugins.tomcat">
       <predefined_log_file enabled="true" id="Tomcat Localhost Log" />
@@ -56,9 +113,6 @@
       <option name="catalinaBase" value="C:\Users\YU\.SmartTomcat\StuScore\StuScore" />
       <option name="contextPath" value="/stuscore" />
       <option name="docBase" value="$PROJECT_DIR$/src/main/resources/WebContent" />
-      <option name="envOptions">
-        <map />
-      </option>
       <option name="extraClassPath" value="" />
       <option name="tomcatInfo">
         <TomcatInfo>
