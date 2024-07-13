@@ -37,7 +37,6 @@ public class ScoreServlet extends HttpServlet
         doGet(request, response);
     }
 
-
     protected void editScore(HttpServletRequest request)
     {
         String[] sIds = request.getParameterValues("sIds[]");
