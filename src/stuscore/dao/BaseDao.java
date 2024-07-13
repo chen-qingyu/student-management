@@ -1,4 +1,4 @@
-package stuscore.dao.impl;
+package stuscore.dao;
 
 import java.sql.*;
 import java.util.Objects;

@@ -3,33 +3,187 @@ package stuscore.dao;
 import stuscore.comm.Page;
 import stuscore.entity.User;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
- * 用户信息数据处理接口
+ * 用户数据处理
  */
-public interface UserDao extends Dao<User>
+public class UserDao extends BaseDao
 {
+    public void add(User user)
+    {
+        String sql = "INSERT INTO user (username, password, type, createtime, comm) VALUES (?, ?, ?, ?, ?)";
 
-    /**
-     * 依据用户名查询用户信息
-     *
-     * @param userName 指定的用户名
-     */
-    User qryUserByName(String userName);
+        add(sql, user.getUserName(), user.getPassWord(), user.getType(), user.getCreateTime(), user.getComm());
+    }
 
-    /**
-     * 分页查询用户信息
-     *
-     * @param pageIndex 当前页码
-     * @param pageSize  每页数据量
-     */
-    Page qryPageUsers(int pageIndex, int pageSize);
+    public void update(User user)
+    {
+        String sql = "UPDATE user SET username = ?, password = ?, type = ?, createtime = ?, comm = ? WHERE id = ?";
 
-    /**
-     * 分页查询用户信息
-     *
-     * @param pageIndex 当前页码
-     * @param pageSize  每页数据量
-     * @param userName  输入的用户名
-     */
-    Page qryPageUsers(int pageIndex, int pageSize, String userName);
+        update(sql, user.getUserName(), user.getPassWord(), user.getType(), user.getCreateTime(), user.getComm(), user.getId());
+    }
+
+    public void delete(User user)
+    {
+        String sql = "DELETE FROM user WHERE id = ?";
+
+        delete(sql, user.getId());
+    }
+
+    public User qryOne(int id)
+    {
+        String sql = "SELECT id, username, password, type, createtime, comm FROM user WHERE id = ?";
+
+        ResultSet rs = getRes(sql, id);
+
+        User user = null;
+
+        try
+        {
+            while (rs.next())
+            {
+                user = new User();
+                user.setUserName(rs.getString("username"));
+                user.setPassWord(rs.getString("password"));
+                user.setType(rs.getInt("type"));
+                user.setCreateTime(rs.getString("createtime"));
+                user.setComm(rs.getString("comm"));
+                user.setId(rs.getInt("id"));
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+
+        return user;
+    }
+
+    public User qryUserByName(String userName)
+    {
+        String sql = "SELECT id, username, password, type, createtime, comm FROM user WHERE username = ?";
+
+        ResultSet rs = getRes(sql, userName);
+
+        User user = null;
+
+        try
+        {
+            while (rs.next())
+            {
+                user = new User();
+                user.setUserName(rs.getString("username"));
+                user.setPassWord(rs.getString("password"));
+                user.setType(rs.getInt("type"));
+                user.setCreateTime(rs.getString("createtime"));
+                user.setComm(rs.getString("comm"));
+                user.setId(rs.getInt("id"));
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+        catch (NullPointerException ignored)
+        {
+        }
+
+        return user;
+    }
+
+    public Page qryPageUsers(int pageIndex, int pageSize)
+    {
+        Page page = new Page();
+
+        String sql = "SELECT id, username, password, type, createtime, comm FROM user LIMIT ?, ?";
+
+        ResultSet rs = getRes(sql, (pageIndex - 1) * pageSize, pageSize);
+
+        List<Map<String, Object>> res = new ArrayList<>();
+
+        try
+        {
+            while (rs.next())
+            {
+                Map<String, Object> map = new HashMap<>();
+
+                map.put("id", rs.getInt("id"));
+                map.put("userName", rs.getString("username"));
+                map.put("passWord", rs.getString("password"));
+                map.put("type", rs.getInt("type"));
+                map.put("createTime", rs.getString("createtime"));
+                map.put("comm", rs.getString("comm"));
+
+                res.add(map);
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+
+        String countSql = "SELECT count(*) FROM user";
+
+        int count = qryCount(countSql);
+        int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
+
+        page.setCount(count);
+        page.setPageIndex(pageIndex);
+        page.setPageSize(pageSize);
+        page.setPageTotal(pageTotal);
+        page.setData(res);
+
+        return page;
+    }
+
+    public Page qryPageUsers(int pageIndex, int pageSize, String userName)
+    {
+        Page page = new Page();
+
+        String sql = "SELECT id, username, password, type, createtime, comm FROM user WHERE username LIKE CONCAT('%', ?, '%') LIMIT ?, ? ";
+
+        ResultSet rs = getRes(sql, userName, (pageIndex - 1) * pageSize, pageSize);
+
+        List<Map<String, Object>> res = new ArrayList<>();
+
+        try
+        {
+            while (rs.next())
+            {
+                Map<String, Object> map = new HashMap<>();
+
+                map.put("id", rs.getInt("id"));
+                map.put("userName", rs.getString("username"));
+                map.put("passWord", rs.getString("password"));
+                map.put("type", rs.getInt("type"));
+                map.put("createTime", rs.getString("createtime"));
+                map.put("comm", rs.getString("comm"));
+
+                res.add(map);
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+
+        String countSql = "SELECT count(*) FROM user WHERE username  LIKE CONCAT('%', ?, '%')";
+
+        int count = qryCount(countSql, userName);
+        int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
+
+        page.setCount(count);
+        page.setPageIndex(pageIndex);
+        page.setPageSize(pageSize);
+        page.setPageTotal(pageTotal);
+        page.setData(res);
+
+        return page;
+    }
 }

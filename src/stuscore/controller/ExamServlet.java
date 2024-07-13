@@ -5,7 +5,7 @@ import stuscore.entity.EProject;
 import stuscore.entity.EType;
 import stuscore.entity.Exam;
 import stuscore.entity.Grade;
-import stuscore.service.impl.*;
+import stuscore.service.*;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -22,15 +22,15 @@ import java.util.Map;
 @WebServlet("/exam")
 public class ExamServlet extends HttpServlet
 {
-    private final ExamServiceImpl examService = new ExamServiceImpl();
+    private final ExamService examService = new ExamService();
 
-    private final ETypeServiceImpl eTypeService = new ETypeServiceImpl();
+    private final ETypeService eTypeService = new ETypeService();
 
-    private final EProjectServiceImpl eProjectService = new EProjectServiceImpl();
+    private final EProjectService eProjectService = new EProjectService();
 
-    private final GradeServiceImpl gradeService = new GradeServiceImpl();
+    private final GradeService gradeService = new GradeService();
 
-    private final StudentServiceImpl studentService = new StudentServiceImpl();
+    private final StudentService studentService = new StudentService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException

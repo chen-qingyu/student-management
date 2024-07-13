@@ -5,8 +5,6 @@ import stuscore.entity.Grade;
 import stuscore.entity.Student;
 import stuscore.service.GradeService;
 import stuscore.service.StudentService;
-import stuscore.service.impl.GradeServiceImpl;
-import stuscore.service.impl.StudentServiceImpl;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -22,9 +20,9 @@ import java.util.List;
 @WebServlet("/student")
 public class StudentServlet extends HttpServlet
 {
-    private final StudentService studentService = new StudentServiceImpl();
+    private final StudentService studentService = new StudentService();
 
-    private final GradeService gradeService = new GradeServiceImpl();
+    private final GradeService gradeService = new GradeService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException

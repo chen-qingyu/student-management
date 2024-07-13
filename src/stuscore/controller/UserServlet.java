@@ -3,7 +3,6 @@ package stuscore.controller;
 import stuscore.comm.Page;
 import stuscore.entity.User;
 import stuscore.service.UserService;
-import stuscore.service.impl.UserServiceImpl;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -20,7 +19,7 @@ import java.util.Date;
 @WebServlet("/user")
 public class UserServlet extends HttpServlet
 {
-    private final UserService userService = new UserServiceImpl();
+    private final UserService userService = new UserService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException

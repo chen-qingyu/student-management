@@ -1,48 +1,60 @@
 package stuscore.service;
 
 import stuscore.comm.Page;
+import stuscore.dao.EProjectDao;
 import stuscore.entity.EProject;
 
 import java.util.List;
 
 /**
- * 考试科目业务层处理接口
+ * 考试科目业务层
  */
-public interface EProjectService extends Service<EProject>
+public class EProjectService
 {
-    /**
-     * 考试科目是否存在
-     *
-     * @param name 考试科目名称
-     */
-    boolean isExitProjectByName(String name);
+    private final EProjectDao eProjectDao = new EProjectDao();
 
-    /**
-     * 依据名称查询考试科目信息
-     *
-     * @param name 考试科目名称
-     */
-    EProject getEProjectByName(String name);
+    public void add(EProject eProject)
+    {
+        eProjectDao.add(eProject);
+    }
 
-    /**
-     * 分页查询考试科目信息
-     *
-     * @param pageIndex 当前页码
-     * @param pageSize  每页数据量
-     */
-    Page getPageEProjects(int pageIndex, int pageSize);
+    public void update(EProject eProject)
+    {
+        eProjectDao.update(eProject);
+    }
 
-    /**
-     * 分页查询考试科目信息
-     *
-     * @param pageIndex 当前页码
-     * @param pageSize  每页数据量
-     * @param name      考试科目名称
-     */
-    Page getPageEProjects(int pageIndex, int pageSize, String name);
+    public void delete(EProject eProject)
+    {
+        eProjectDao.delete(eProject);
+    }
 
-    /**
-     * 获取全部考试科目信息
-     */
-    List<EProject> getEProjects();
+    public EProject getOne(int id)
+    {
+        return eProjectDao.qryOne(id);
+    }
+
+    public boolean isExitProjectByName(String name)
+    {
+        return getEProjectByName(name) != null;
+    }
+
+    public EProject getEProjectByName(String name)
+    {
+        return eProjectDao.qryEProjectByName(name);
+    }
+
+    public Page getPageEProjects(int pageIndex, int pageSize)
+    {
+        return eProjectDao.qryEProjects(pageIndex, pageSize);
+    }
+
+    public Page getPageEProjects(int pageIndex, int pageSize, String name)
+    {
+        return eProjectDao.qryEProjects(pageIndex, pageSize, name);
+    }
+
+    public List<EProject> getEProjects()
+    {
+        return eProjectDao.qryEProjects();
+    }
 }

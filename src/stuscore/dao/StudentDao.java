@@ -3,43 +3,224 @@ package stuscore.dao;
 import stuscore.comm.Page;
 import stuscore.entity.Student;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
- * 学生信息数据处理接口
+ * 学生信息数据处理
  */
-public interface StudentDao extends Dao<Student>
+public class StudentDao extends BaseDao
 {
+    public void add(Student student)
+    {
+        String sql = "INSERT INTO student (name, sex, age, comm, gid) VALUES (?, ?, ?, ?, ?)";
 
-    /**
-     * 分页查询学生信息
-     *
-     * @param pageIndex 当前页码
-     * @param pageSize  每页数据量
-     */
-    Page qryStudents(int pageIndex, int pageSize);
+        add(sql, student.getName(), student.getSex(), student.getAge(), student.getComm(), student.getGid());
+    }
 
-    /**
-     * 分页查询学生信息
-     *
-     * @param pageIndex 当前页码
-     * @param pageSize  每页数据量
-     * @param name      学生姓名
-     */
-    Page qryStudents(int pageIndex, int pageSize, String name);
+    public void update(Student student)
+    {
+        String sql = "UPDATE student SET name = ?, sex = ?, age = ?, comm = ?, gid = ? WHERE id = ?";
 
-    /**
-     * 查询指定年级的所有学生信息
-     *
-     * @param gId 年级编号
-     */
-    List<Student> qryStudentsByGId(int gId);
+        update(sql, student.getName(), student.getSex(), student.getAge(), student.getComm(), student.getGid(), student.getId());
+    }
 
-    /**
-     * 查询指定年级的所有学生信息
-     *
-     * @param gId  年级编号
-     * @param name 学生姓名
-     */
-    List<Student> qryStudentsByGIdAndName(int gId, String name);
+    public void delete(Student student)
+    {
+        String sql = "DELETE FROM student WHERE id = ?";
+
+        delete(sql, student.getId());
+    }
+
+    public Student qryOne(int id)
+    {
+        String sql = "SELECT id, name, sex, age, comm, gid FROM student WHERE id = ?";
+
+        ResultSet rs = getRes(sql, id);
+
+        Student student = null;
+
+        try
+        {
+            while (rs.next())
+            {
+                student = new Student();
+                student.setId(rs.getInt("id"));
+                student.setName(rs.getString("name"));
+                student.setSex(rs.getInt("sex"));
+                student.setAge(rs.getInt("age"));
+                student.setComm(rs.getString("comm"));
+                student.setGid(rs.getInt("gid"));
+
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+
+        return student;
+    }
+
+    public Page qryStudents(int pageIndex, int pageSize)
+    {
+        Page page = new Page();
+
+        String qrySql = "SELECT id, name, sex, age, comm, gid FROM student LIMIT ?, ?";
+
+        List<Map<String, Object>> res = new ArrayList<>();
+
+        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
+
+        try
+        {
+            while (rs.next())
+            {
+                Map<String, Object> map = new HashMap<>();
+
+                map.put("id", rs.getInt("id"));
+                map.put("name", rs.getString("name"));
+                map.put("sex", rs.getInt("sex"));
+                map.put("age", rs.getInt("age"));
+                map.put("comm", rs.getString("comm"));
+                map.put("gid", rs.getInt("gid"));
+
+                res.add(map);
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+
+        String countSql = "SELECT count(*) FROM student";
+
+        int count = qryCount(countSql);
+        int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
+
+        page.setCount(count);
+        page.setPageIndex(pageIndex);
+        page.setPageSize(pageSize);
+        page.setPageTotal(pageTotal);
+        page.setData(res);
+
+        return page;
+    }
+
+    public Page qryStudents(int pageIndex, int pageSize, String name)
+    {
+        Page page = new Page();
+
+        String qrySql = "SELECT id, name, sex, age, comm, gid FROM student WHERE name LIKE CONCAT('%', '" + name + "', '%') LIMIT ?, ?";
+
+        List<Map<String, Object>> res = new ArrayList<>();
+
+        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
+
+        try
+        {
+            while (rs.next())
+            {
+                Map<String, Object> map = new HashMap<>();
+
+                map.put("id", rs.getInt("id"));
+                map.put("name", rs.getString("name"));
+                map.put("sex", rs.getInt("sex"));
+                map.put("age", rs.getInt("age"));
+                map.put("comm", rs.getString("comm"));
+                map.put("gid", rs.getInt("gid"));
+
+                res.add(map);
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+        catch (NullPointerException ignored)
+        {
+        }
+
+        String countSql = "SELECT count(*) FROM student WHERE name LIKE CONCAT('%', ?, '%')";
+
+        int count = qryCount(countSql, name);
+        int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
+
+        page.setCount(count);
+        page.setPageIndex(pageIndex);
+        page.setPageSize(pageSize);
+        page.setPageTotal(pageTotal);
+        page.setData(res);
+
+        return page;
+    }
+
+    public List<Student> qryStudentsByGId(int gId)
+    {
+        String sql = "SELECT id, name, sex, age, comm, gid FROM student WHERE gid = ?";
+
+        ResultSet rs = getRes(sql, gId);
+
+        List<Student> students = new ArrayList<>();
+
+        try
+        {
+            while (rs.next())
+            {
+
+                Student student = new Student();
+
+                student.setId(rs.getInt("id"));
+                student.setName(rs.getString("name"));
+                student.setSex(rs.getInt("sex"));
+                student.setAge(rs.getInt("age"));
+                student.setComm(rs.getString("comm"));
+                student.setGid(rs.getInt("gid"));
+
+                students.add(student);
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+
+        return students;
+    }
+
+    public List<Student> qryStudentsByGIdAndName(int gId, String name)
+    {
+        String sql = "SELECT id, name, sex, age, comm, gid FROM student WHERE gid = ? AND name LIKE CONCAT('%', '" + name + "', '%')";
+
+        ResultSet rs = getRes(sql, gId);
+
+        List<Student> students = new ArrayList<>();
+
+        try
+        {
+            while (rs.next())
+            {
+                Student student = new Student();
+
+                student.setId(rs.getInt("id"));
+                student.setName(rs.getString("name"));
+                student.setSex(rs.getInt("sex"));
+                student.setAge(rs.getInt("age"));
+                student.setComm(rs.getString("comm"));
+                student.setGid(rs.getInt("gid"));
+
+                students.add(student);
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+
+        return students;
+    }
 }

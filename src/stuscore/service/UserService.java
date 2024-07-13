@@ -1,41 +1,53 @@
 package stuscore.service;
 
 import stuscore.comm.Page;
+import stuscore.dao.UserDao;
 import stuscore.entity.User;
 
 /**
- * 用户信息处理业务层代码
+ * 用户信息处理业务层
  */
-public interface UserService extends Service<User>
+public class UserService
 {
-    /**
-     * 用户名是否已存在
-     *
-     * @param userName 用户名
-     */
-    boolean isExitUser(String userName);
+    private final UserDao userDao = new UserDao();
 
-    /**
-     * 依据用户名查询用户信息
-     *
-     * @param userName 用户名
-     */
-    User getUserByName(String userName);
+    public void add(User user)
+    {
+        userDao.add(user);
+    }
 
-    /**
-     * 分页获取用户信息
-     *
-     * @param pageIndex 当前页码
-     * @param pageSize  每页数据量
-     */
-    Page getPageUser(int pageIndex, int pageSize);
+    public void update(User user)
+    {
+        userDao.update(user);
+    }
 
-    /**
-     * 分页获取用户信息
-     *
-     * @param pageIndex 当前页码
-     * @param pageSize  每页数据量
-     * @param userName  用户名
-     */
-    Page getPageUser(int pageIndex, int pageSize, String userName);
+    public void delete(User user)
+    {
+        userDao.delete(user);
+    }
+
+    public User getOne(int id)
+    {
+        return userDao.qryOne(id);
+    }
+
+    public boolean isExitUser(String userName)
+    {
+        return getUserByName(userName) != null;
+    }
+
+    public User getUserByName(String userName)
+    {
+        return userDao.qryUserByName(userName);
+    }
+
+    public Page getPageUser(int pageIndex, int pageSize)
+    {
+        return userDao.qryPageUsers(pageIndex, pageSize);
+    }
+
+    public Page getPageUser(int pageIndex, int pageSize, String userName)
+    {
+        return userDao.qryPageUsers(pageIndex, pageSize, userName);
+    }
 }

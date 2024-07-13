@@ -1,48 +1,60 @@
 package stuscore.service;
 
 import stuscore.comm.Page;
+import stuscore.dao.ETypeDao;
 import stuscore.entity.EType;
 
 import java.util.List;
 
 /**
- * 考试类型信息业务层处理接口
+ * 考试类型信息业务层
  */
-public interface ETypeService extends Service<EType>
+public class ETypeService
 {
-    /**
-     * 考试类型是否存在
-     *
-     * @param name 考试类型名称
-     */
-    boolean isExitTypeByName(String name);
+    private final ETypeDao eTypeDao = new ETypeDao();
 
-    /**
-     * 依据名称查询考试类别信息
-     *
-     * @param name 考试类别名称
-     */
-    EType getETypeByName(String name);
+    public void add(EType eType)
+    {
+        eTypeDao.add(eType);
+    }
 
-    /**
-     * 分页查询考试类别信息
-     *
-     * @param pageIndex 当前页码
-     * @param pageSize  每页数据量
-     */
-    Page getPageETypes(int pageIndex, int pageSize);
+    public void update(EType eType)
+    {
+        eTypeDao.update(eType);
+    }
 
-    /**
-     * 分页查询考试类别信息
-     *
-     * @param pageIndex 当前页码
-     * @param pageSize  每页数据量
-     * @param name      年级名称
-     */
-    Page getPageETypes(int pageIndex, int pageSize, String name);
+    public void delete(EType eType)
+    {
+        eTypeDao.delete(eType);
+    }
 
-    /**
-     * 获取全部考试类型信息
-     */
-    List<EType> getETypes();
+    public EType getOne(int id)
+    {
+        return eTypeDao.qryOne(id);
+    }
+
+    public boolean isExitTypeByName(String name)
+    {
+        return getETypeByName(name) != null;
+    }
+
+    public EType getETypeByName(String name)
+    {
+        return eTypeDao.qryETypeByName(name);
+    }
+
+    public Page getPageETypes(int pageIndex, int pageSize)
+    {
+        return eTypeDao.qryETypes(pageIndex, pageSize);
+    }
+
+    public Page getPageETypes(int pageIndex, int pageSize, String name)
+    {
+        return eTypeDao.qryETypes(pageIndex, pageSize, name);
+    }
+
+    public List<EType> getETypes()
+    {
+        return eTypeDao.qryETypes();
+    }
 }

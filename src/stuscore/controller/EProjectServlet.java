@@ -3,7 +3,6 @@ package stuscore.controller;
 import stuscore.comm.Page;
 import stuscore.entity.EProject;
 import stuscore.service.EProjectService;
-import stuscore.service.impl.EProjectServiceImpl;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -18,7 +17,7 @@ import java.io.IOException;
 @WebServlet("/project")
 public class EProjectServlet extends HttpServlet
 {
-    private final EProjectService eProjectService = new EProjectServiceImpl();
+    private final EProjectService eProjectService = new EProjectService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException

@@ -1,7 +1,6 @@
 package stuscore.controller;
 
 import stuscore.service.ScoreService;
-import stuscore.service.impl.ScoreServiceImpl;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -16,7 +15,7 @@ import java.io.IOException;
 @WebServlet("/score")
 public class ScoreServlet extends HttpServlet
 {
-    private final ScoreService scoreService = new ScoreServiceImpl();
+    private final ScoreService scoreService = new ScoreService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException

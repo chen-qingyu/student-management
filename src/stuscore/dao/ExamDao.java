@@ -3,26 +3,166 @@ package stuscore.dao;
 import stuscore.comm.Page;
 import stuscore.entity.Exam;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
- * 考试信息数据处理接口
+ * 考试信息数据处理
  */
-public interface ExamDao extends Dao<Exam>
+public class ExamDao extends BaseDao
 {
+    public void add(Exam exam)
+    {
+        String sql = "INSERT INTO exam (name, etime, intro, epid, etid, gid) VALUES (?, ?, ?, ?, ?, ?)";
 
-    /**
-     * 分页查询考试信息
-     *
-     * @param pageIndex 当前页码
-     * @param pageSize  每页数据量
-     */
-    Page qryExams(int pageIndex, int pageSize);
+        add(sql, exam.getName(), exam.geteTime(), exam.getIntro(), exam.getEpId(), exam.getEtId(), exam.getgId());
+    }
 
-    /**
-     * 分页查询考试信息
-     *
-     * @param pageIndex 当前页码
-     * @param pageSize  每页数据量
-     * @param name      考试名称
-     */
-    Page qryExams(int pageIndex, int pageSize, String name);
+    public void update(Exam exam)
+    {
+        String sql = "UPDATE exam SET name = ?, etime = ?, intro = ?, epid = ?, etid = ?, gid = ? WHERE id = ?";
+
+        update(sql, exam.getName(), exam.geteTime(), exam.getIntro(), exam.getEpId(), exam.getEtId(), exam.getgId(), exam.getId());
+    }
+
+    public void delete(Exam exam)
+    {
+        // DEBUG 先删除考试 eId 对应的成绩记录，不然无法删除考试表
+        String sqlpre = "DELETE FROM score WHERE eid = ?";
+
+        delete(sqlpre, exam.getId());
+
+        String sql = "DELETE FROM exam WHERE id = ?";
+
+        delete(sql, exam.getId());
+    }
+
+    public Exam qryOne(int id)
+    {
+        String sql = "SELECT id, name, etime, intro, epid, etid, gid FROM exam WHERE id = ?";
+
+        ResultSet rs = getRes(sql, id);
+
+        Exam exam = null;
+
+        try
+        {
+            while (rs.next())
+            {
+                exam = new Exam();
+                exam.setId(rs.getInt("id"));
+                exam.setName(rs.getString("name"));
+                exam.seteTime(rs.getString("etime"));
+                exam.setIntro(rs.getString("intro"));
+                exam.setEpId(rs.getInt("epid"));
+                exam.setEtId(rs.getInt("etid"));
+                exam.setgId(rs.getInt("gid"));
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+
+        return exam;
+    }
+
+    public Page qryExams(int pageIndex, int pageSize)
+    {
+        Page page = new Page();
+
+        String qrySql = "SELECT id, name, etime, intro, epid, etid, gid FROM exam LIMIT ?, ?";
+
+        List<Map<String, Object>> res = new ArrayList<>();
+
+        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
+
+        try
+        {
+            while (rs.next())
+            {
+                Map<String, Object> map = new HashMap<>();
+
+                map.put("id", rs.getInt("id"));
+                map.put("name", rs.getString("name"));
+                map.put("etime", rs.getString("etime"));
+                map.put("intro", rs.getString("intro"));
+                map.put("epid", rs.getInt("epid"));
+                map.put("etid", rs.getInt("etid"));
+                map.put("gid", rs.getInt("gid"));
+
+                res.add(map);
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+        catch (NullPointerException ignored)
+        {
+        }
+
+        String countSql = "SELECT count(*) FROM exam";
+
+        int count = qryCount(countSql);
+        int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
+
+        page.setCount(count);
+        page.setPageIndex(pageIndex);
+        page.setPageSize(pageSize);
+        page.setPageTotal(pageTotal);
+        page.setData(res);
+
+        return page;
+    }
+
+    public Page qryExams(int pageIndex, int pageSize, String name)
+    {
+        Page page = new Page();
+
+        String qrySql = "SELECT id, name, etime, intro, epid, etid, gid FROM exam WHERE name LIKE CONCAT('%', '" + name + "', '%') LIMIT ?, ?";
+
+        List<Map<String, Object>> res = new ArrayList<>();
+
+        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
+
+        try
+        {
+            while (rs.next())
+            {
+                Map<String, Object> map = new HashMap<>();
+
+                map.put("id", rs.getInt("id"));
+                map.put("name", rs.getString("name"));
+                map.put("etime", rs.getString("etime"));
+                map.put("intro", rs.getString("intro"));
+                map.put("epid", rs.getInt("epid"));
+                map.put("etid", rs.getInt("etid"));
+                map.put("gid", rs.getInt("gid"));
+
+                res.add(map);
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+
+        String countSql = "SELECT count(*) FROM exam WHERE name LIKE CONCAT('%', ?, '%')";
+
+        int count = qryCount(countSql, name);
+        int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
+
+        page.setCount(count);
+        page.setPageIndex(pageIndex);
+        page.setPageSize(pageSize);
+        page.setPageTotal(pageTotal);
+        page.setData(res);
+
+        return page;
+    }
 }

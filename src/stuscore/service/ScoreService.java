@@ -1,26 +1,75 @@
 package stuscore.service;
 
+import stuscore.dao.ScoreDao;
 import stuscore.entity.Score;
 
 /**
- * 学生成绩业务层数据处理接口
+ * 学生成绩业务层
  */
-public interface ScoreService extends Service<Score>
+public class ScoreService
 {
-    /**
-     * 编辑学生成绩
-     *
-     * @param sIds   学生编号集合
-     * @param scores 学生成绩集合
-     * @param eId    考试编号
-     */
-    void editScore(String[] sIds, String[] scores, int eId);
+    private final ScoreDao scoreDao = new ScoreDao();
 
-    /**
-     * 获取指定的学生成绩
-     *
-     * @param sId 学生编号
-     * @param eId 考试编号
-     */
-    Score getScore(int sId, int eId);
+    public void add(Score score)
+    {
+        scoreDao.add(score);
+    }
+
+    public void update(Score score)
+    {
+        scoreDao.update(score);
+    }
+
+    public void delete(Score score)
+    {
+        scoreDao.delete(score);
+    }
+
+    public void editScore(String[] sIds, String[] scores, int eId)
+    {
+        for (int i = 0; i < sIds.length; i++)
+        {
+            // DEBUG 修复不能清空成绩的bug
+            int sId = Integer.parseInt(sIds[i]);
+            double score = Double.parseDouble(scores[i]);
+            int flag = 0;
+            if (scores[i] == null || scores[i].equals(""))
+            {
+                flag = 1;
+            }
+
+            Score temp = getScore(sId, eId);
+
+            if (temp == null)
+            {
+                temp = new Score();
+                temp.setEid(eId);
+                temp.setSid(sId);
+                temp.setScore(score);
+
+                scoreDao.add(temp);
+            }
+            else if (flag == 1)
+            {
+                scoreDao.delete(temp);
+            }
+            else
+            {
+                temp.setScore(score);
+
+                scoreDao.update(temp);
+            }
+        }
+
+    }
+
+    public Score getScore(int sId, int eId)
+    {
+        return scoreDao.qryScore(sId, eId);
+    }
+
+    public Score getOne(int id)
+    {
+        return null;
+    }
 }

@@ -3,7 +3,6 @@ package stuscore.controller;
 import stuscore.comm.Page;
 import stuscore.entity.EType;
 import stuscore.service.ETypeService;
-import stuscore.service.impl.ETypeServiceImpl;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -18,7 +17,7 @@ import java.io.IOException;
 @WebServlet("/type")
 public class ETypeServlet extends HttpServlet
 {
-    private final ETypeService eTypeService = new ETypeServiceImpl();
+    private final ETypeService eTypeService = new ETypeService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException

@@ -1,48 +1,60 @@
 package stuscore.service;
 
 import stuscore.comm.Page;
+import stuscore.dao.GradeDao;
 import stuscore.entity.Grade;
 
 import java.util.List;
 
 /**
- * 年级信息业务层处理接口
+ * 年级信息业务层数据处理
  */
-public interface GradeService extends Service<Grade>
+public class GradeService
 {
-    /**
-     * 年级是否存在
-     *
-     * @param name 年级名称
-     */
-    boolean isExitGrade(String name);
+    private final GradeDao gradeDao = new GradeDao();
 
-    /**
-     * 依据名称查询年级信息
-     *
-     * @param name 年级名称
-     */
-    Grade getGradeByName(String name);
+    public void add(Grade grade)
+    {
+        gradeDao.add(grade);
+    }
 
-    /**
-     * 分页查询年级信息
-     *
-     * @param pageIndex 当前页码
-     * @param pageSize  每页数据量
-     */
-    Page getPageGrades(int pageIndex, int pageSize);
+    public void update(Grade grade)
+    {
+        gradeDao.update(grade);
+    }
 
-    /**
-     * 分页查询年级信息
-     *
-     * @param pageIndex 当前页码
-     * @param pageSize  每页数据量
-     * @param name      年级名称
-     */
-    Page getPageGrades(int pageIndex, int pageSize, String name);
+    public void delete(Grade grade)
+    {
+        gradeDao.delete(grade);
+    }
 
-    /**
-     * 获取所有年级信息
-     */
-    List<Grade> getGrades();
+    public Grade getOne(int id)
+    {
+        return gradeDao.qryOne(id);
+    }
+
+    public boolean isExitGrade(String name)
+    {
+        return getGradeByName(name) != null;
+    }
+
+    public Grade getGradeByName(String name)
+    {
+        return gradeDao.qryGradeByName(name);
+    }
+
+    public Page getPageGrades(int pageIndex, int pageSize)
+    {
+        return gradeDao.qryGrades(pageIndex, pageSize);
+    }
+
+    public Page getPageGrades(int pageIndex, int pageSize, String name)
+    {
+        return gradeDao.qryGrades(pageIndex, pageSize, name);
+    }
+
+    public List<Grade> getGrades()
+    {
+        return gradeDao.qryGrades();
+    }
 }

@@ -3,7 +3,6 @@ package stuscore.controller;
 import stuscore.comm.Page;
 import stuscore.entity.Grade;
 import stuscore.service.GradeService;
-import stuscore.service.impl.GradeServiceImpl;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -18,8 +17,7 @@ import java.io.IOException;
 @WebServlet("/grade")
 public class GradeServlet extends HttpServlet
 {
-
-    private final GradeService gradeService = new GradeServiceImpl();
+    private final GradeService gradeService = new GradeService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
