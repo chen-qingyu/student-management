@@ -28,23 +28,15 @@ public class LoginServlet extends HttpServlet
 
         User user = userService.getUserByName(userName);
 
-        if (user == null)
+        if (user == null || !user.getPassWord().equals(passWord))
         {
-            request.setAttribute("error", "用户名输入错误");
+            request.setAttribute("error", "账号或密码错误");
             request.getRequestDispatcher("/login.jsp").forward(request, response);
         }
         else
         {
-            if (user.getPassWord().equals(passWord))
-            {
-                request.getSession().setAttribute("user", user);
-                response.sendRedirect("/stuscore/");
-            }
-            else
-            {
-                request.setAttribute("error", "用户密码输入错误");
-                request.getRequestDispatcher("/login.jsp").forward(request, response);
-            }
+            request.getSession().setAttribute("user", user);
+            response.sendRedirect("/stuscore/");
         }
     }
 

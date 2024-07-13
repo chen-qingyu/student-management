@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <!DOCTYPE html>
 <html lang="zh">
 	<meta charset="UTF-8">
@@ -22,6 +23,7 @@
 					</span>
 					<input type="password" name="passWord"/>
 				</div>
+				<c:out value="${error}"/>
 				<div class="form-btn">
 					<button type="submit">提交</button>
 					<button type="reset">重置</button>
