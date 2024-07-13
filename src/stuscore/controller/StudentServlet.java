@@ -1,8 +1,8 @@
 package stuscore.controller;
 
 import stuscore.comm.Page;
-import stuscore.entity.Grade;
-import stuscore.entity.Student;
+import stuscore.model.Grade;
+import stuscore.model.Student;
 import stuscore.service.GradeService;
 import stuscore.service.StudentService;
 

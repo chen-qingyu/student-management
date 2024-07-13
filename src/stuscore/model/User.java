@@ -1,4 +1,4 @@
-package stuscore.entity;
+package stuscore.model;
 
 /**
  * 用户信息实体类

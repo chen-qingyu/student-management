@@ -1,7 +1,7 @@
 package stuscore.dao;
 
 import stuscore.comm.Page;
-import stuscore.entity.Grade;
+import stuscore.model.Grade;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

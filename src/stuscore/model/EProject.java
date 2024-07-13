@@ -1,4 +1,4 @@
-package stuscore.entity;
+package stuscore.model;
 
 /**
  * 考试科目实体类

@@ -1,7 +1,7 @@
 package stuscore.controller;
 
 import stuscore.comm.Page;
-import stuscore.entity.EType;
+import stuscore.model.EType;
 import stuscore.service.ETypeService;
 
 import javax.servlet.ServletException;

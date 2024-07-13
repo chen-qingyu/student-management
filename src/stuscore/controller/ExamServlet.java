@@ -1,10 +1,10 @@
 package stuscore.controller;
 
 import stuscore.comm.Page;
-import stuscore.entity.EProject;
-import stuscore.entity.EType;
-import stuscore.entity.Exam;
-import stuscore.entity.Grade;
+import stuscore.model.EProject;
+import stuscore.model.EType;
+import stuscore.model.Exam;
+import stuscore.model.Grade;
 import stuscore.service.*;
 
 import javax.servlet.ServletException;

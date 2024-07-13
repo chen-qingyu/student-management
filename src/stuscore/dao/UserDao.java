@@ -1,7 +1,7 @@
 package stuscore.dao;
 
 import stuscore.comm.Page;
-import stuscore.entity.User;
+import stuscore.model.User;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

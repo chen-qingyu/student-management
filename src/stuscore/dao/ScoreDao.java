@@ -1,6 +1,6 @@
 package stuscore.dao;
 
-import stuscore.entity.Score;
+import stuscore.model.Score;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

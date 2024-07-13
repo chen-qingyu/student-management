@@ -1,6 +1,6 @@
 package stuscore.controller;
 
-import stuscore.entity.User;
+import stuscore.model.User;
 import stuscore.service.UserService;
 
 import javax.servlet.ServletException;

@@ -1,7 +1,7 @@
 package stuscore.controller;
 
 import stuscore.comm.Page;
-import stuscore.entity.Grade;
+import stuscore.model.Grade;
 import stuscore.service.GradeService;
 
 import javax.servlet.ServletException;

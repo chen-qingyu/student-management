@@ -5,10 +5,10 @@ import stuscore.dao.EProjectDao;
 import stuscore.dao.ETypeDao;
 import stuscore.dao.ExamDao;
 import stuscore.dao.GradeDao;
-import stuscore.entity.EProject;
-import stuscore.entity.EType;
-import stuscore.entity.Exam;
-import stuscore.entity.Grade;
+import stuscore.model.EProject;
+import stuscore.model.EType;
+import stuscore.model.Exam;
+import stuscore.model.Grade;
 
 import java.util.Map;
 

@@ -1,9 +1,9 @@
-package stuscore.entity;
+package stuscore.model;
 
 /**
- * 年级信息实体类
+ * 考试类型实体类
  */
-public class Grade
+public class EType
 {
     private int id;
 
@@ -44,6 +44,6 @@ public class Grade
     @Override
     public String toString()
     {
-        return "Grade [id=" + id + ", name=" + name + ", comm=" + comm + "]";
+        return "EType [id=" + id + ", name=" + name + ", comm=" + comm + "]";
     }
 }

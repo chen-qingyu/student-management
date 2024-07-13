@@ -1,7 +1,7 @@
 package stuscore.service;
 
 import stuscore.dao.ScoreDao;
-import stuscore.entity.Score;
+import stuscore.model.Score;
 
 /**
  * 学生成绩业务层

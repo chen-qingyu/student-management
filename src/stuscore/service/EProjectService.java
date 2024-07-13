@@ -2,7 +2,7 @@ package stuscore.service;
 
 import stuscore.comm.Page;
 import stuscore.dao.EProjectDao;
-import stuscore.entity.EProject;
+import stuscore.model.EProject;
 
 import java.util.List;
 

@@ -2,7 +2,7 @@ package stuscore.service;
 
 import stuscore.comm.Page;
 import stuscore.dao.UserDao;
-import stuscore.entity.User;
+import stuscore.model.User;
 
 /**
  * 用户信息处理业务层

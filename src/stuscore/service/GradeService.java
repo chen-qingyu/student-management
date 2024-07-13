@@ -2,7 +2,7 @@ package stuscore.service;
 
 import stuscore.comm.Page;
 import stuscore.dao.GradeDao;
-import stuscore.entity.Grade;
+import stuscore.model.Grade;
 
 import java.util.List;
 

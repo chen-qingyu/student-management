@@ -4,9 +4,9 @@ import stuscore.comm.Page;
 import stuscore.dao.GradeDao;
 import stuscore.dao.ScoreDao;
 import stuscore.dao.StudentDao;
-import stuscore.entity.Grade;
-import stuscore.entity.Score;
-import stuscore.entity.Student;
+import stuscore.model.Grade;
+import stuscore.model.Score;
+import stuscore.model.Student;
 
 import java.util.ArrayList;
 import java.util.HashMap;
