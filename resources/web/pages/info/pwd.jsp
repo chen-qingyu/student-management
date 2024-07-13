@@ -33,7 +33,7 @@
 								原始密码
 							</span>
 							<input type="password" name="oldPwd" />
-							<span style="color:red;width:180px;"> ${error }</span>
+							<span style="color:red;width:180px;"> ${error}</span>
 						</div>
 						<div class="form-input">
 							<span>

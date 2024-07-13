@@ -28,7 +28,7 @@ public class LoginServlet extends HttpServlet
 
         User user = userService.getUserByName(userName);
 
-        if (user == null || !user.getPassWord().equals(passWord))
+        if (user == null || !user.getPassword().equals(passWord))
         {
             request.setAttribute("error", "账号或密码错误");
             request.getRequestDispatcher("/login.jsp").forward(request, response);

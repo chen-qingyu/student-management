@@ -110,8 +110,8 @@ public class UserServlet extends HttpServlet
         else
         {
             User user = new User();
-            user.setUserName(userName);
-            user.setPassWord(passWord);
+            user.setUsername(userName);
+            user.setPassword(passWord);
             user.setComm(comm);
             user.setCreateTime(createTime);
             user.setType(1);
@@ -133,7 +133,7 @@ public class UserServlet extends HttpServlet
 
         User user = userService.getOne(id);
 
-        if (!userName.equals(user.getUserName()) && isExit(userName))
+        if (!userName.equals(user.getUsername()) && isExit(userName))
         {
             request.setAttribute("error", "要修改的用户已存在");
 
@@ -141,7 +141,7 @@ public class UserServlet extends HttpServlet
         }
         else
         {
-            user.setUserName(userName);
+            user.setUsername(userName);
             user.setComm(comm);
 
             userService.update(user);

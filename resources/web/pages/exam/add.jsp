@@ -45,8 +45,8 @@
 								考试班级
 							</span>
 							<select name="gId">
-								<c:forEach var="grade" items="${grades }">
-									<option value="${grade.id }">${grade.name }</option>
+								<c:forEach var="grade" items="${grades}">
+									<option value="${grade.id}">${grade.name}</option>
 								</c:forEach>
 							</select>
 						</div>
@@ -55,8 +55,8 @@
 								考试类型
 							</span>
 							<select name="etId">
-								<c:forEach var="type" items="${types }">
-									<option value="${type.id }">${type.name }</option>
+								<c:forEach var="type" items="${types}">
+									<option value="${type.id}">${type.name}</option>
 								</c:forEach>
 							</select>
 						</div>
@@ -65,8 +65,8 @@
 								考试科目
 							</span>
 							<select name="epId">
-								<c:forEach var="project" items="${projects }">
-									<option value="${project.id }">${project.name }</option>
+								<c:forEach var="project" items="${projects}">
+									<option value="${project.id}">${project.name}</option>
 								</c:forEach>
 							</select>
 						</div>

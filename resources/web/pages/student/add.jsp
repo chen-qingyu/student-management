@@ -45,8 +45,8 @@
 								所属年级
 							</span>
 							<select name="gid">
-								<c:forEach var="grade" items="${grades }">
-									<option value="${grade.id }">${grade.name }</option>
+								<c:forEach var="grade" items="${grades}">
+									<option value="${grade.id}">${grade.name}</option>
 								</c:forEach>
 							</select>
 						</div>

@@ -1,14 +1,14 @@
 package stuscore.service;
 
 import stuscore.comm.Page;
-import stuscore.dao.EProjectDao;
+import stuscore.dao.ClassDao;
 import stuscore.dao.ETypeDao;
 import stuscore.dao.ExamDao;
-import stuscore.dao.GradeDao;
-import stuscore.model.EProject;
+import stuscore.dao.SubjectDao;
+import stuscore.model.Classroom;
 import stuscore.model.EType;
 import stuscore.model.Exam;
-import stuscore.model.Grade;
+import stuscore.model.Subject;
 
 import java.util.Map;
 
@@ -21,9 +21,9 @@ public class ExamService
 
     private final ETypeDao eTypeDao = new ETypeDao();
 
-    private final EProjectDao eProjectDao = new EProjectDao();
+    private final SubjectDao subjectDao = new SubjectDao();
 
-    private final GradeDao gradeDao = new GradeDao();
+    private final ClassDao classDao = new ClassDao();
 
     public void add(Exam exam)
     {
@@ -42,12 +42,12 @@ public class ExamService
 
     public Exam getOne(int id)
     {
-        return examDao.qryOne(id);
+        return examDao.selectById(id);
     }
 
     public Page getPageExams(int pageIndex, int pageSize)
     {
-        Page page = examDao.qryExams(pageIndex, pageSize);
+        Page page = examDao.selectPage(pageIndex, pageSize);
 
         for (Map<String, Object> map : page.getData())
         {
@@ -56,14 +56,14 @@ public class ExamService
             int gId = (int) map.get("gid");
 
             EType eType = eTypeDao.qryOne(etId);
-            EProject eProject = eProjectDao.qryOne(epId);
-            Grade grade = gradeDao.qryOne(gId);
+            Subject subject = subjectDao.qryOne(epId);
+            Classroom classroom = classDao.selectById(gId);
 
-            if (eType != null && eProject != null && grade != null)
+            if (eType != null && subject != null && classroom != null)
             {
                 map.put("tname", eType.getName());
-                map.put("pname", eProject.getName());
-                map.put("gname", grade.getName());
+                map.put("pname", subject.getName());
+                map.put("gname", classroom.getName());
             }
         }
 
@@ -72,7 +72,7 @@ public class ExamService
 
     public Page getPageExams(int pageIndex, int pageSize, String name)
     {
-        Page page = examDao.qryExams(pageIndex, pageSize, name);
+        Page page = examDao.selectPage(pageIndex, pageSize, name);
 
         for (Map<String, Object> map : page.getData())
         {
@@ -81,12 +81,12 @@ public class ExamService
             int gId = (int) map.get("gid");
 
             EType eType = eTypeDao.qryOne(etId);
-            EProject eProject = eProjectDao.qryOne(epId);
-            Grade grade = gradeDao.qryOne(gId);
+            Subject subject = subjectDao.qryOne(epId);
+            Classroom classroom = classDao.selectById(gId);
 
             map.put("tname", eType.getName());
-            map.put("pname", eProject.getName());
-            map.put("gname", grade.getName());
+            map.put("pname", subject.getName());
+            map.put("gname", classroom.getName());
         }
 
         return page;

@@ -43,8 +43,8 @@ public class ScoreService
             if (temp == null)
             {
                 temp = new Score();
-                temp.setEid(eId);
-                temp.setSid(sId);
+                temp.setExamId(eId);
+                temp.setStudentId(sId);
                 temp.setScore(score);
 
                 scoreDao.add(temp);

@@ -19,14 +19,14 @@ public class UserDao extends BaseDao
     {
         String sql = "INSERT INTO user (username, password, type, createtime, comm) VALUES (?, ?, ?, ?, ?)";
 
-        add(sql, user.getUserName(), user.getPassWord(), user.getType(), user.getCreateTime(), user.getComm());
+        add(sql, user.getUsername(), user.getPassword(), user.getType(), user.getCreateTime(), user.getComm());
     }
 
     public void update(User user)
     {
         String sql = "UPDATE user SET username = ?, password = ?, type = ?, createtime = ?, comm = ? WHERE id = ?";
 
-        update(sql, user.getUserName(), user.getPassWord(), user.getType(), user.getCreateTime(), user.getComm(), user.getId());
+        update(sql, user.getUsername(), user.getPassword(), user.getType(), user.getCreateTime(), user.getComm(), user.getId());
     }
 
     public void delete(User user)
@@ -40,7 +40,7 @@ public class UserDao extends BaseDao
     {
         String sql = "SELECT id, username, password, type, createtime, comm FROM user WHERE id = ?";
 
-        ResultSet rs = getRes(sql, id);
+        ResultSet rs = query(sql, id);
 
         User user = null;
 
@@ -49,8 +49,8 @@ public class UserDao extends BaseDao
             while (rs.next())
             {
                 user = new User();
-                user.setUserName(rs.getString("username"));
-                user.setPassWord(rs.getString("password"));
+                user.setUsername(rs.getString("username"));
+                user.setPassword(rs.getString("password"));
                 user.setType(rs.getInt("type"));
                 user.setCreateTime(rs.getString("createtime"));
                 user.setComm(rs.getString("comm"));
@@ -69,7 +69,7 @@ public class UserDao extends BaseDao
     {
         String sql = "SELECT id, username, password, type, createtime, comm FROM user WHERE username = ?";
 
-        ResultSet rs = getRes(sql, userName);
+        ResultSet rs = query(sql, userName);
 
         User user = null;
 
@@ -78,8 +78,8 @@ public class UserDao extends BaseDao
             while (rs.next())
             {
                 user = new User();
-                user.setUserName(rs.getString("username"));
-                user.setPassWord(rs.getString("password"));
+                user.setUsername(rs.getString("username"));
+                user.setPassword(rs.getString("password"));
                 user.setType(rs.getInt("type"));
                 user.setCreateTime(rs.getString("createtime"));
                 user.setComm(rs.getString("comm"));
@@ -103,7 +103,7 @@ public class UserDao extends BaseDao
 
         String sql = "SELECT id, username, password, type, createtime, comm FROM user LIMIT ?, ?";
 
-        ResultSet rs = getRes(sql, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = query(sql, (pageIndex - 1) * pageSize, pageSize);
 
         List<Map<String, Object>> res = new ArrayList<>();
 
@@ -148,7 +148,7 @@ public class UserDao extends BaseDao
 
         String sql = "SELECT id, username, password, type, createtime, comm FROM user WHERE username LIKE CONCAT('%', ?, '%') LIMIT ?, ? ";
 
-        ResultSet rs = getRes(sql, userName, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = query(sql, userName, (pageIndex - 1) * pageSize, pageSize);
 
         List<Map<String, Object>> res = new ArrayList<>();
 

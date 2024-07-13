@@ -38,16 +38,16 @@
 							<span>
 								科目名称
 							</span>
-							<input type="text" name="name" value="${project.name }"/>
-							<span style="color:red;width:180px;"> ${error }</span>
+							<input type="text" name="name" value="${project.name}"/>
+							<span style="color:red;width:180px;"> ${error}</span>
 						</div>
 						<div class="form-input">
 							<span>
 								备注说明
 							</span>
-							<textarea  name="comm" cols="90" rows="5">${project.comm }</textarea>
+							<textarea  name="comm" cols="90" rows="5">${project.comm}</textarea>
 						</div>
-						<input type="hidden" name="id" value="${project.id }"/>
+						<input type="hidden" name="id" value="${project.id}"/>
 						<div class="form-btn">
 							<button class="form-btn-sub" type="submit">提交</button>
 							<button class="form-btn-res" type="reset">重置</button>

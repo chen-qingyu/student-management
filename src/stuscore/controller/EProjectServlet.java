@@ -1,7 +1,7 @@
 package stuscore.controller;
 
 import stuscore.comm.Page;
-import stuscore.model.EProject;
+import stuscore.model.Subject;
 import stuscore.service.EProjectService;
 
 import javax.servlet.ServletException;
@@ -68,11 +68,11 @@ public class EProjectServlet extends HttpServlet
         }
         else
         {
-            EProject eProject = new EProject();
-            eProject.setName(name);
-            eProject.setComm(comm);
+            Subject subject = new Subject();
+            subject.setName(name);
+            subject.setComm(comm);
 
-            eProjectService.add(eProject);
+            eProjectService.add(subject);
 
             response.sendRedirect("/stuscore/project?action=page&pageIndex=1&pageSize=10");
         }
@@ -87,9 +87,9 @@ public class EProjectServlet extends HttpServlet
         String name = request.getParameter("name");
         String comm = request.getParameter("comm");
 
-        EProject eProject = eProjectService.getOne(id);
+        Subject subject = eProjectService.getOne(id);
 
-        if (!name.equals(eProject.getName()) && isExit(name))
+        if (!name.equals(subject.getName()) && isExit(name))
         {
             request.setAttribute("error", "要修改信息已存在");
 
@@ -97,10 +97,10 @@ public class EProjectServlet extends HttpServlet
         }
         else
         {
-            eProject.setName(name);
-            eProject.setComm(comm);
+            subject.setName(name);
+            subject.setComm(comm);
 
-            eProjectService.update(eProject);
+            eProjectService.update(subject);
 
             response.sendRedirect("/stuscore/project?action=page&pageIndex=1&pageSize=10");
         }
@@ -113,9 +113,9 @@ public class EProjectServlet extends HttpServlet
     {
         int id = Integer.parseInt(request.getParameter("id"));
 
-        EProject eProject = eProjectService.getOne(id);
+        Subject subject = eProjectService.getOne(id);
 
-        eProjectService.delete(eProject);
+        eProjectService.delete(subject);
 
         response.sendRedirect("/stuscore/project?action=page&pageIndex=1&pageSize=10");
     }
@@ -127,9 +127,9 @@ public class EProjectServlet extends HttpServlet
     {
         int id = Integer.parseInt(request.getParameter("id"));
 
-        EProject eProject = eProjectService.getOne(id);
+        Subject subject = eProjectService.getOne(id);
 
-        request.setAttribute("project", eProject);
+        request.setAttribute("project", subject);
 
         request.getRequestDispatcher("/pages/project/upd.jsp").forward(request, response);
     }

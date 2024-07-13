@@ -1,15 +1,13 @@
 package stuscore.model;
 
 /**
- * 考试科目实体类
+ * 科目实体类
  */
-public class EProject
+public class Subject
 {
     private int id;
 
     private String name;
-
-    private String comm;
 
     public int getId()
     {
@@ -29,21 +27,5 @@ public class EProject
     public void setName(String name)
     {
         this.name = name;
-    }
-
-    public String getComm()
-    {
-        return comm;
-    }
-
-    public void setComm(String comm)
-    {
-        this.comm = comm;
-    }
-
-    @Override
-    public String toString()
-    {
-        return "EProject [id=" + id + ", name=" + name + ", comm=" + comm + "]";
     }
 }

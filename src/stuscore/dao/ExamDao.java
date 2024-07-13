@@ -17,50 +17,47 @@ public class ExamDao extends BaseDao
 {
     public void add(Exam exam)
     {
-        String sql = "INSERT INTO exam (name, etime, intro, epid, etid, gid) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO exam (subject, date, cid) VALUES (?, ?, ?)";
 
-        add(sql, exam.getName(), exam.geteTime(), exam.getIntro(), exam.getEpId(), exam.getEtId(), exam.getgId());
+        update(sql, exam.getSubjectId(), exam.getDate(), exam.getClassId());
     }
 
     public void update(Exam exam)
     {
-        String sql = "UPDATE exam SET name = ?, etime = ?, intro = ?, epid = ?, etid = ?, gid = ? WHERE id = ?";
+        String sql = "UPDATE exam SET subject = ?, date = ?, cid = ? WHERE id = ?";
 
-        update(sql, exam.getName(), exam.geteTime(), exam.getIntro(), exam.getEpId(), exam.getEtId(), exam.getgId(), exam.getId());
+        update(sql, exam.getSubjectId(), exam.getDate(), exam.getClassId(), exam.getId());
     }
 
     public void delete(Exam exam)
     {
-        // DEBUG 先删除考试 eId 对应的成绩记录，不然无法删除考试表
-        String sqlpre = "DELETE FROM score WHERE eid = ?";
+        // 先删除考试 eid 对应的成绩记录，不然无法删除考试表
+        String pre = "DELETE FROM score WHERE eid = ?";
 
-        delete(sqlpre, exam.getId());
+        update(pre, exam.getId());
 
         String sql = "DELETE FROM exam WHERE id = ?";
 
-        delete(sql, exam.getId());
+        update(sql, exam.getId());
     }
 
-    public Exam qryOne(int id)
+    public Exam selectById(int id)
     {
-        String sql = "SELECT id, name, etime, intro, epid, etid, gid FROM exam WHERE id = ?";
+        String sql = "SELECT * FROM exam WHERE id = ?";
 
-        ResultSet rs = getRes(sql, id);
+        ResultSet rs = query(sql, id);
 
         Exam exam = null;
 
         try
         {
-            while (rs.next())
+            if (rs.next())
             {
                 exam = new Exam();
                 exam.setId(rs.getInt("id"));
-                exam.setName(rs.getString("name"));
-                exam.seteTime(rs.getString("etime"));
-                exam.setIntro(rs.getString("intro"));
-                exam.setEpId(rs.getInt("epid"));
-                exam.setEtId(rs.getInt("etid"));
-                exam.setgId(rs.getInt("gid"));
+                exam.setSubjectId(rs.getInt("subject_id"));
+                exam.setDate(rs.getString("date"));
+                exam.setClassId(rs.getInt("class_id"));
             }
         }
         catch (SQLException e)
@@ -71,15 +68,15 @@ public class ExamDao extends BaseDao
         return exam;
     }
 
-    public Page qryExams(int pageIndex, int pageSize)
+    public Page selectPage(int pageIndex, int pageSize)
     {
         Page page = new Page();
 
-        String qrySql = "SELECT id, name, etime, intro, epid, etid, gid FROM exam LIMIT ?, ?";
+        String qrySql = "SELECT * FROM exam LIMIT ?, ?";
 
         List<Map<String, Object>> res = new ArrayList<>();
 
-        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = query(qrySql, (pageIndex - 1) * pageSize, pageSize);
 
         try
         {
@@ -88,47 +85,41 @@ public class ExamDao extends BaseDao
                 Map<String, Object> map = new HashMap<>();
 
                 map.put("id", rs.getInt("id"));
-                map.put("name", rs.getString("name"));
-                map.put("etime", rs.getString("etime"));
-                map.put("intro", rs.getString("intro"));
-                map.put("epid", rs.getInt("epid"));
-                map.put("etid", rs.getInt("etid"));
-                map.put("gid", rs.getInt("gid"));
+                map.put("subject_id", rs.getInt("subject_id"));
+                map.put("date", rs.getString("date"));
+                map.put("class_id", rs.getInt("class_id"));
 
                 res.add(map);
             }
+
+            String countSql = "SELECT count(*) FROM exam";
+
+            int count = query(countSql).getFetchSize();
+            int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
+
+            page.setCount(count);
+            page.setPageIndex(pageIndex);
+            page.setPageSize(pageSize);
+            page.setPageTotal(pageTotal);
+            page.setData(res);
         }
         catch (SQLException e)
         {
             e.printStackTrace();
         }
-        catch (NullPointerException ignored)
-        {
-        }
-
-        String countSql = "SELECT count(*) FROM exam";
-
-        int count = qryCount(countSql);
-        int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
-
-        page.setCount(count);
-        page.setPageIndex(pageIndex);
-        page.setPageSize(pageSize);
-        page.setPageTotal(pageTotal);
-        page.setData(res);
 
         return page;
     }
 
-    public Page qryExams(int pageIndex, int pageSize, String name)
+    public Page selectPage(int pageIndex, int pageSize, String name)
     {
         Page page = new Page();
 
-        String qrySql = "SELECT id, name, etime, intro, epid, etid, gid FROM exam WHERE name LIKE CONCAT('%', '" + name + "', '%') LIMIT ?, ?";
+        String qrySql = "SELECT * FROM exam WHERE name LIKE CONCAT('%', '" + name + "', '%') LIMIT ?, ?";
 
         List<Map<String, Object>> res = new ArrayList<>();
 
-        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = query(qrySql, (pageIndex - 1) * pageSize, pageSize);
 
         try
         {

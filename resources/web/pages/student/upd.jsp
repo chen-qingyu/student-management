@@ -38,20 +38,20 @@
 							<span>
 								学生姓名
 							</span>
-							<input type="text" name="name" value="${student.name }"/>
+							<input type="text" name="name" value="${student.name}"/>
 						</div>
 						<div class="form-select">
 							<span>
 								所属年级
 							</span>
 							<select name="gid">
-								<c:forEach var="grade" items="${grades }">
+								<c:forEach var="grade" items="${grades}">
 									<c:choose>
-										<c:when test="${student.gid == grade.id }">
-											<option value="${grade.id }" selected="selected">${grade.name }</option>
+										<c:when test="${student.gid == grade.id}">
+											<option value="${grade.id}" selected="selected">${grade.name}</option>
 										</c:when>
 										<c:otherwise>
-											<option value="${grade.id }">${grade.name }</option>
+											<option value="${grade.id}">${grade.name}</option>
 										</c:otherwise>
 									</c:choose>
 								</c:forEach>
@@ -62,7 +62,7 @@
 								学生性别
 							</span>
 							<c:choose>
-								<c:when test="${student.sex == 0 }">	
+								<c:when test="${student.sex == 0}">
 									<input type="radio" name="sex" value="0" checked="checked"/> 男
 									<input type="radio" name="sex" value="1"/> 女
 								</c:when>
@@ -76,15 +76,15 @@
 							<span>
 								学生年龄
 							</span>
-							<input type="text" name="age"  value="${student.age }"/>
+							<input type="text" name="age"  value="${student.age}"/>
 						</div>
 						<div class="form-input">
 							<span>
 								备注说明
 							</span>
-							<textarea  name="comm" cols="90" rows="5">${student.comm }</textarea>
+							<textarea  name="comm" cols="90" rows="5">${student.comm}</textarea>
 						</div>
-						<input type="hidden" name="id" value="${student.id }"/>
+						<input type="hidden" name="id" value="${student.id}"/>
 						<div class="form-btn">
 							<button class="form-btn-sub" type="submit">提交</button>
 							<button class="form-btn-res" type="reset">重置</button>

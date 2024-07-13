@@ -19,14 +19,14 @@ public class StudentDao extends BaseDao
     {
         String sql = "INSERT INTO student (name, sex, age, comm, gid) VALUES (?, ?, ?, ?, ?)";
 
-        add(sql, student.getName(), student.getSex(), student.getAge(), student.getComm(), student.getGid());
+        add(sql, student.getName(), student.getSex(), student.getAge(), student.getComm(), student.getClassId());
     }
 
     public void update(Student student)
     {
         String sql = "UPDATE student SET name = ?, sex = ?, age = ?, comm = ?, gid = ? WHERE id = ?";
 
-        update(sql, student.getName(), student.getSex(), student.getAge(), student.getComm(), student.getGid(), student.getId());
+        update(sql, student.getName(), student.getSex(), student.getAge(), student.getComm(), student.getClassId(), student.getId());
     }
 
     public void delete(Student student)
@@ -40,7 +40,7 @@ public class StudentDao extends BaseDao
     {
         String sql = "SELECT id, name, sex, age, comm, gid FROM student WHERE id = ?";
 
-        ResultSet rs = getRes(sql, id);
+        ResultSet rs = query(sql, id);
 
         Student student = null;
 
@@ -54,7 +54,7 @@ public class StudentDao extends BaseDao
                 student.setSex(rs.getInt("sex"));
                 student.setAge(rs.getInt("age"));
                 student.setComm(rs.getString("comm"));
-                student.setGid(rs.getInt("gid"));
+                student.setClassId(rs.getInt("gid"));
 
             }
         }
@@ -74,7 +74,7 @@ public class StudentDao extends BaseDao
 
         List<Map<String, Object>> res = new ArrayList<>();
 
-        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = query(qrySql, (pageIndex - 1) * pageSize, pageSize);
 
         try
         {
@@ -119,7 +119,7 @@ public class StudentDao extends BaseDao
 
         List<Map<String, Object>> res = new ArrayList<>();
 
-        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = query(qrySql, (pageIndex - 1) * pageSize, pageSize);
 
         try
         {
@@ -163,7 +163,7 @@ public class StudentDao extends BaseDao
     {
         String sql = "SELECT id, name, sex, age, comm, gid FROM student WHERE gid = ?";
 
-        ResultSet rs = getRes(sql, gId);
+        ResultSet rs = query(sql, gId);
 
         List<Student> students = new ArrayList<>();
 
@@ -179,7 +179,7 @@ public class StudentDao extends BaseDao
                 student.setSex(rs.getInt("sex"));
                 student.setAge(rs.getInt("age"));
                 student.setComm(rs.getString("comm"));
-                student.setGid(rs.getInt("gid"));
+                student.setClassId(rs.getInt("gid"));
 
                 students.add(student);
             }
@@ -196,7 +196,7 @@ public class StudentDao extends BaseDao
     {
         String sql = "SELECT id, name, sex, age, comm, gid FROM student WHERE gid = ? AND name LIKE CONCAT('%', '" + name + "', '%')";
 
-        ResultSet rs = getRes(sql, gId);
+        ResultSet rs = query(sql, gId);
 
         List<Student> students = new ArrayList<>();
 
@@ -211,7 +211,7 @@ public class StudentDao extends BaseDao
                 student.setSex(rs.getInt("sex"));
                 student.setAge(rs.getInt("age"));
                 student.setComm(rs.getString("comm"));
-                student.setGid(rs.getInt("gid"));
+                student.setClassId(rs.getInt("gid"));
 
                 students.add(student);
             }

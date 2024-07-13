@@ -1,8 +1,8 @@
 package stuscore.service;
 
 import stuscore.comm.Page;
-import stuscore.dao.GradeDao;
-import stuscore.model.Grade;
+import stuscore.dao.ClassDao;
+import stuscore.model.Classroom;
 
 import java.util.List;
 
@@ -11,26 +11,26 @@ import java.util.List;
  */
 public class GradeService
 {
-    private final GradeDao gradeDao = new GradeDao();
+    private final ClassDao classDao = new ClassDao();
 
-    public void add(Grade grade)
+    public void add(Classroom classroom)
     {
-        gradeDao.add(grade);
+        classDao.add(classroom);
     }
 
-    public void update(Grade grade)
+    public void update(Classroom classroom)
     {
-        gradeDao.update(grade);
+        classDao.update(classroom);
     }
 
-    public void delete(Grade grade)
+    public void delete(Classroom classroom)
     {
-        gradeDao.delete(grade);
+        classDao.delete(classroom);
     }
 
-    public Grade getOne(int id)
+    public Classroom getOne(int id)
     {
-        return gradeDao.qryOne(id);
+        return classDao.selectById(id);
     }
 
     public boolean isExitGrade(String name)
@@ -38,23 +38,23 @@ public class GradeService
         return getGradeByName(name) != null;
     }
 
-    public Grade getGradeByName(String name)
+    public Classroom getGradeByName(String name)
     {
-        return gradeDao.qryGradeByName(name);
+        return classDao.selectByName(name);
     }
 
     public Page getPageGrades(int pageIndex, int pageSize)
     {
-        return gradeDao.qryGrades(pageIndex, pageSize);
+        return classDao.selectPage(pageIndex, pageSize);
     }
 
     public Page getPageGrades(int pageIndex, int pageSize, String name)
     {
-        return gradeDao.qryGrades(pageIndex, pageSize, name);
+        return classDao.selectPage(pageIndex, pageSize, name);
     }
 
-    public List<Grade> getGrades()
+    public List<Classroom> getGrades()
     {
-        return gradeDao.qryGrades();
+        return classDao.selectPage();
     }
 }

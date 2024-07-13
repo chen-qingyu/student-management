@@ -32,13 +32,13 @@
 							<span>
 								用户名
 							</span>
-							<input type="text" name="userName" value="${user.userName }"/>
+							<input type="text" name="userName" value="${user.userName}"/>
 						</div>
 						<div class="form-input">
 							<span>
 								备注说明
 							</span>
-							<textarea name="comm" cols="90" rows="5">${user.comm }</textarea>
+							<textarea name="comm" cols="90" rows="5">${user.comm}</textarea>
 						</div>
 						<div class="form-btn">
 							<button class="form-btn-sub" type="submit">提交</button>

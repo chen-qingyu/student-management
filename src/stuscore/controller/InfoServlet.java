@@ -52,7 +52,7 @@ public class InfoServlet extends HttpServlet
         String comm = request.getParameter("comm");
 
         User user = (User) request.getSession().getAttribute("user");
-        user.setUserName(userName);
+        user.setUsername(userName);
         user.setComm(comm);
 
         userService.update(user);
@@ -72,9 +72,9 @@ public class InfoServlet extends HttpServlet
 
         User user = (User) request.getSession().getAttribute("user");
 
-        if (oldPwd.equals(user.getPassWord()))
+        if (oldPwd.equals(user.getPassword()))
         {
-            user.setPassWord(newPwd);
+            user.setPassword(newPwd);
 
             userService.update(user);
 

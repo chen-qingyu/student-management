@@ -1,23 +1,17 @@
 package stuscore.model;
 
 /**
- * 考试信息实体类
+ * 考试实体类
  */
 public class Exam
 {
     private int id;
 
-    private String name;
+    private int subjectId;
 
-    private String eTime;
+    private String date;
 
-    private String intro;
-
-    private int epId;
-
-    private int etId;
-
-    private int gId;
+    private int classId;
 
     public int getId()
     {
@@ -29,69 +23,33 @@ public class Exam
         this.id = id;
     }
 
-    public String getName()
+    public String getDate()
     {
-        return name;
+        return date;
     }
 
-    public void setName(String name)
+    public void setDate(String date)
     {
-        this.name = name;
+        this.date = date;
     }
 
-    public String geteTime()
+    public int getSubjectId()
     {
-        return eTime;
+        return subjectId;
     }
 
-    public void seteTime(String eTime)
+    public void setSubjectId(int subjectId)
     {
-        this.eTime = eTime;
+        this.subjectId = subjectId;
     }
 
-    public String getIntro()
+    public int getClassId()
     {
-        return intro;
+        return classId;
     }
 
-    public void setIntro(String intro)
+    public void setClassId(int classId)
     {
-        this.intro = intro;
-    }
-
-    public int getEpId()
-    {
-        return epId;
-    }
-
-    public void setEpId(int epId)
-    {
-        this.epId = epId;
-    }
-
-    public int getEtId()
-    {
-        return etId;
-    }
-
-    public void setEtId(int etId)
-    {
-        this.etId = etId;
-    }
-
-    public int getgId()
-    {
-        return gId;
-    }
-
-    public void setgId(int gId)
-    {
-        this.gId = gId;
-    }
-
-    @Override
-    public String toString()
-    {
-        return "Exam [id=" + id + ", name=" + name + ", eTime=" + eTime + ", intro=" + intro + ", epId=" + epId + ", etId=" + etId + ", gId=" + gId + "]";
+        this.classId = classId;
     }
 }

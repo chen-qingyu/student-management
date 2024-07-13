@@ -1,7 +1,7 @@
 package stuscore.dao;
 
 import stuscore.comm.Page;
-import stuscore.model.Grade;
+import stuscore.model.Subject;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -11,76 +11,46 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 年级信息数据处理
+ * 考试科目数据处理
  */
-public class GradeDao extends BaseDao
+public class SubjectDao extends BaseDao
 {
-    public void add(Grade grade)
+    public void add(Subject subject)
     {
-        String sql = "INSERT INTO grade (name, comm) VALUES (?, ?)";
+        String sql = "INSERT INTO subject (name) VALUES (?)";
 
-        add(sql, grade.getName(), grade.getComm());
+        add(sql, subject.getName());
     }
 
-    public void update(Grade grade)
+    public void update(Subject subject)
     {
-        String sql = "UPDATE grade SET name = ?, comm = ? WHERE id = ?";
+        String sql = "UPDATE subject SET name = ? WHERE id = ?";
 
-        update(sql, grade.getName(), grade.getComm(), grade.getId());
+        update(sql, subject.getName(), subject.getId());
     }
 
-    public void delete(Grade grade)
+    public void delete(Subject subject)
     {
-        String sql = "DELETE FROM grade WHERE id = ?";
+        String sql = "DELETE FROM subject WHERE id = ?";
 
-        delete(sql, grade.getId());
+        delete(sql, subject.getId());
     }
 
-    public Grade qryOne(int id)
+    public Subject qryOne(int id)
     {
-        String sql = "SELECT id, name, comm FROM grade WHERE id = ?";
+        String sql = "SELECT id, name FROM subject WHERE id = ?";
 
-        ResultSet rs = getRes(sql, id);
+        ResultSet rs = query(sql, id);
 
-        Grade grade = null;
+        Subject subject = null;
 
         try
         {
-            while (rs.next())
+            if (rs.next())
             {
-                grade = new Grade();
-                grade.setId(rs.getInt("id"));
-                grade.setName(rs.getString("name"));
-                grade.setComm(rs.getString("comm"));
-            }
-        }
-        catch (SQLException e)
-        {
-            e.printStackTrace();
-        }
-        catch (NullPointerException ignored)
-        {
-        }
-
-        return grade;
-    }
-
-    public Grade qryGradeByName(String name)
-    {
-        String sql = "SELECT id, name, comm FROM grade WHERE name = ?";
-
-        ResultSet rs = getRes(sql, name);
-
-        Grade grade = null;
-
-        try
-        {
-            while (rs.next())
-            {
-                grade = new Grade();
-                grade.setId(rs.getInt("id"));
-                grade.setName(rs.getString("name"));
-                grade.setComm(rs.getString("comm"));
+                subject = new Subject();
+                subject.setId(rs.getInt("id"));
+                subject.setName(rs.getString("name"));
             }
         }
         catch (SQLException e)
@@ -88,18 +58,44 @@ public class GradeDao extends BaseDao
             e.printStackTrace();
         }
 
-        return grade;
+        return subject;
     }
 
-    public Page qryGrades(int pageIndex, int pageSize)
+    public Subject qrySubjectByName(String name)
+    {
+        String sql = "SELECT id, name FROM subject WHERE name = ?";
+
+        ResultSet rs = query(sql, name);
+
+        Subject subject = null;
+
+        try
+        {
+            while (rs.next())
+            {
+                subject = new Subject();
+                subject.setId(rs.getInt("id"));
+                subject.setName(rs.getString("name"));
+                subject.setComm(rs.getString("comm"));
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+
+        return subject;
+    }
+
+    public Page qryEProjects(int pageIndex, int pageSize)
     {
         Page page = new Page();
 
-        String qrySql = "SELECT id, name, comm FROM grade LIMIT ?, ?";
+        String qrySql = "SELECT id, name FROM subject LIMIT ?, ?";
 
         List<Map<String, Object>> res = new ArrayList<>();
 
-        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = query(qrySql, (pageIndex - 1) * pageSize, pageSize);
 
         try
         {
@@ -116,11 +112,10 @@ public class GradeDao extends BaseDao
         }
         catch (SQLException e)
         {
-
             e.printStackTrace();
         }
 
-        String countSql = "SELECT count(*) FROM grade";
+        String countSql = "SELECT count(*) FROM subject";
 
         int count = qryCount(countSql);
         int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
@@ -134,15 +129,15 @@ public class GradeDao extends BaseDao
         return page;
     }
 
-    public Page qryGrades(int pageIndex, int pageSize, String name)
+    public Page qryEProjects(int pageIndex, int pageSize, String name)
     {
         Page page = new Page();
 
-        String qrySql = "SELECT id, name, comm FROM grade WHERE name LIKE CONCAT('%', '" + name + "', '%') LIMIT ?, ?";
+        String qrySql = "SELECT id, name FROM subject WHERE name LIKE CONCAT('%', ?, '%') LIMIT ?, ?";
 
         List<Map<String, Object>> res = new ArrayList<>();
 
-        ResultSet rs = getRes(qrySql, (pageIndex - 1) * pageSize, pageSize);
+        ResultSet rs = query(qrySql, name, (pageIndex - 1) * pageSize, pageSize);
 
         try
         {
@@ -162,7 +157,7 @@ public class GradeDao extends BaseDao
             e.printStackTrace();
         }
 
-        String countSql = "SELECT count(*) FROM grade WHERE name LIKE CONCAT('%', ?, '%')";
+        String countSql = "SELECT count(*) FROM subject WHERE name LIKE CONCAT('%', ?, '%')";
 
         int count = qryCount(countSql, name);
         int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
@@ -176,25 +171,25 @@ public class GradeDao extends BaseDao
         return page;
     }
 
-    public List<Grade> qryGrades()
+    public List<Subject> qryEProjects()
     {
-        String sql = "SELECT id, name, comm FROM grade";
+        String sql = "SELECT id, name FROM subject";
 
-        ResultSet rs = getRes(sql);
+        ResultSet rs = query(sql);
 
-        List<Grade> grades = new ArrayList<>();
+        List<Subject> subjects = new ArrayList<>();
 
         try
         {
             while (rs.next())
             {
-                Grade grade = new Grade();
+                Subject subject = new Subject();
 
-                grade.setId(rs.getInt("id"));
-                grade.setName(rs.getString("name"));
-                grade.setComm(rs.getString("comm"));
+                subject.setId(rs.getInt("id"));
+                subject.setName(rs.getString("name"));
+                subject.setComm(rs.getString("comm"));
 
-                grades.add(grade);
+                subjects.add(subject);
             }
         }
         catch (SQLException e)
@@ -202,6 +197,6 @@ public class GradeDao extends BaseDao
             e.printStackTrace();
         }
 
-        return grades;
+        return subjects;
     }
 }

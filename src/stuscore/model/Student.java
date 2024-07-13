@@ -1,7 +1,7 @@
 package stuscore.model;
 
 /**
- * 学生信息实体类
+ * 学生实体类
  */
 public class Student
 {
@@ -9,13 +9,9 @@ public class Student
 
     private String name;
 
-    private int sex;
+    private String sex;
 
-    private int age;
-
-    private String comm;
-
-    private int gid;
+    private int classId;
 
     public int getId()
     {
@@ -37,49 +33,23 @@ public class Student
         this.name = name;
     }
 
-    public int getSex()
+    public String getSex()
     {
         return sex;
     }
 
-    public void setSex(int sex)
+    public void setSex(String sex)
     {
         this.sex = sex;
     }
 
-    public int getAge()
+    public int getClassId()
     {
-        return age;
+        return classId;
     }
 
-    public void setAge(int age)
+    public void setClassId(int classId)
     {
-        this.age = age;
-    }
-
-    public String getComm()
-    {
-        return comm;
-    }
-
-    public void setComm(String comm)
-    {
-        this.comm = comm;
-    }
-
-    public int getGid()
-    {
-        return gid;
-    }
-
-    public void setGid(int gid)
-    {
-        this.gid = gid;
-    }
-
-    @Override
-    public String toString()
-    {
-        return "Student [id=" + id + ", name=" + name + ", sex=" + sex + ", age=" + age + ", comm=" + comm + ", gid=" + gid + "]";
+        this.classId = classId;
     }
 }

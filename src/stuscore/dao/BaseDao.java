@@ -11,11 +11,10 @@ public abstract class BaseDao
     /**
      * 获取数据库连接
      */
-    public Connection getConn() throws ClassNotFoundException, SQLException
+    public Connection connect() throws ClassNotFoundException, SQLException
     {
         // 数据库驱动类
-        String DRIVER = "org.sqlite.JDBC";
-        Class.forName(DRIVER);
+        Class.forName("org.sqlite.JDBC");
 
         // 数据库连接地址
         String URL = "jdbc:sqlite:" + Objects.requireNonNull(getClass().getResource("/data.db")).getPath();
@@ -24,34 +23,8 @@ public abstract class BaseDao
     }
 
     /**
-     * 获取查询结果集合
+     * 关闭数据库连接
      */
-    public ResultSet getRes(String sql, Object... params)
-    {
-        ResultSet res = null;
-
-        try
-        {
-            Connection conn = getConn();
-
-            PreparedStatement stmt = conn.prepareStatement(sql);
-
-            for (int i = 0; i < params.length; i++)
-            {
-                stmt.setObject((i + 1), params[i]);
-            }
-
-            res = stmt.executeQuery();
-
-        }
-        catch (ClassNotFoundException | SQLException e)
-        {
-            e.printStackTrace();
-        }
-
-        return res;
-    }
-
     public void close(Connection conn, PreparedStatement stmt) throws SQLException
     {
         if (stmt != null)
@@ -66,22 +39,24 @@ public abstract class BaseDao
     }
 
     /**
-     * 数据更新
+     * 查询数据（SELECT）
      */
-    public void execUpdate(String sql, Object... params)
+    public ResultSet query(String sql, Object... params)
     {
+        ResultSet res = null;
+
         try
         {
-            Connection conn = getConn();
+            Connection conn = connect();
 
             PreparedStatement stmt = conn.prepareStatement(sql);
 
             for (int i = 0; i < params.length; i++)
             {
-                stmt.setObject((i + 1), params[i]);
+                stmt.setObject(i + 1, params[i]);
             }
 
-            stmt.executeUpdate();
+            res = stmt.executeQuery();
 
             close(conn, stmt);
 
@@ -91,56 +66,37 @@ public abstract class BaseDao
             e.printStackTrace();
         }
 
+        return res;
     }
 
     /**
-     * 添加数据
+     * 更新数据（INSERT, UPDATE, DELETE）
      */
-    public void add(String sql, Object... params)
+    public int update(String sql, Object... params)
     {
-        execUpdate(sql, params);
-    }
-
-    /**
-     * 修改数据
-     */
-    public void update(String sql, Object... params)
-    {
-        execUpdate(sql, params);
-    }
-
-    /**
-     * 删除数据
-     */
-    public void delete(String sql, Object... params)
-    {
-        execUpdate(sql, params);
-    }
-
-    /**
-     * 获取数据总量
-     */
-    public int qryCount(String sql, Object... params)
-    {
-        int count = 0;
-
-        ResultSet rs = getRes(sql, params);
+        int rows = 0;
 
         try
         {
-            while (rs.next())
+            Connection conn = connect();
+
+            PreparedStatement stmt = conn.prepareStatement(sql);
+
+            for (int i = 0; i < params.length; i++)
             {
-                count = rs.getInt("count(*)");
+                stmt.setObject(i + 1, params[i]);
             }
+
+            rows = stmt.executeUpdate();
+
+            close(conn, stmt);
+
         }
-        catch (SQLException e)
+        catch (ClassNotFoundException | SQLException e)
         {
             e.printStackTrace();
         }
-        catch (NullPointerException ignored)
-        {
-        }
 
-        return count;
+        return rows;
     }
 }

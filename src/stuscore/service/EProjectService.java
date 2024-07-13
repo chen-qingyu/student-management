@@ -1,8 +1,8 @@
 package stuscore.service;
 
 import stuscore.comm.Page;
-import stuscore.dao.EProjectDao;
-import stuscore.model.EProject;
+import stuscore.dao.SubjectDao;
+import stuscore.model.Subject;
 
 import java.util.List;
 
@@ -11,26 +11,26 @@ import java.util.List;
  */
 public class EProjectService
 {
-    private final EProjectDao eProjectDao = new EProjectDao();
+    private final SubjectDao subjectDao = new SubjectDao();
 
-    public void add(EProject eProject)
+    public void add(Subject subject)
     {
-        eProjectDao.add(eProject);
+        subjectDao.add(subject);
     }
 
-    public void update(EProject eProject)
+    public void update(Subject subject)
     {
-        eProjectDao.update(eProject);
+        subjectDao.update(subject);
     }
 
-    public void delete(EProject eProject)
+    public void delete(Subject subject)
     {
-        eProjectDao.delete(eProject);
+        subjectDao.delete(subject);
     }
 
-    public EProject getOne(int id)
+    public Subject getOne(int id)
     {
-        return eProjectDao.qryOne(id);
+        return subjectDao.qryOne(id);
     }
 
     public boolean isExitProjectByName(String name)
@@ -38,23 +38,23 @@ public class EProjectService
         return getEProjectByName(name) != null;
     }
 
-    public EProject getEProjectByName(String name)
+    public Subject getEProjectByName(String name)
     {
-        return eProjectDao.qryEProjectByName(name);
+        return subjectDao.qrySubjectByName(name);
     }
 
     public Page getPageEProjects(int pageIndex, int pageSize)
     {
-        return eProjectDao.qryEProjects(pageIndex, pageSize);
+        return subjectDao.qryEProjects(pageIndex, pageSize);
     }
 
     public Page getPageEProjects(int pageIndex, int pageSize, String name)
     {
-        return eProjectDao.qryEProjects(pageIndex, pageSize, name);
+        return subjectDao.qryEProjects(pageIndex, pageSize, name);
     }
 
-    public List<EProject> getEProjects()
+    public List<Subject> getEProjects()
     {
-        return eProjectDao.qryEProjects();
+        return subjectDao.qryEProjects();
     }
 }

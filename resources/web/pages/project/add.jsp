@@ -39,7 +39,7 @@
 								科目名称
 							</span>
 							<input type="text" name="name"/>
-							<span style="color:red;width:180px;"> ${error }</span>
+							<span style="color:red;width:180px;"> ${error}</span>
 						</div>
 						<div class="form-input">
 							<span>

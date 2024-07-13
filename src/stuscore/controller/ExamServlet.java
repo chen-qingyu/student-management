@@ -1,11 +1,14 @@
 package stuscore.controller;
 
 import stuscore.comm.Page;
-import stuscore.model.EProject;
+import stuscore.model.Classroom;
 import stuscore.model.EType;
 import stuscore.model.Exam;
-import stuscore.model.Grade;
-import stuscore.service.*;
+import stuscore.model.Subject;
+import stuscore.service.EProjectService;
+import stuscore.service.ExamService;
+import stuscore.service.GradeService;
+import stuscore.service.StudentService;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -86,10 +89,10 @@ public class ExamServlet extends HttpServlet
         Exam exam = new Exam();
         exam.setName(name);
         exam.setIntro(intro);
-        exam.seteTime(eTime);
-        exam.setEpId(epId);
+        exam.setDate(eTime);
+        exam.setSubjectId(epId);
         exam.setEtId(etId);
-        exam.setgId(gId);
+        exam.setClassId(gId);
 
         examService.add(exam);
 
@@ -112,10 +115,10 @@ public class ExamServlet extends HttpServlet
         Exam exam = examService.getOne(id);
         exam.setName(name);
         exam.setIntro(intro);
-        exam.seteTime(eTime);
-        exam.setEpId(epId);
+        exam.setDate(eTime);
+        exam.setSubjectId(epId);
         exam.setEtId(etId);
-        exam.setgId(gId);
+        exam.setClassId(gId);
 
         examService.update(exam);
 
@@ -165,13 +168,13 @@ public class ExamServlet extends HttpServlet
      */
     public void openAddView(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        List<EProject> projects = eProjectService.getEProjects();
+        List<Subject> projects = eProjectService.getEProjects();
         List<EType> types = eTypeService.getETypes();
-        List<Grade> grades = gradeService.getGrades();
+        List<Classroom> classrooms = gradeService.getGrades();
 
         request.setAttribute("projects", projects);
         request.setAttribute("types", types);
-        request.setAttribute("grades", grades);
+        request.setAttribute("grades", classrooms);
 
         request.getRequestDispatcher("/pages/exam/add.jsp").forward(request, response);
     }
@@ -184,13 +187,13 @@ public class ExamServlet extends HttpServlet
         int id = Integer.parseInt(request.getParameter("id"));
 
         Exam exam = examService.getOne(id);
-        List<EProject> projects = eProjectService.getEProjects();
+        List<Subject> projects = eProjectService.getEProjects();
         List<EType> types = eTypeService.getETypes();
-        List<Grade> grades = gradeService.getGrades();
+        List<Classroom> classrooms = gradeService.getGrades();
 
         request.setAttribute("projects", projects);
         request.setAttribute("types", types);
-        request.setAttribute("grades", grades);
+        request.setAttribute("grades", classrooms);
         request.setAttribute("exam", exam);
 
         request.getRequestDispatcher("/pages/exam/upd.jsp").forward(request, response);

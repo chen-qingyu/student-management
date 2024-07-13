@@ -1,21 +1,17 @@
 package stuscore.model;
 
 /**
- * 用户信息实体类
+ * 用户实体类
  */
 public class User
 {
     private int id;
 
-    private String userName;
+    private String username;
 
-    private String passWord;
+    private String password;
 
     private int type;
-
-    private String createTime;
-
-    private String comm;
 
     public int getId()
     {
@@ -27,24 +23,24 @@ public class User
         this.id = id;
     }
 
-    public String getUserName()
+    public String getUsername()
     {
-        return userName;
+        return username;
     }
 
-    public void setUserName(String userName)
+    public void setUsername(String username)
     {
-        this.userName = userName;
+        this.username = username;
     }
 
-    public String getPassWord()
+    public String getPassword()
     {
-        return passWord;
+        return password;
     }
 
-    public void setPassWord(String passWord)
+    public void setPassword(String password)
     {
-        this.passWord = passWord;
+        this.password = password;
     }
 
     public int getType()
@@ -55,31 +51,5 @@ public class User
     public void setType(int type)
     {
         this.type = type;
-    }
-
-    public String getCreateTime()
-    {
-        return createTime;
-    }
-
-    public void setCreateTime(String createTime)
-    {
-        this.createTime = createTime;
-    }
-
-    public String getComm()
-    {
-        return comm;
-    }
-
-    public void setComm(String comm)
-    {
-        this.comm = comm;
-    }
-
-    @Override
-    public String toString()
-    {
-        return "User [id=" + id + ", userName=" + userName + ", passWord=" + passWord + ", type=" + type + ", createTime=" + createTime + ", comm=" + comm + "]";
     }
 }

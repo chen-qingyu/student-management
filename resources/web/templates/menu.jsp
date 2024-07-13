@@ -5,7 +5,7 @@
 	<ul>
 		
 		<c:choose>
-			<c:when test="${user.type == 0 }">
+			<c:when test="${user.type == 0}">
 				<li>
 					<span class="fa fa-user-o"></span>
 					<a href="/stuscore/user?action=page&pageIndex=1&pageSize=10">用户信息管理</a>
@@ -19,7 +19,7 @@
 					<a href="/stuscore/type?action=page&pageIndex=1&pageSize=10">考试类别管理</a>
 				</li>
 			</c:when>
-			<c:when test="${user.type == 1 }">
+			<c:when test="${user.type == 1}">
 				<li>
 					<span class="fa fa-building-o"></span>
 					<a href="/stuscore/grade?action=page&pageIndex=1&pageSize=10">年级信息管理</a>

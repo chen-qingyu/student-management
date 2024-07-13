@@ -1,7 +1,7 @@
 package stuscore.controller;
 
 import stuscore.comm.Page;
-import stuscore.model.Grade;
+import stuscore.model.Classroom;
 import stuscore.model.Student;
 import stuscore.service.GradeService;
 import stuscore.service.StudentService;
@@ -77,7 +77,7 @@ public class StudentServlet extends HttpServlet
         student.setSex(sex);
         student.setAge(age);
         student.setComm(comm);
-        student.setGid(gId);
+        student.setClassId(gId);
 
         studentService.add(student);
 
@@ -101,7 +101,7 @@ public class StudentServlet extends HttpServlet
         student.setSex(sex);
         student.setAge(age);
         student.setComm(comm);
-        student.setGid(gId);
+        student.setClassId(gId);
 
         studentService.update(student);
 
@@ -151,9 +151,9 @@ public class StudentServlet extends HttpServlet
      */
     public void openAddView(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        List<Grade> grades = gradeService.getGrades();
+        List<Classroom> classrooms = gradeService.getGrades();
 
-        request.setAttribute("grades", grades);
+        request.setAttribute("grades", classrooms);
 
         request.getRequestDispatcher("/pages/student/add.jsp").forward(request, response);
     }
@@ -167,9 +167,9 @@ public class StudentServlet extends HttpServlet
 
         Student student = studentService.getOne(id);
 
-        List<Grade> grades = gradeService.getGrades();
+        List<Classroom> classrooms = gradeService.getGrades();
 
-        request.setAttribute("grades", grades);
+        request.setAttribute("grades", classrooms);
 
         request.setAttribute("student", student);
 

@@ -65,21 +65,21 @@
 							</tr>
 						</thead>
 						<tbody>
-							<c:forEach var="data" items="${page.data }" varStatus="index">
+							<c:forEach var="data" items="${page.data}" varStatus="index">
 								<tr>
-									<td>${index.index  + 1 }</td>
-									<td>${data.userName }</td>
-									<td>${data.type == 0 ? '系统管理' : '普通用户' }</td>
-									<td>${data.createTime }</td>
+									<td>${index.index  + 1}</td>
+									<td>${data.userName}</td>
+									<td>${data.type == 0 ? '系统管理' : '普通用户'}</td>
+									<td>${data.createTime}</td>
 									<td>
 										<c:choose>
 											<c:when test="${data.type == 0}">
-												<button value="${data.id }" disabled="disabled"  class="btn btn-disabled" type="button">
+												<button value="${data.id}" disabled="disabled"  class="btn btn-disabled" type="button">
 													<span class="fa fa-trash-o"></span>
 												</button>
 											</c:when>
 											<c:when test="${data.type == 1}">
-												<button value="${data.id }"  class="btn btn-del" type="button">
+												<button value="${data.id}"  class="btn btn-del" type="button">
 													<span class="fa fa-trash-o"></span>
 												</button>
 											</c:when>
@@ -95,19 +95,19 @@
 			
 			<div class="page-panel">
 				<div class="page-panel-desc">
-					共 ${page.count } 条数据，每页 ${page.pageSize } 条， 第 ${page.pageIndex } 页
+					共 ${page.count} 条数据，每页 ${page.pageSize} 条， 第 ${page.pageIndex} 页
 				</div>
 				<ul>
-					<c:forEach var="index"  begin="1" end="${page.pageTotal }" step="1">
+					<c:forEach var="index"  begin="1" end="${page.pageTotal}" step="1">
 						<c:choose>
-							<c:when test="${index == page.pageIndex }">
+							<c:when test="${index == page.pageIndex}">
 								<li class="page-panel-this">
-									<a href="/stuscore/user?action=page&pageIndex=${index }&pageSize=${page.pageSize }">${index }</a>
+									<a href="/stuscore/user?action=page&pageIndex=${index}&pageSize=${page.pageSize}">${index}</a>
 								</li>
 							</c:when>
 							<c:otherwise>
 								<li>
-									<a href="/stuscore/user?action=page&pageIndex=${index }&pageSize=${page.pageSize }">${index }</a>
+									<a href="/stuscore/user?action=page&pageIndex=${index}&pageSize=${page.pageSize}">${index}</a>
 								</li>
 							</c:otherwise>
 						</c:choose>

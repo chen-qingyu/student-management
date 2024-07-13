@@ -42,7 +42,7 @@
 								学生姓名:
 							</span>
 							<input type="text" class="search-input"/>
-							<input type="hidden" name="gid" value="${exam.gId  }"/>
+							<input type="hidden" name="gid" value="${exam.gId }"/>
 						</div>
 						<div class="search">
 							<button type="button" class="btn btn-search">
@@ -68,22 +68,22 @@
 								</tr>
 							</thead>
 							<tbody>
-								<c:forEach var="student" items="${students }" varStatus="index">
+								<c:forEach var="student" items="${students}" varStatus="index">
 									<tr>
-										<td>${index.index  + 1 }</td>
-										<td>${student.name }</td>
-										<td>${student.sex == 0 ? '男' : '女' }</td>
-										<td>${student.age }</td>
-										<td>${student.gname }</td>
+										<td>${index.index  + 1}</td>
+										<td>${student.name}</td>
+										<td>${student.sex}</td>
+										<td>${student.age}</td>
+										<td>${student.gname}</td>
 										<td>
-											<input type="text" name="score"  value="${student.score == null ? '未录入' : student.score }"/>
-											<input type="hidden" name="sid" value="${student.id }"/>
+											<input type="text" name="score"  value="${student.score == null ? '未录入' : student.score}"/>
+											<input type="hidden" name="sid" value="${student.id}"/>
 										</td>
 									</tr>
 								</c:forEach>
 							</tbody>
 						</table>
-						<input type="hidden" name="eid" value="${exam.id }"/>
+						<input type="hidden" name="eid" value="${exam.id}"/>
 					</form>
 				</div>
 				

@@ -1,34 +1,34 @@
 package stuscore.model;
 
 /**
- * 学生成绩实体类
+ * 成绩实体类
  */
 public class Score
 {
-    private int eid;
+    private int examId;
 
-    private int sid;
+    private int studentId;
 
     private double score;
 
-    public int getEid()
+    public int getExamId()
     {
-        return eid;
+        return examId;
     }
 
-    public void setEid(int eid)
+    public void setExamId(int examId)
     {
-        this.eid = eid;
+        this.examId = examId;
     }
 
-    public int getSid()
+    public int getStudentId()
     {
-        return sid;
+        return studentId;
     }
 
-    public void setSid(int sid)
+    public void setStudentId(int studentId)
     {
-        this.sid = sid;
+        this.studentId = studentId;
     }
 
     public double getScore()
@@ -39,11 +39,5 @@ public class Score
     public void setScore(double score)
     {
         this.score = score;
-    }
-
-    @Override
-    public String toString()
-    {
-        return "Score [eid=" + eid + ", sid=" + sid + ", score=" + score + "]";
     }
 }

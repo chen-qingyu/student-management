@@ -1,7 +1,7 @@
 package stuscore.controller;
 
 import stuscore.comm.Page;
-import stuscore.model.Grade;
+import stuscore.model.Classroom;
 import stuscore.service.GradeService;
 
 import javax.servlet.ServletException;
@@ -68,11 +68,11 @@ public class GradeServlet extends HttpServlet
         }
         else
         {
-            Grade grade = new Grade();
-            grade.setName(name);
-            grade.setComm(comm);
+            Classroom classroom = new Classroom();
+            classroom.setName(name);
+            classroom.setComm(comm);
 
-            gradeService.add(grade);
+            gradeService.add(classroom);
 
             response.sendRedirect("/stuscore/grade?action=page&pageIndex=1&pageSize=10");
         }
@@ -87,9 +87,9 @@ public class GradeServlet extends HttpServlet
         String name = request.getParameter("name");
         String comm = request.getParameter("comm");
 
-        Grade grade = gradeService.getOne(id);
+        Classroom classroom = gradeService.getOne(id);
 
-        if (!name.equals(grade.getName()) && isExit(name))
+        if (!name.equals(classroom.getName()) && isExit(name))
         {
             request.setAttribute("error", "要修改的信息已存在");
 
@@ -97,10 +97,10 @@ public class GradeServlet extends HttpServlet
         }
         else
         {
-            grade.setName(name);
-            grade.setComm(comm);
+            classroom.setName(name);
+            classroom.setComm(comm);
 
-            gradeService.update(grade);
+            gradeService.update(classroom);
 
             response.sendRedirect("/stuscore/grade?action=page&pageIndex=1&pageSize=10");
         }
@@ -113,9 +113,9 @@ public class GradeServlet extends HttpServlet
     {
         int id = Integer.parseInt(request.getParameter("id"));
 
-        Grade grade = gradeService.getOne(id);
+        Classroom classroom = gradeService.getOne(id);
 
-        gradeService.delete(grade);
+        gradeService.delete(classroom);
 
         response.sendRedirect("/stuscore/grade?action=page&pageIndex=1&pageSize=10");
     }
@@ -127,9 +127,9 @@ public class GradeServlet extends HttpServlet
     {
         int id = Integer.parseInt(request.getParameter("id"));
 
-        Grade grade = gradeService.getOne(id);
+        Classroom classroom = gradeService.getOne(id);
 
-        request.setAttribute("grade", grade);
+        request.setAttribute("grade", classroom);
 
         request.getRequestDispatcher("/pages/grade/upd.jsp").forward(request, response);
     }

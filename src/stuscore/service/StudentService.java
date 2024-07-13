@@ -1,10 +1,10 @@
 package stuscore.service;
 
 import stuscore.comm.Page;
-import stuscore.dao.GradeDao;
+import stuscore.dao.ClassDao;
 import stuscore.dao.ScoreDao;
 import stuscore.dao.StudentDao;
-import stuscore.model.Grade;
+import stuscore.model.Classroom;
 import stuscore.model.Score;
 import stuscore.model.Student;
 
@@ -20,7 +20,7 @@ public class StudentService
 {
     private final StudentDao studentDao = new StudentDao();
 
-    private final GradeDao gradeDao = new GradeDao();
+    private final ClassDao classDao = new ClassDao();
 
     private final ScoreDao scoreDao = new ScoreDao();
 
@@ -52,9 +52,9 @@ public class StudentService
         {
             int gId = (int) map.get("gid");
 
-            Grade grade = gradeDao.qryOne(gId);
+            Classroom classroom = classDao.selectById(gId);
 
-            map.put("gname", grade.getName());
+            map.put("gname", classroom.getName());
         }
 
         return page;
@@ -68,9 +68,9 @@ public class StudentService
         {
             int gId = (int) map.get("gid");
 
-            Grade grade = gradeDao.qryOne(gId);
+            Classroom classroom = classDao.selectById(gId);
 
-            map.put("gname", grade.getName());
+            map.put("gname", classroom.getName());
         }
 
         return page;
@@ -89,7 +89,7 @@ public class StudentService
             temp.put("name", student.getName());
             temp.put("sex", student.getSex());
             temp.put("age", student.getAge());
-            temp.put("gid", student.getGid());
+            temp.put("gid", student.getClassId());
 
             Score score = scoreDao.qryScore(student.getId(), eId);
             if (score == null)
@@ -101,9 +101,9 @@ public class StudentService
                 temp.put("score", score.getScore());
             }
 
-            Grade grade = gradeDao.qryOne(gId);
-            temp.put("gid", grade.getId());
-            temp.put("gname", grade.getName());
+            Classroom classroom = classDao.selectById(gId);
+            temp.put("gid", classroom.getId());
+            temp.put("gname", classroom.getName());
 
             res.add(temp);
         }
@@ -124,7 +124,7 @@ public class StudentService
             temp.put("name", student.getName());
             temp.put("sex", student.getSex());
             temp.put("age", student.getAge());
-            temp.put("gid", student.getGid());
+            temp.put("gid", student.getClassId());
 
             Score score = scoreDao.qryScore(student.getId(), eId);
             if (score == null)
@@ -136,9 +136,9 @@ public class StudentService
                 temp.put("score", score.getScore());
             }
 
-            Grade grade = gradeDao.qryOne(gId);
-            temp.put("gid", grade.getId());
-            temp.put("gname", grade.getName());
+            Classroom classroom = classDao.selectById(gId);
+            temp.put("gid", classroom.getId());
+            temp.put("gname", classroom.getName());
 
             res.add(temp);
         }
