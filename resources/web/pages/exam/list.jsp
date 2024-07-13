@@ -32,10 +32,10 @@
 				<div class="panel-desc">
 					<form action="" class="search">
 						<div>
-							<span class="search-lable">
+							<span class="search-label">
 								考试名称:
 							</span>
-							<input type="text" class="serach-input"/>
+							<input type="text" class="search-input"/>
 						</div>
 						<div class="search">
 							<button type="button" class="btn btn-search">
@@ -133,7 +133,7 @@
 			// 查询按钮绑定
 			$(".btn-search").on("click", function(e){
 				
-				var qryText = $(".serach-input").val();
+				var qryText = $(".search-input").val();
 				
 				window.location.href = "/stuscore/exam?action=page&pageIndex=1&pageSize=10&name=" + qryText;
 			});

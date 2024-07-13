@@ -38,10 +38,10 @@
 				<div class="panel-desc">
 					<form action="" class="search">
 						<div>
-							<span class="search-lable">
+							<span class="search-label">
 								学生姓名:
 							</span>
-							<input type="text" class="serach-input"/>
+							<input type="text" class="search-input"/>
 							<input type="hidden" name="gid" value="${exam.gId  }"/>
 						</div>
 						<div class="search">
@@ -110,7 +110,7 @@
 			// 查询按钮绑定
 			$(".btn-search").on("click", function(e){
 				
-				var qryText = $(".serach-input").val(),
+				var qryText = $(".search-input").val(),
 				    gId = $("input[name=gid]").val(),
 				    eId = $("input[name=eid]").val();
 				
