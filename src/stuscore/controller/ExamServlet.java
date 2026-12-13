@@ -2,7 +2,6 @@ package stuscore.controller;
 
 import stuscore.comm.Page;
 import stuscore.model.Classroom;
-import stuscore.model.EType;
 import stuscore.model.Exam;
 import stuscore.model.Subject;
 import stuscore.service.EProjectService;
@@ -26,8 +25,6 @@ import java.util.Map;
 public class ExamServlet extends HttpServlet
 {
     private final ExamService examService = new ExamService();
-
-    private final ETypeService eTypeService = new ETypeService();
 
     private final EProjectService eProjectService = new EProjectService();
 
@@ -79,19 +76,13 @@ public class ExamServlet extends HttpServlet
      */
     public void addInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
-        String name = request.getParameter("name");
-        String intro = request.getParameter("intro");
         String eTime = request.getParameter("eTime");
         int epId = Integer.parseInt(request.getParameter("epId"));
-        int etId = Integer.parseInt(request.getParameter("etId"));
         int gId = Integer.parseInt(request.getParameter("gId"));
 
         Exam exam = new Exam();
-        exam.setName(name);
-        exam.setIntro(intro);
         exam.setDate(eTime);
         exam.setSubjectId(epId);
-        exam.setEtId(etId);
         exam.setClassId(gId);
 
         examService.add(exam);
@@ -104,20 +95,14 @@ public class ExamServlet extends HttpServlet
      */
     public void updInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
-        String name = request.getParameter("name");
-        String intro = request.getParameter("intro");
         String eTime = request.getParameter("eTime");
         int epId = Integer.parseInt(request.getParameter("epId"));
-        int etId = Integer.parseInt(request.getParameter("etId"));
         int gId = Integer.parseInt(request.getParameter("gId"));
         int id = Integer.parseInt(request.getParameter("id"));
 
         Exam exam = examService.getOne(id);
-        exam.setName(name);
-        exam.setIntro(intro);
         exam.setDate(eTime);
         exam.setSubjectId(epId);
-        exam.setEtId(etId);
         exam.setClassId(gId);
 
         examService.update(exam);
@@ -169,11 +154,9 @@ public class ExamServlet extends HttpServlet
     public void openAddView(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
         List<Subject> projects = eProjectService.getEProjects();
-        List<EType> types = eTypeService.getETypes();
         List<Classroom> classrooms = gradeService.getGrades();
 
         request.setAttribute("projects", projects);
-        request.setAttribute("types", types);
         request.setAttribute("grades", classrooms);
 
         request.getRequestDispatcher("/pages/exam/add.jsp").forward(request, response);
@@ -188,11 +171,9 @@ public class ExamServlet extends HttpServlet
 
         Exam exam = examService.getOne(id);
         List<Subject> projects = eProjectService.getEProjects();
-        List<EType> types = eTypeService.getETypes();
         List<Classroom> classrooms = gradeService.getGrades();
 
         request.setAttribute("projects", projects);
-        request.setAttribute("types", types);
         request.setAttribute("grades", classrooms);
         request.setAttribute("exam", exam);
 

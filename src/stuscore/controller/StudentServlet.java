@@ -67,16 +67,12 @@ public class StudentServlet extends HttpServlet
     public void addInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
         String name = request.getParameter("name");
-        int sex = Integer.parseInt(request.getParameter("sex"));
-        int age = Integer.parseInt(request.getParameter("age"));
-        String comm = request.getParameter("comm");
+        String sex = request.getParameter("sex");
         int gId = Integer.parseInt(request.getParameter("gid"));
 
         Student student = new Student();
         student.setName(name);
         student.setSex(sex);
-        student.setAge(age);
-        student.setComm(comm);
         student.setClassId(gId);
 
         studentService.add(student);
@@ -91,16 +87,12 @@ public class StudentServlet extends HttpServlet
     {
         int id = Integer.parseInt(request.getParameter("id"));
         String name = request.getParameter("name");
-        int sex = Integer.parseInt(request.getParameter("sex"));
-        int age = Integer.parseInt(request.getParameter("age"));
-        String comm = request.getParameter("comm");
+        String sex = request.getParameter("sex");
         int gId = Integer.parseInt(request.getParameter("gid"));
 
         Student student = studentService.getOne(id);
         student.setName(name);
         student.setSex(sex);
-        student.setAge(age);
-        student.setComm(comm);
         student.setClassId(gId);
 
         studentService.update(student);

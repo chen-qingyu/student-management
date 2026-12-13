@@ -12,33 +12,28 @@ public class ScoreDao extends BaseDao
 {
     public void add(Score score)
     {
-        String sql = "INSERT INTO score (eid, sid, score) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO score (exam_id, student_id, score) VALUES (?, ?, ?)";
 
         add(sql, score.getExamId(), score.getStudentId(), score.getScore());
     }
 
     public void update(Score score)
     {
-        String sql = "UPDATE score SET score = ? WHERE eid = ? AND sid = ?";
+        String sql = "UPDATE score SET score = ? WHERE exam_id = ? AND student_id = ?";
 
         update(sql, score.getScore(), score.getExamId(), score.getStudentId());
     }
 
     public void delete(Score score)
     {
-        String sql = "DELETE FROM score WHERE eid = ? AND sid = ?";
+        String sql = "DELETE FROM score WHERE exam_id = ? AND student_id = ?";
 
         delete(sql, score.getExamId(), score.getStudentId());
     }
 
-    public Score qryOne(int id)
-    {
-        return null;
-    }
-
     public Score qryScore(int sId, int eId)
     {
-        String sql = "SELECT eid, sid, score FROM score WHERE eid = ? AND sid = ?";
+        String sql = "SELECT exam_id, student_id, score FROM score WHERE exam_id = ? AND student_id = ?";
 
         ResultSet rs = query(sql, eId, sId);
 
@@ -46,11 +41,12 @@ public class ScoreDao extends BaseDao
 
         try
         {
-            while (rs.next())
+            if (rs.next())
             {
                 score = new Score();
-                score.setExamId(rs.getInt("eid"));
-                score.setStudentId(rs.getInt("sid"));
+
+                score.setExamId(rs.getInt("exam_id"));
+                score.setStudentId(rs.getInt("student_id"));
                 score.setScore(rs.getDouble("score"));
             }
         }

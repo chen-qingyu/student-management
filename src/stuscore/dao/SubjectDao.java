@@ -40,9 +40,9 @@ public class SubjectDao extends BaseDao
     {
         String sql = "SELECT id, name FROM subject WHERE id = ?";
 
-        ResultSet rs = query(sql, id);
-
         Subject subject = null;
+
+        ResultSet rs = query(sql, id);
 
         try
         {
@@ -65,18 +65,17 @@ public class SubjectDao extends BaseDao
     {
         String sql = "SELECT id, name FROM subject WHERE name = ?";
 
-        ResultSet rs = query(sql, name);
-
         Subject subject = null;
+
+        ResultSet rs = query(sql, name);
 
         try
         {
-            while (rs.next())
+            if (rs.next())
             {
                 subject = new Subject();
                 subject.setId(rs.getInt("id"));
                 subject.setName(rs.getString("name"));
-                subject.setComm(rs.getString("comm"));
             }
         }
         catch (SQLException e)
@@ -93,31 +92,9 @@ public class SubjectDao extends BaseDao
 
         String qrySql = "SELECT id, name FROM subject LIMIT ?, ?";
 
-        List<Map<String, Object>> res = new ArrayList<>();
+        List<Map<String, Object>> res = readSubjects(query(qrySql, (pageIndex - 1) * pageSize, pageSize));
 
-        ResultSet rs = query(qrySql, (pageIndex - 1) * pageSize, pageSize);
-
-        try
-        {
-            while (rs.next())
-            {
-                Map<String, Object> map = new HashMap<>();
-
-                map.put("id", rs.getInt("id"));
-                map.put("name", rs.getString("name"));
-                map.put("comm", rs.getString("comm"));
-
-                res.add(map);
-            }
-        }
-        catch (SQLException e)
-        {
-            e.printStackTrace();
-        }
-
-        String countSql = "SELECT count(*) FROM subject";
-
-        int count = qryCount(countSql);
+        int count = qryCount("SELECT count(*) FROM subject");
         int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
 
         page.setCount(count);
@@ -133,33 +110,13 @@ public class SubjectDao extends BaseDao
     {
         Page page = new Page();
 
-        String qrySql = "SELECT id, name FROM subject WHERE name LIKE CONCAT('%', ?, '%') LIMIT ?, ?";
+        String like = "%" + name + "%";
 
-        List<Map<String, Object>> res = new ArrayList<>();
+        String qrySql = "SELECT id, name FROM subject WHERE name LIKE ? LIMIT ?, ?";
 
-        ResultSet rs = query(qrySql, name, (pageIndex - 1) * pageSize, pageSize);
+        List<Map<String, Object>> res = readSubjects(query(qrySql, like, (pageIndex - 1) * pageSize, pageSize));
 
-        try
-        {
-            while (rs.next())
-            {
-                Map<String, Object> map = new HashMap<>();
-
-                map.put("id", rs.getInt("id"));
-                map.put("name", rs.getString("name"));
-                map.put("comm", rs.getString("comm"));
-
-                res.add(map);
-            }
-        }
-        catch (SQLException e)
-        {
-            e.printStackTrace();
-        }
-
-        String countSql = "SELECT count(*) FROM subject WHERE name LIKE CONCAT('%', ?, '%')";
-
-        int count = qryCount(countSql, name);
+        int count = qryCount("SELECT count(*) FROM subject WHERE name LIKE ?", like);
         int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
 
         page.setCount(count);
@@ -175,9 +132,9 @@ public class SubjectDao extends BaseDao
     {
         String sql = "SELECT id, name FROM subject";
 
-        ResultSet rs = query(sql);
-
         List<Subject> subjects = new ArrayList<>();
+
+        ResultSet rs = query(sql);
 
         try
         {
@@ -187,7 +144,6 @@ public class SubjectDao extends BaseDao
 
                 subject.setId(rs.getInt("id"));
                 subject.setName(rs.getString("name"));
-                subject.setComm(rs.getString("comm"));
 
                 subjects.add(subject);
             }
@@ -198,5 +154,29 @@ public class SubjectDao extends BaseDao
         }
 
         return subjects;
+    }
+
+    private List<Map<String, Object>> readSubjects(ResultSet rs)
+    {
+        List<Map<String, Object>> res = new ArrayList<>();
+
+        try
+        {
+            while (rs.next())
+            {
+                Map<String, Object> map = new HashMap<>();
+
+                map.put("id", rs.getInt("id"));
+                map.put("name", rs.getString("name"));
+
+                res.add(map);
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+
+        return res;
     }
 }

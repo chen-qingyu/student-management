@@ -17,20 +17,25 @@ public class StudentDao extends BaseDao
 {
     public void add(Student student)
     {
-        String sql = "INSERT INTO student (name, sex, age, comm, gid) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO student (name, sex, class_id) VALUES (?, ?, ?)";
 
-        add(sql, student.getName(), student.getSex(), student.getAge(), student.getComm(), student.getClassId());
+        add(sql, student.getName(), student.getSex(), student.getClassId());
     }
 
     public void update(Student student)
     {
-        String sql = "UPDATE student SET name = ?, sex = ?, age = ?, comm = ?, gid = ? WHERE id = ?";
+        String sql = "UPDATE student SET name = ?, sex = ?, class_id = ? WHERE id = ?";
 
-        update(sql, student.getName(), student.getSex(), student.getAge(), student.getComm(), student.getClassId(), student.getId());
+        update(sql, student.getName(), student.getSex(), student.getClassId(), student.getId());
     }
 
     public void delete(Student student)
     {
+        // 先删除学生对应的成绩记录，否则外键约束会阻止删除
+        String pre = "DELETE FROM score WHERE student_id = ?";
+
+        delete(pre, student.getId());
+
         String sql = "DELETE FROM student WHERE id = ?";
 
         delete(sql, student.getId());
@@ -38,7 +43,7 @@ public class StudentDao extends BaseDao
 
     public Student qryOne(int id)
     {
-        String sql = "SELECT id, name, sex, age, comm, gid FROM student WHERE id = ?";
+        String sql = "SELECT id, name, sex, class_id FROM student WHERE id = ?";
 
         ResultSet rs = query(sql, id);
 
@@ -46,16 +51,14 @@ public class StudentDao extends BaseDao
 
         try
         {
-            while (rs.next())
+            if (rs.next())
             {
                 student = new Student();
+
                 student.setId(rs.getInt("id"));
                 student.setName(rs.getString("name"));
-                student.setSex(rs.getInt("sex"));
-                student.setAge(rs.getInt("age"));
-                student.setComm(rs.getString("comm"));
-                student.setClassId(rs.getInt("gid"));
-
+                student.setSex(rs.getString("sex"));
+                student.setClassId(rs.getInt("class_id"));
             }
         }
         catch (SQLException e)
@@ -70,36 +73,11 @@ public class StudentDao extends BaseDao
     {
         Page page = new Page();
 
-        String qrySql = "SELECT id, name, sex, age, comm, gid FROM student LIMIT ?, ?";
+        String qrySql = "SELECT id, name, sex, class_id FROM student LIMIT ?, ?";
 
-        List<Map<String, Object>> res = new ArrayList<>();
+        List<Map<String, Object>> res = readStudents(query(qrySql, (pageIndex - 1) * pageSize, pageSize));
 
-        ResultSet rs = query(qrySql, (pageIndex - 1) * pageSize, pageSize);
-
-        try
-        {
-            while (rs.next())
-            {
-                Map<String, Object> map = new HashMap<>();
-
-                map.put("id", rs.getInt("id"));
-                map.put("name", rs.getString("name"));
-                map.put("sex", rs.getInt("sex"));
-                map.put("age", rs.getInt("age"));
-                map.put("comm", rs.getString("comm"));
-                map.put("gid", rs.getInt("gid"));
-
-                res.add(map);
-            }
-        }
-        catch (SQLException e)
-        {
-            e.printStackTrace();
-        }
-
-        String countSql = "SELECT count(*) FROM student";
-
-        int count = qryCount(countSql);
+        int count = qryCount("SELECT count(*) FROM student");
         int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
 
         page.setCount(count);
@@ -115,39 +93,13 @@ public class StudentDao extends BaseDao
     {
         Page page = new Page();
 
-        String qrySql = "SELECT id, name, sex, age, comm, gid FROM student WHERE name LIKE CONCAT('%', '" + name + "', '%') LIMIT ?, ?";
+        String like = "%" + name + "%";
 
-        List<Map<String, Object>> res = new ArrayList<>();
+        String qrySql = "SELECT id, name, sex, class_id FROM student WHERE name LIKE ? LIMIT ?, ?";
 
-        ResultSet rs = query(qrySql, (pageIndex - 1) * pageSize, pageSize);
+        List<Map<String, Object>> res = readStudents(query(qrySql, like, (pageIndex - 1) * pageSize, pageSize));
 
-        try
-        {
-            while (rs.next())
-            {
-                Map<String, Object> map = new HashMap<>();
-
-                map.put("id", rs.getInt("id"));
-                map.put("name", rs.getString("name"));
-                map.put("sex", rs.getInt("sex"));
-                map.put("age", rs.getInt("age"));
-                map.put("comm", rs.getString("comm"));
-                map.put("gid", rs.getInt("gid"));
-
-                res.add(map);
-            }
-        }
-        catch (SQLException e)
-        {
-            e.printStackTrace();
-        }
-        catch (NullPointerException ignored)
-        {
-        }
-
-        String countSql = "SELECT count(*) FROM student WHERE name LIKE CONCAT('%', ?, '%')";
-
-        int count = qryCount(countSql, name);
+        int count = qryCount("SELECT count(*) FROM student WHERE name LIKE ?", like);
         int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
 
         page.setCount(count);
@@ -159,29 +111,36 @@ public class StudentDao extends BaseDao
         return page;
     }
 
-    public List<Student> qryStudentsByGId(int gId)
+    public List<Student> qryStudentsByClassId(int classId)
     {
-        String sql = "SELECT id, name, sex, age, comm, gid FROM student WHERE gid = ?";
+        String sql = "SELECT id, name, sex, class_id FROM student WHERE class_id = ?";
 
-        ResultSet rs = query(sql, gId);
+        return readStudentList(query(sql, classId));
+    }
 
-        List<Student> students = new ArrayList<>();
+    public List<Student> qryStudentsByClassIdAndName(int classId, String name)
+    {
+        String sql = "SELECT id, name, sex, class_id FROM student WHERE class_id = ? AND name LIKE ?";
+
+        return readStudentList(query(sql, classId, "%" + name + "%"));
+    }
+
+    private List<Map<String, Object>> readStudents(ResultSet rs)
+    {
+        List<Map<String, Object>> res = new ArrayList<>();
 
         try
         {
             while (rs.next())
             {
+                Map<String, Object> map = new HashMap<>();
 
-                Student student = new Student();
+                map.put("id", rs.getInt("id"));
+                map.put("name", rs.getString("name"));
+                map.put("sex", rs.getString("sex"));
+                map.put("class_id", rs.getInt("class_id"));
 
-                student.setId(rs.getInt("id"));
-                student.setName(rs.getString("name"));
-                student.setSex(rs.getInt("sex"));
-                student.setAge(rs.getInt("age"));
-                student.setComm(rs.getString("comm"));
-                student.setClassId(rs.getInt("gid"));
-
-                students.add(student);
+                res.add(map);
             }
         }
         catch (SQLException e)
@@ -189,15 +148,11 @@ public class StudentDao extends BaseDao
             e.printStackTrace();
         }
 
-        return students;
+        return res;
     }
 
-    public List<Student> qryStudentsByGIdAndName(int gId, String name)
+    private List<Student> readStudentList(ResultSet rs)
     {
-        String sql = "SELECT id, name, sex, age, comm, gid FROM student WHERE gid = ? AND name LIKE CONCAT('%', '" + name + "', '%')";
-
-        ResultSet rs = query(sql, gId);
-
         List<Student> students = new ArrayList<>();
 
         try
@@ -208,10 +163,8 @@ public class StudentDao extends BaseDao
 
                 student.setId(rs.getInt("id"));
                 student.setName(rs.getString("name"));
-                student.setSex(rs.getInt("sex"));
-                student.setAge(rs.getInt("age"));
-                student.setComm(rs.getString("comm"));
-                student.setClassId(rs.getInt("gid"));
+                student.setSex(rs.getString("sex"));
+                student.setClassId(rs.getInt("class_id"));
 
                 students.add(student);
             }

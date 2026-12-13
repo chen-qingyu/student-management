@@ -58,7 +58,6 @@ public class EProjectServlet extends HttpServlet
     public void addInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
         String name = request.getParameter("name");
-        String comm = request.getParameter("comm");
 
         if (isExit(name))
         {
@@ -70,7 +69,6 @@ public class EProjectServlet extends HttpServlet
         {
             Subject subject = new Subject();
             subject.setName(name);
-            subject.setComm(comm);
 
             eProjectService.add(subject);
 
@@ -85,7 +83,6 @@ public class EProjectServlet extends HttpServlet
     {
         int id = Integer.parseInt(request.getParameter("id"));
         String name = request.getParameter("name");
-        String comm = request.getParameter("comm");
 
         Subject subject = eProjectService.getOne(id);
 
@@ -98,7 +95,6 @@ public class EProjectServlet extends HttpServlet
         else
         {
             subject.setName(name);
-            subject.setComm(comm);
 
             eProjectService.update(subject);
 

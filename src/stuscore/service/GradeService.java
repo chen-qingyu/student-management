@@ -7,7 +7,7 @@ import stuscore.model.Classroom;
 import java.util.List;
 
 /**
- * 年级信息业务层数据处理
+ * 班级信息业务层数据处理
  */
 public class GradeService
 {
@@ -33,14 +33,9 @@ public class GradeService
         return classDao.selectById(id);
     }
 
-    public boolean isExitGrade(String name)
+    public boolean isExitGrade(String college, String grade, String classroom)
     {
-        return getGradeByName(name) != null;
-    }
-
-    public Classroom getGradeByName(String name)
-    {
-        return classDao.selectByName(name);
+        return classDao.selectByFull(college, grade, classroom) != null;
     }
 
     public Page getPageGrades(int pageIndex, int pageSize)

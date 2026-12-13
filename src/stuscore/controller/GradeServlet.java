@@ -12,7 +12,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 /**
- * 年级信息请求控制器
+ * 班级信息请求控制器
  */
 @WebServlet("/grade")
 public class GradeServlet extends HttpServlet
@@ -53,24 +53,27 @@ public class GradeServlet extends HttpServlet
     }
 
     /**
-     * 添加年级信息
+     * 添加班级信息
      */
     public void addInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        String name = request.getParameter("name");
-        String comm = request.getParameter("comm");
+        String college = request.getParameter("college");
+        String grade = request.getParameter("grade");
+        String classroomName = request.getParameter("classroom");
 
-        if (isExit(name))
+        if (gradeService.isExitGrade(college, grade, classroomName))
         {
-            request.setAttribute("error", "要添加的信息已存在");
+            request.setAttribute("error", "要添加的班级已存在");
 
             request.getRequestDispatcher("/pages/grade/add.jsp").forward(request, response);
         }
         else
         {
             Classroom classroom = new Classroom();
-            classroom.setName(name);
-            classroom.setComm(comm);
+
+            classroom.setCollege(college);
+            classroom.setGrade(grade);
+            classroom.setClassroom(classroomName);
 
             gradeService.add(classroom);
 
@@ -79,26 +82,32 @@ public class GradeServlet extends HttpServlet
     }
 
     /**
-     * 修改年级信息
+     * 修改班级信息
      */
     public void updInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
         int id = Integer.parseInt(request.getParameter("id"));
-        String name = request.getParameter("name");
-        String comm = request.getParameter("comm");
+        String college = request.getParameter("college");
+        String grade = request.getParameter("grade");
+        String classroomName = request.getParameter("classroom");
 
         Classroom classroom = gradeService.getOne(id);
 
-        if (!name.equals(classroom.getName()) && isExit(name))
-        {
-            request.setAttribute("error", "要修改的信息已存在");
+        boolean changed = !college.equals(classroom.getCollege())
+                || !grade.equals(classroom.getGrade())
+                || !classroomName.equals(classroom.getClassroom());
 
-            request.getRequestDispatcher("/grade?action=info&id=" + id).forward(request, response);
+        if (changed && gradeService.isExitGrade(college, grade, classroomName))
+        {
+            request.setAttribute("error", "要修改的班级已存在");
+
+            request.getRequestDispatcher("/pages/grade/upd.jsp").forward(request, response);
         }
         else
         {
-            classroom.setName(name);
-            classroom.setComm(comm);
+            classroom.setCollege(college);
+            classroom.setGrade(grade);
+            classroom.setClassroom(classroomName);
 
             gradeService.update(classroom);
 
@@ -107,7 +116,7 @@ public class GradeServlet extends HttpServlet
     }
 
     /**
-     * 删除年级信息
+     * 删除班级信息
      */
     public void delInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
@@ -121,7 +130,7 @@ public class GradeServlet extends HttpServlet
     }
 
     /**
-     * 获取指定年级信息
+     * 获取指定班级信息
      */
     public void descInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
@@ -135,7 +144,7 @@ public class GradeServlet extends HttpServlet
     }
 
     /**
-     * 分页查询年级信息
+     * 分页查询班级信息
      */
     public void pageInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
@@ -156,13 +165,5 @@ public class GradeServlet extends HttpServlet
         request.setAttribute("page", page);
 
         request.getRequestDispatcher("/pages/grade/list.jsp").forward(request, response);
-    }
-
-    /**
-     * 检查考试年级信息是否存在
-     */
-    public boolean isExit(String name)
-    {
-        return gradeService.isExitGrade(name);
     }
 }

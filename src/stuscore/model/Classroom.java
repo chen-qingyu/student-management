@@ -52,4 +52,12 @@ public class Classroom
     {
         this.classroom = classroom;
     }
+
+    /**
+     * 学院 + 年级 + 班级，用于列表和下拉框展示
+     */
+    public String getDisplayName()
+    {
+        return college + grade + classroom;
+    }
 }

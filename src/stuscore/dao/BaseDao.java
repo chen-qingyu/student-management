@@ -58,8 +58,6 @@ public abstract class BaseDao
 
             res = stmt.executeQuery();
 
-            close(conn, stmt);
-
         }
         catch (ClassNotFoundException | SQLException e)
         {
@@ -67,6 +65,67 @@ public abstract class BaseDao
         }
 
         return res;
+    }
+
+    /**
+     * 插入数据（INSERT）
+     */
+    public void add(String sql, Object... params)
+    {
+        update(sql, params);
+    }
+
+    /**
+     * 删除数据（DELETE）
+     */
+    public void delete(String sql, Object... params)
+    {
+        update(sql, params);
+    }
+
+    /**
+     * 统计行数（SELECT count(*)）
+     */
+    public int qryCount(String sql, Object... params)
+    {
+        int count = 0;
+
+        ResultSet rs = query(sql, params);
+
+        try
+        {
+            if (rs != null && rs.next())
+            {
+                count = rs.getInt(1);
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+        finally
+        {
+            closeQuietly(rs);
+        }
+
+        return count;
+    }
+
+    /**
+     * 静默关闭结果集
+     */
+    private void closeQuietly(ResultSet rs)
+    {
+        try
+        {
+            if (rs != null)
+            {
+                rs.getStatement().getConnection().close();
+            }
+        }
+        catch (SQLException ignored)
+        {
+        }
     }
 
     /**

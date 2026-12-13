@@ -10,8 +10,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 
 /**
  * 用户信息请求控制器
@@ -98,8 +96,6 @@ public class UserServlet extends HttpServlet
     {
         String userName = request.getParameter("userName");
         String passWord = "123456";
-        String comm = request.getParameter("comm");
-        String createTime = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date());
 
         if (isExit(userName))
         {
@@ -112,8 +108,6 @@ public class UserServlet extends HttpServlet
             User user = new User();
             user.setUsername(userName);
             user.setPassword(passWord);
-            user.setComm(comm);
-            user.setCreateTime(createTime);
             user.setType(1);
 
             userService.add(user);
@@ -128,7 +122,6 @@ public class UserServlet extends HttpServlet
     public void updInfo(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException
     {
         String userName = request.getParameter("userName");
-        String comm = request.getParameter("comm");
         int id = Integer.parseInt(request.getParameter("id"));
 
         User user = userService.getOne(id);
@@ -142,7 +135,6 @@ public class UserServlet extends HttpServlet
         else
         {
             user.setUsername(userName);
-            user.setComm(comm);
 
             userService.update(user);
 

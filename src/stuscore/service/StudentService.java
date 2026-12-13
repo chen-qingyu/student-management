@@ -48,14 +48,7 @@ public class StudentService
     {
         Page page = studentDao.qryStudents(pageIndex, pageSize);
 
-        for (Map<String, Object> map : page.getData())
-        {
-            int gId = (int) map.get("gid");
-
-            Classroom classroom = classDao.selectById(gId);
-
-            map.put("gname", classroom.getName());
-        }
+        fillClassName(page);
 
         return page;
     }
@@ -64,81 +57,54 @@ public class StudentService
     {
         Page page = studentDao.qryStudents(pageIndex, pageSize, name);
 
-        for (Map<String, Object> map : page.getData())
-        {
-            int gId = (int) map.get("gid");
-
-            Classroom classroom = classDao.selectById(gId);
-
-            map.put("gname", classroom.getName());
-        }
+        fillClassName(page);
 
         return page;
     }
 
-    public List<Map<String, Object>> getStudentsWithGradeAndScore(int gId, int eId)
+    public List<Map<String, Object>> getStudentsWithGradeAndScore(int classId, int examId)
     {
-        List<Map<String, Object>> res = new ArrayList<>();
-
-        List<Student> students = studentDao.qryStudentsByGId(gId);
-
-        for (Student student : students)
-        {
-            Map<String, Object> temp = new HashMap<>();
-            temp.put("id", student.getId());
-            temp.put("name", student.getName());
-            temp.put("sex", student.getSex());
-            temp.put("age", student.getAge());
-            temp.put("gid", student.getClassId());
-
-            Score score = scoreDao.qryScore(student.getId(), eId);
-            if (score == null)
-            {
-                temp.put("score", null);
-            }
-            else
-            {
-                temp.put("score", score.getScore());
-            }
-
-            Classroom classroom = classDao.selectById(gId);
-            temp.put("gid", classroom.getId());
-            temp.put("gname", classroom.getName());
-
-            res.add(temp);
-        }
-
-        return res;
+        return buildStudentScores(studentDao.qryStudentsByClassId(classId), classId, examId);
     }
 
-    public List<Map<String, Object>> getStudentsWithGradeAndScore(int gId, int eId, String name)
+    public List<Map<String, Object>> getStudentsWithGradeAndScore(int classId, int examId, String name)
+    {
+        return buildStudentScores(studentDao.qryStudentsByClassIdAndName(classId, name), classId, examId);
+    }
+
+    private void fillClassName(Page page)
+    {
+        for (Map<String, Object> map : page.getData())
+        {
+            int classId = (int) map.get("class_id");
+
+            Classroom classroom = classDao.selectById(classId);
+
+            map.put("class_name", classroom == null ? "" : classroom.getDisplayName());
+        }
+    }
+
+    private List<Map<String, Object>> buildStudentScores(List<Student> students, int classId, int examId)
     {
         List<Map<String, Object>> res = new ArrayList<>();
 
-        List<Student> students = studentDao.qryStudentsByGIdAndName(gId, name);
+        Classroom classroom = classDao.selectById(classId);
+
+        String className = classroom == null ? "" : classroom.getDisplayName();
 
         for (Student student : students)
         {
             Map<String, Object> temp = new HashMap<>();
+
             temp.put("id", student.getId());
             temp.put("name", student.getName());
             temp.put("sex", student.getSex());
-            temp.put("age", student.getAge());
-            temp.put("gid", student.getClassId());
+            temp.put("class_id", student.getClassId());
+            temp.put("class_name", className);
 
-            Score score = scoreDao.qryScore(student.getId(), eId);
-            if (score == null)
-            {
-                temp.put("score", null);
-            }
-            else
-            {
-                temp.put("score", score.getScore());
-            }
+            Score score = scoreDao.qryScore(student.getId(), examId);
 
-            Classroom classroom = classDao.selectById(gId);
-            temp.put("gid", classroom.getId());
-            temp.put("gname", classroom.getName());
+            temp.put("score", score == null ? null : score.getScore());
 
             res.add(temp);
         }

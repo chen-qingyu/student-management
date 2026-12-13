@@ -49,11 +49,9 @@ public class InfoServlet extends HttpServlet
     {
 
         String userName = request.getParameter("userName");
-        String comm = request.getParameter("comm");
 
         User user = (User) request.getSession().getAttribute("user");
         user.setUsername(userName);
-        user.setComm(comm);
 
         userService.update(user);
 

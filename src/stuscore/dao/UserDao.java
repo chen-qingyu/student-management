@@ -17,16 +17,16 @@ public class UserDao extends BaseDao
 {
     public void add(User user)
     {
-        String sql = "INSERT INTO user (username, password, type, createtime, comm) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO user (username, password, type) VALUES (?, ?, ?)";
 
-        add(sql, user.getUsername(), user.getPassword(), user.getType(), user.getCreateTime(), user.getComm());
+        add(sql, user.getUsername(), user.getPassword(), user.getType());
     }
 
     public void update(User user)
     {
-        String sql = "UPDATE user SET username = ?, password = ?, type = ?, createtime = ?, comm = ? WHERE id = ?";
+        String sql = "UPDATE user SET username = ?, password = ?, type = ? WHERE id = ?";
 
-        update(sql, user.getUsername(), user.getPassword(), user.getType(), user.getCreateTime(), user.getComm(), user.getId());
+        update(sql, user.getUsername(), user.getPassword(), user.getType(), user.getId());
     }
 
     public void delete(User user)
@@ -38,99 +38,27 @@ public class UserDao extends BaseDao
 
     public User qryOne(int id)
     {
-        String sql = "SELECT id, username, password, type, createtime, comm FROM user WHERE id = ?";
+        String sql = "SELECT id, username, password, type FROM user WHERE id = ?";
 
-        ResultSet rs = query(sql, id);
-
-        User user = null;
-
-        try
-        {
-            while (rs.next())
-            {
-                user = new User();
-                user.setUsername(rs.getString("username"));
-                user.setPassword(rs.getString("password"));
-                user.setType(rs.getInt("type"));
-                user.setCreateTime(rs.getString("createtime"));
-                user.setComm(rs.getString("comm"));
-                user.setId(rs.getInt("id"));
-            }
-        }
-        catch (SQLException e)
-        {
-            e.printStackTrace();
-        }
-
-        return user;
+        return readUser(query(sql, id));
     }
 
     public User qryUserByName(String userName)
     {
-        String sql = "SELECT id, username, password, type, createtime, comm FROM user WHERE username = ?";
+        String sql = "SELECT id, username, password, type FROM user WHERE username = ?";
 
-        ResultSet rs = query(sql, userName);
-
-        User user = null;
-
-        try
-        {
-            while (rs.next())
-            {
-                user = new User();
-                user.setUsername(rs.getString("username"));
-                user.setPassword(rs.getString("password"));
-                user.setType(rs.getInt("type"));
-                user.setCreateTime(rs.getString("createtime"));
-                user.setComm(rs.getString("comm"));
-                user.setId(rs.getInt("id"));
-            }
-        }
-        catch (SQLException e)
-        {
-            e.printStackTrace();
-        }
-        catch (NullPointerException ignored)
-        {
-        }
-
-        return user;
+        return readUser(query(sql, userName));
     }
 
     public Page qryPageUsers(int pageIndex, int pageSize)
     {
         Page page = new Page();
 
-        String sql = "SELECT id, username, password, type, createtime, comm FROM user LIMIT ?, ?";
+        String sql = "SELECT id, username, password, type FROM user LIMIT ?, ?";
 
-        ResultSet rs = query(sql, (pageIndex - 1) * pageSize, pageSize);
+        List<Map<String, Object>> res = readUsers(query(sql, (pageIndex - 1) * pageSize, pageSize));
 
-        List<Map<String, Object>> res = new ArrayList<>();
-
-        try
-        {
-            while (rs.next())
-            {
-                Map<String, Object> map = new HashMap<>();
-
-                map.put("id", rs.getInt("id"));
-                map.put("userName", rs.getString("username"));
-                map.put("passWord", rs.getString("password"));
-                map.put("type", rs.getInt("type"));
-                map.put("createTime", rs.getString("createtime"));
-                map.put("comm", rs.getString("comm"));
-
-                res.add(map);
-            }
-        }
-        catch (SQLException e)
-        {
-            e.printStackTrace();
-        }
-
-        String countSql = "SELECT count(*) FROM user";
-
-        int count = qryCount(countSql);
+        int count = qryCount("SELECT count(*) FROM user");
         int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
 
         page.setCount(count);
@@ -146,36 +74,13 @@ public class UserDao extends BaseDao
     {
         Page page = new Page();
 
-        String sql = "SELECT id, username, password, type, createtime, comm FROM user WHERE username LIKE CONCAT('%', ?, '%') LIMIT ?, ? ";
+        String like = "%" + userName + "%";
 
-        ResultSet rs = query(sql, userName, (pageIndex - 1) * pageSize, pageSize);
+        String sql = "SELECT id, username, password, type FROM user WHERE username LIKE ? LIMIT ?, ?";
 
-        List<Map<String, Object>> res = new ArrayList<>();
+        List<Map<String, Object>> res = readUsers(query(sql, like, (pageIndex - 1) * pageSize, pageSize));
 
-        try
-        {
-            while (rs.next())
-            {
-                Map<String, Object> map = new HashMap<>();
-
-                map.put("id", rs.getInt("id"));
-                map.put("userName", rs.getString("username"));
-                map.put("passWord", rs.getString("password"));
-                map.put("type", rs.getInt("type"));
-                map.put("createTime", rs.getString("createtime"));
-                map.put("comm", rs.getString("comm"));
-
-                res.add(map);
-            }
-        }
-        catch (SQLException e)
-        {
-            e.printStackTrace();
-        }
-
-        String countSql = "SELECT count(*) FROM user WHERE username  LIKE CONCAT('%', ?, '%')";
-
-        int count = qryCount(countSql, userName);
+        int count = qryCount("SELECT count(*) FROM user WHERE username LIKE ?", like);
         int pageTotal = count % pageSize == 0 ? (count / pageSize) : (count / pageSize + 1);
 
         page.setCount(count);
@@ -185,5 +90,55 @@ public class UserDao extends BaseDao
         page.setData(res);
 
         return page;
+    }
+
+    private User readUser(ResultSet rs)
+    {
+        User user = null;
+
+        try
+        {
+            if (rs.next())
+            {
+                user = new User();
+
+                user.setId(rs.getInt("id"));
+                user.setUsername(rs.getString("username"));
+                user.setPassword(rs.getString("password"));
+                user.setType(rs.getInt("type"));
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+
+        return user;
+    }
+
+    private List<Map<String, Object>> readUsers(ResultSet rs)
+    {
+        List<Map<String, Object>> res = new ArrayList<>();
+
+        try
+        {
+            while (rs.next())
+            {
+                Map<String, Object> map = new HashMap<>();
+
+                map.put("id", rs.getInt("id"));
+                map.put("username", rs.getString("username"));
+                map.put("password", rs.getString("password"));
+                map.put("type", rs.getInt("type"));
+
+                res.add(map);
+            }
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+        }
+
+        return res;
     }
 }

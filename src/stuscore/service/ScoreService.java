@@ -29,19 +29,21 @@ public class ScoreService
     {
         for (int i = 0; i < sIds.length; i++)
         {
-            // DEBUG 修复不能清空成绩的bug
             int sId = Integer.parseInt(sIds[i]);
-            double score = Double.parseDouble(scores[i]);
-            int flag = 0;
-            if (scores[i] == null || scores[i].equals(""))
-            {
-                flag = 1;
-            }
+
+            boolean empty = scores[i] == null || scores[i].equals("");
+
+            double score = empty ? 0 : Double.parseDouble(scores[i]);
 
             Score temp = getScore(sId, eId);
 
             if (temp == null)
             {
+                if (empty)
+                {
+                    continue;
+                }
+
                 temp = new Score();
                 temp.setExamId(eId);
                 temp.setStudentId(sId);
@@ -49,7 +51,7 @@ public class ScoreService
 
                 scoreDao.add(temp);
             }
-            else if (flag == 1)
+            else if (empty)
             {
                 scoreDao.delete(temp);
             }
