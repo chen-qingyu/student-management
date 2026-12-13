@@ -58,7 +58,6 @@
 							<tr>
 								<td>编号</td>
 								<td>科目名</td>
-								<td>备注说明</td>
 								<td>处理</td>
 							</tr>
 						</thead>
@@ -67,7 +66,6 @@
 								<tr>
 									<td>${index.index  + 1}</td>
 									<td>${data.name}</td>
-									<td>${data.comm}</td>
 									<td>
 										<button value="${data.id}" class="btn btn-edit" type="button">
 											<span  class="fa fa-pencil"></span>

@@ -34,12 +34,6 @@
 			<div class="panel">
 				<div class="panel-desc">
 					<form class="form-edit" action="/stuscore/exam?action=upd" method="post">
-						<div class="form-input">
-							<span>
-								考试名称
-							</span>
-							<input type="text" name="name" value="${exam.name}"/>
-						</div>
 						<div class="form-select">
 							<span>
 								考试班级
@@ -47,28 +41,11 @@
 							<select name="gId">
 								<c:forEach var="grade" items="${grades}">
 									<c:choose>
-										<c:when test="${grade.id == exam.gId}">
-											<option value="${grade.id}" selected="selected">${grade.name}</option>
+										<c:when test="${grade.id == exam.classId}">
+											<option value="${grade.id}" selected="selected">${grade.displayName}</option>
 										</c:when>
 										<c:otherwise>
-											<option value="${grade.id}">${grade.name}</option>
-										</c:otherwise>
-									</c:choose>
-								</c:forEach>
-							</select>
-						</div>
-						<div class="form-select">
-							<span>
-								考试类型
-							</span>
-							<select name="etId">
-								<c:forEach var="type" items="${types}">
-									<c:choose>
-										<c:when test="${type.id == exam.etId}">
-											<option value="${type.id}" selected="selected">${type.name}</option>
-										</c:when>
-										<c:otherwise>
-											<option value="${type.id}">${type.name}</option>
+											<option value="${grade.id}">${grade.displayName}</option>
 										</c:otherwise>
 									</c:choose>
 								</c:forEach>
@@ -80,9 +57,8 @@
 							</span>
 							<select name="epId">
 								<c:forEach var="project" items="${projects}">
-									
 									<c:choose>
-										<c:when test="${project.id == exam.epId}">
+										<c:when test="${project.id == exam.subjectId}">
 											<option value="${project.id}"  selected="selected">${project.name}</option>
 										</c:when>
 										<c:otherwise>
@@ -96,13 +72,7 @@
 							<span>
 								考试时间
 							</span>
-							<input type="text" name="eTime"  value="${exam.eTime}"/>
-						</div>
-						<div class="form-input">
-							<span>
-								考试说明
-							</span>
-							<textarea name="intro" cols="90" rows="5">${exam.intro}</textarea>
+							<input type="text" name="eTime"  value="${exam.date}"/>
 						</div>
 						<input type="hidden" name="id" value="${exam.id}"/>
 						<div class="form-btn">

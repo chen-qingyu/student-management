@@ -34,29 +34,13 @@
 			<div class="panel">
 				<div class="panel-desc">
 					<form class="form-edit" action="/stuscore/exam?action=add" method="post">
-						<div class="form-input">
-							<span>
-								考试名称
-							</span>
-							<input type="text" name="name"/>
-						</div>
 						<div class="form-select">
 							<span>
 								考试班级
 							</span>
 							<select name="gId">
 								<c:forEach var="grade" items="${grades}">
-									<option value="${grade.id}">${grade.name}</option>
-								</c:forEach>
-							</select>
-						</div>
-						<div class="form-select">
-							<span>
-								考试类型
-							</span>
-							<select name="etId">
-								<c:forEach var="type" items="${types}">
-									<option value="${type.id}">${type.name}</option>
+									<option value="${grade.id}">${grade.displayName}</option>
 								</c:forEach>
 							</select>
 						</div>
@@ -75,12 +59,6 @@
 								考试时间
 							</span>
 							<input type="text" name="eTime"/>
-						</div>
-						<div class="form-input">
-							<span>
-								考试说明
-							</span>
-							<textarea name="intro" cols="90" rows="5"></textarea>
 						</div>
 						<div class="form-btn">
 							<button class="form-btn-sub" type="submit">提交</button>

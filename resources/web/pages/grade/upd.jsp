@@ -36,16 +36,22 @@
 					<form class="form-edit" action="/stuscore/grade?action=upd" method="post">
 						<div class="form-input">
 							<span>
-								年级名称
+								学院
 							</span>
-							<input type="text" name="name" value="${grade.name}"/>
+							<input type="text" name="college" value="${grade.college}"/>
 							<span style="color:red;width:180px;"> ${error}</span>
 						</div>
 						<div class="form-input">
 							<span>
-								备注说明
+								年级
 							</span>
-							<textarea  name="comm" cols="90" rows="5">${grade.comm}</textarea>
+							<input type="text" name="grade" value="${grade.grade}"/>
+						</div>
+						<div class="form-input">
+							<span>
+								班级
+							</span>
+							<input type="text" name="classroom" value="${grade.classroom}"/>
 						</div>
 						<input type="hidden" name="id" value="${grade.id}"/>
 						<div class="form-btn">

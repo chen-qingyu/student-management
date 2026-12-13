@@ -40,12 +40,6 @@
 							</span>
 							<input type="text" name="userName"/>
 						</div>
-						<div class="form-input">
-							<span>
-								备注说明
-							</span>
-							<textarea name="comm" cols="90" rows="5"></textarea>
-						</div>
 						<div class="form-btn">
 							<button class="form-btn-sub" type="submit">提交</button>
 							<button class="form-btn-res" type="reset">重置</button>

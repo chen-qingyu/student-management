@@ -12,7 +12,7 @@
 
 			<div class="panel">
 				<div class="panel-desc">
-					 您好，<span>${user.userName}</span>！欢迎使用学生成绩管理系统。
+					 您好，<span>${user.username}</span>！欢迎使用学生成绩管理系统。
 				</div>
 			</div>
 

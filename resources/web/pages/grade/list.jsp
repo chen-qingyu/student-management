@@ -57,8 +57,9 @@
 						<thead>
 							<tr>
 								<td>编号</td>
-								<td>年级名</td>
-								<td>备注说明</td>
+								<td>学院</td>
+								<td>年级</td>
+								<td>班级</td>
 								<td>处理</td>
 							</tr>
 						</thead>
@@ -66,8 +67,9 @@
 							<c:forEach var="data" items="${page.data}" varStatus="index">
 								<tr>
 									<td>${index.index  + 1}</td>
-									<td>${data.name}</td>
-									<td>${data.comm}</td>
+									<td>${data.college}</td>
+									<td>${data.grade}</td>
+									<td>${data.classroom}</td>
 									<td>
 										<button value="${data.id}" class="btn btn-edit" type="button">
 											<span  class="fa fa-pencil"></span>

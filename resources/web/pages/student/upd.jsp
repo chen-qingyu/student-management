@@ -47,11 +47,11 @@
 							<select name="gid">
 								<c:forEach var="grade" items="${grades}">
 									<c:choose>
-										<c:when test="${student.gid == grade.id}">
-											<option value="${grade.id}" selected="selected">${grade.name}</option>
+										<c:when test="${student.classId == grade.id}">
+											<option value="${grade.id}" selected="selected">${grade.displayName}</option>
 										</c:when>
 										<c:otherwise>
-											<option value="${grade.id}">${grade.name}</option>
+											<option value="${grade.id}">${grade.displayName}</option>
 										</c:otherwise>
 									</c:choose>
 								</c:forEach>
@@ -62,27 +62,15 @@
 								学生性别
 							</span>
 							<c:choose>
-								<c:when test="${student.sex == 0}">
-									<input type="radio" name="sex" value="0" checked="checked"/> 男
-									<input type="radio" name="sex" value="1"/> 女
+								<c:when test="${student.sex == '男'}">
+									<input type="radio" name="sex" value="男" checked="checked"/> 男
+									<input type="radio" name="sex" value="女"/> 女
 								</c:when>
-								<c:otherwise>
-									<input type="radio" name="sex" value="0"/> 男
-									<input type="radio" name="sex" value="1" checked="checked"/> 女
-								</c:otherwise>
+								<c:when test="${student.sex == '女'}">
+									<input type="radio" name="sex" value="男"/> 男
+									<input type="radio" name="sex" value="女" checked="checked"/> 女
+								</c:when>
 							</c:choose>
-						</div>
-						<div class="form-input">
-							<span>
-								学生年龄
-							</span>
-							<input type="text" name="age"  value="${student.age}"/>
-						</div>
-						<div class="form-input">
-							<span>
-								备注说明
-							</span>
-							<textarea  name="comm" cols="90" rows="5">${student.comm}</textarea>
 						</div>
 						<input type="hidden" name="id" value="${student.id}"/>
 						<div class="form-btn">

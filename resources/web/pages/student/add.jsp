@@ -46,7 +46,7 @@
 							</span>
 							<select name="gid">
 								<c:forEach var="grade" items="${grades}">
-									<option value="${grade.id}">${grade.name}</option>
+									<option value="${grade.id}">${grade.displayName}</option>
 								</c:forEach>
 							</select>
 						</div>
@@ -54,20 +54,8 @@
 							<span>
 								学生性别
 							</span>
-							<input type="radio" name="sex" value="0"/> 男
-							<input type="radio" name="sex" value="1"/> 女
-						</div>
-						<div class="form-input">
-							<span>
-								学生年龄
-							</span>
-							<input type="text" name="age"/>
-						</div>
-						<div class="form-input">
-							<span>
-								备注说明
-							</span>
-							<textarea name="comm" cols="90" rows="5"></textarea>
+							<input type="radio" name="sex" value="男"/> 男
+							<input type="radio" name="sex" value="女"/> 女
 						</div>
 						<div class="form-btn">
 							<button class="form-btn-sub" type="submit">提交</button>

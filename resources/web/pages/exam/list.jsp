@@ -57,11 +57,9 @@
 						<thead>
 							<tr>
 								<td>编号</td>
-								<td>考试名称</td>
-								<td>考试班级</td>
-								<td>考试时间</td>
-								<td>考试科目</td>
-								<td>考试类型</td>
+								<td>科目</td>
+								<td>日期</td>
+								<td>班级</td>
 								<td>录入成绩</td>
 								<td>处理</td>
 							</tr>
@@ -70,13 +68,11 @@
 							<c:forEach var="data" items="${page.data}" varStatus="index">
 								<tr>
 									<td>${index.index  + 1}</td>
-									<td>${data.name}</td>
-									<td>${data.gname}</td>
-									<td>${data.etime}</td>
-									<td>${data.pname}</td>
-									<td>${data.tname}</td>
+									<td>${data.subject_name}</td>
+									<td>${data.date}</td>
+									<td>${data.class_name}</td>
 									<td>
-										<button value="${data.id}" gid="${data.gid}" class="btn btn-score" type="button">
+										<button value="${data.id}" gid="${data.class_id}" class="btn btn-score" type="button">
 											<span  class="fa fa-pencil"></span>
 										</button>
 									</td>

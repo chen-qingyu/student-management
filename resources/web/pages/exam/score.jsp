@@ -42,7 +42,7 @@
 								学生姓名:
 							</span>
 							<input type="text" class="search-input"/>
-							<input type="hidden" name="gid" value="${exam.gId }"/>
+							<input type="hidden" name="gid" value="${exam.classId }"/>
 						</div>
 						<div class="search">
 							<button type="button" class="btn btn-search">
@@ -62,7 +62,6 @@
 									<td>编号</td>
 									<td>学生姓名</td>
 									<td>学生性别</td>
-									<td>学生年龄</td>
 									<td>所在年级</td>
 									<td>考试成绩</td>
 								</tr>
@@ -73,8 +72,7 @@
 										<td>${index.index  + 1}</td>
 										<td>${student.name}</td>
 										<td>${student.sex}</td>
-										<td>${student.age}</td>
-										<td>${student.gname}</td>
+										<td>${student.class_name}</td>
 										<td>
 											<input type="text" name="score"  value="${student.score == null ? '未录入' : student.score}"/>
 											<input type="hidden" name="sid" value="${student.id}"/>

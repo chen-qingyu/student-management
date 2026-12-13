@@ -59,8 +59,7 @@
 								<td>编号</td>
 								<td>学生姓名</td>
 								<td>学生性别</td>
-								<td>学生年龄</td>
-								<td>所在年级</td>
+								<td>班级</td>
 								<td>处理</td>
 							</tr>
 						</thead>
@@ -70,8 +69,7 @@
 									<td>${index.index  + 1}</td>
 									<td>${data.name}</td>
 									<td>${data.sex}</td>
-									<td>${data.age}</td>
-									<td>${data.gname}</td>
+									<td>${data.class_name}</td>
 									<td>
 										<button value="${data.id}" class="btn btn-edit" type="button">
 											<span  class="fa fa-pencil"></span>

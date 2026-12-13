@@ -14,10 +14,6 @@
 					<span class="fa fa-book"></span>
 					<a href="/stuscore/project?action=page&pageIndex=1&pageSize=10">考试科目管理</a>
 				</li>
-				<li>
-					<span class="fa fa-cogs"></span>
-					<a href="/stuscore/type?action=page&pageIndex=1&pageSize=10">考试类别管理</a>
-				</li>
 			</c:when>
 			<c:when test="${user.type == 1}">
 				<li>

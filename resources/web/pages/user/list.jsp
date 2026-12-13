@@ -60,7 +60,6 @@
 								<td>编号</td>
 								<td>用户名</td>
 								<td>用户类型</td>
-								<td>创建时间</td>
 								<td>处理</td>
 							</tr>
 						</thead>
@@ -68,9 +67,8 @@
 							<c:forEach var="data" items="${page.data}" varStatus="index">
 								<tr>
 									<td>${index.index  + 1}</td>
-									<td>${data.userName}</td>
+									<td>${data.username}</td>
 									<td>${data.type == 0 ? '系统管理' : '普通用户'}</td>
-									<td>${data.createTime}</td>
 									<td>
 										<c:choose>
 											<c:when test="${data.type == 0}">
