@@ -1,5 +1,7 @@
 package stuscore.dao;
 
+import javax.sql.rowset.CachedRowSet;
+import javax.sql.rowset.RowSetProvider;
 import java.sql.*;
 import java.util.Objects;
 
@@ -40,31 +42,34 @@ public abstract class BaseDao
 
     /**
      * 查询数据（SELECT）
+     * <p>
+     * 查询结果先物化到 CachedRowSet，连接与语句随即关闭，避免泄漏连接导致后续写操作锁库
      */
     public ResultSet query(String sql, Object... params)
     {
-        ResultSet res = null;
-
-        try
+        try (Connection conn = connect();
+             PreparedStatement stmt = conn.prepareStatement(sql))
         {
-            Connection conn = connect();
-
-            PreparedStatement stmt = conn.prepareStatement(sql);
-
             for (int i = 0; i < params.length; i++)
             {
                 stmt.setObject(i + 1, params[i]);
             }
 
-            res = stmt.executeQuery();
+            try (ResultSet rs = stmt.executeQuery())
+            {
+                CachedRowSet cached = RowSetProvider.newFactory().createCachedRowSet();
 
+                cached.populate(rs);
+
+                return cached;
+            }
         }
         catch (ClassNotFoundException | SQLException e)
         {
             e.printStackTrace();
-        }
 
-        return res;
+            return null;
+        }
     }
 
     /**
@@ -120,7 +125,7 @@ public abstract class BaseDao
         {
             if (rs != null)
             {
-                rs.getStatement().getConnection().close();
+                rs.close();
             }
         }
         catch (SQLException ignored)
@@ -133,29 +138,21 @@ public abstract class BaseDao
      */
     public int update(String sql, Object... params)
     {
-        int rows = 0;
-
-        try
+        try (Connection conn = connect();
+             PreparedStatement stmt = conn.prepareStatement(sql))
         {
-            Connection conn = connect();
-
-            PreparedStatement stmt = conn.prepareStatement(sql);
-
             for (int i = 0; i < params.length; i++)
             {
                 stmt.setObject(i + 1, params[i]);
             }
 
-            rows = stmt.executeUpdate();
-
-            close(conn, stmt);
-
+            return stmt.executeUpdate();
         }
         catch (ClassNotFoundException | SQLException e)
         {
             e.printStackTrace();
-        }
 
-        return rows;
+            return 0;
+        }
     }
 }
