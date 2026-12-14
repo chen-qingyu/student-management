@@ -20,40 +20,40 @@
 						/
 					</span>
 					<span class="main-nav-active">
-						<a href="/stuscore/grade?action=page&pageIndex=1&pageSize=10">年级信息管理</a>
+						<a href="/stuscore/class?action=page&pageIndex=1&pageSize=10">班级信息管理</a>
 					</span>
 					<span class="main-nav-sep">
 						/
 					</span>
 					<span class="main-nav-this">
-						添加年级信息
+						修改班级信息
 					</span>
 				</div>
 			</div>
 			
 			<div class="panel">
 				<div class="panel-desc">
-					<form class="form-edit" action="/stuscore/grade?action=upd" method="post">
+					<form class="form-edit" action="/stuscore/class?action=upd" method="post">
 						<div class="form-input">
 							<span>
 								学院
 							</span>
-							<input type="text" name="college" value="${grade.college}"/>
+							<input type="text" name="college" value="${classroom.college}"/>
 							<span style="color:red;width:180px;"> ${error}</span>
 						</div>
 						<div class="form-input">
 							<span>
 								年级
 							</span>
-							<input type="text" name="grade" value="${grade.grade}"/>
+							<input type="text" name="grade" value="${classroom.grade}"/>
 						</div>
 						<div class="form-input">
 							<span>
 								班级
 							</span>
-							<input type="text" name="classroom" value="${grade.classroom}"/>
+							<input type="text" name="classroom" value="${classroom.classroom}"/>
 						</div>
-						<input type="hidden" name="id" value="${grade.id}"/>
+						<input type="hidden" name="id" value="${classroom.id}"/>
 						<div class="form-btn">
 							<button class="form-btn-sub" type="submit">提交</button>
 							<button class="form-btn-res" type="reset">重置</button>

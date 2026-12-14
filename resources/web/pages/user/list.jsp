@@ -26,6 +26,14 @@
 				</div>
 			</div>
 			
+			<c:if test="${param.msg == 'protected'}">
+			<div class="panel">
+				<div class="panel-desc">
+					<span style="color:red">系统管理员账号不可删除。</span>
+				</div>
+			</div>
+			</c:if>
+			
 			<div class="panel">
 				<div class="panel-title">
 					信息查询

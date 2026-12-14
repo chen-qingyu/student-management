@@ -20,20 +20,20 @@
 						/
 					</span>
 					<span class="main-nav-active">
-						<a href="/stuscore/grade?action=page&pageIndex=1&pageSize=10">年级信息管理</a>
+						<a href="/stuscore/class?action=page&pageIndex=1&pageSize=10">班级信息管理</a>
 					</span>
 					<span class="main-nav-sep">
 						/
 					</span>
 					<span class="main-nav-this">
-						添加年级信息
+						添加班级信息
 					</span>
 				</div>
 			</div>
 			
 			<div class="panel">
 				<div class="panel-desc">
-					<form class="form-edit" action="/stuscore/grade?action=add" method="post">
+					<form class="form-edit" action="/stuscore/class?action=add" method="post">
 						<div class="form-input">
 							<span>
 								学院

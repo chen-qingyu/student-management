@@ -62,12 +62,12 @@ public class StudentService
         return page;
     }
 
-    public List<Map<String, Object>> getStudentsWithGradeAndScore(int classId, int examId)
+    public List<Map<String, Object>> getStudentsWithClassAndScore(int classId, int examId)
     {
         return buildStudentScores(studentDao.qryStudentsByClassId(classId), classId, examId);
     }
 
-    public List<Map<String, Object>> getStudentsWithGradeAndScore(int classId, int examId, String name)
+    public List<Map<String, Object>> getStudentsWithClassAndScore(int classId, int examId, String name)
     {
         return buildStudentScores(studentDao.qryStudentsByClassIdAndName(classId, name), classId, examId);
     }

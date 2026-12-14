@@ -42,16 +42,16 @@
 						</div>
 						<div class="form-select">
 							<span>
-								所属年级
+								所属班级
 							</span>
 							<select name="gid">
-								<c:forEach var="grade" items="${grades}">
+								<c:forEach var="classroom" items="${classes}">
 									<c:choose>
 										<c:when test="${student.classId == grade.id}">
-											<option value="${grade.id}" selected="selected">${grade.displayName}</option>
+											<option value="${classroom.id}" selected="selected">${classroom.displayName}</option>
 										</c:when>
 										<c:otherwise>
-											<option value="${grade.id}">${grade.displayName}</option>
+											<option value="${classroom.id}">${classroom.displayName}</option>
 										</c:otherwise>
 									</c:choose>
 								</c:forEach>

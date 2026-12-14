@@ -1,6 +1,8 @@
 package stuscore.controller;
 
+import stuscore.comm.Params;
 import stuscore.comm.Password;
+import stuscore.comm.Web;
 import stuscore.model.User;
 import stuscore.service.UserService;
 
@@ -14,7 +16,6 @@ import java.io.IOException;
 /**
  * 个人信息请求控制器
  */
-
 @WebServlet("/info")
 public class InfoServlet extends HttpServlet
 {
@@ -25,15 +26,28 @@ public class InfoServlet extends HttpServlet
     {
         request.setCharacterEncoding("UTF-8");
 
-        String action = request.getParameter("action");
+        User user = (User) request.getSession().getAttribute("user");
 
-        if (action.equals("updInfo"))
+        if (user == null)
         {
-            updInfo(request, response);
+            Web.redirect(request, response, "/login.jsp");
+
+            return;
         }
-        else if (action.equals("updPwd"))
+
+        String action = Params.toStr(request.getParameter("action"));
+
+        if ("updInfo".equals(action))
         {
-            updPwd(request, response);
+            updInfo(request, response, user);
+        }
+        else if ("updPwd".equals(action))
+        {
+            updPwd(request, response, user);
+        }
+        else
+        {
+            Web.redirect(request, response, "/");
         }
     }
 
@@ -46,46 +60,61 @@ public class InfoServlet extends HttpServlet
     /**
      * 更改个人信息
      */
-    public void updInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
+    public void updInfo(HttpServletRequest request, HttpServletResponse response, User user) throws IOException, ServletException
     {
+        String userName = Params.toStr(request.getParameter("userName"));
 
-        String userName = request.getParameter("userName");
+        if (userName.isEmpty())
+        {
+            request.setAttribute("error", "用户名不能为空");
 
-        User user = (User) request.getSession().getAttribute("user");
+            request.getRequestDispatcher("/pages/info/info.jsp").forward(request, response);
+
+            return;
+        }
+
         user.setUsername(userName);
 
         userService.update(user);
 
         request.getSession().setAttribute("user", user);
 
-        response.sendRedirect("/stuscore/");
+        Web.redirect(request, response, "/");
     }
 
     /**
      * 修改密码
      */
-    public void updPwd(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
+    public void updPwd(HttpServletRequest request, HttpServletResponse response, User user) throws ServletException, IOException
     {
-        String oldPwd = request.getParameter("oldPwd");
-        String newPwd = request.getParameter("newPwd");
+        String oldPwd = Params.toStr(request.getParameter("oldPwd"));
 
-        User user = (User) request.getSession().getAttribute("user");
+        String newPwd = Params.toStr(request.getParameter("newPwd"));
 
-        if (Password.verify(oldPwd, user.getPassword()))
+        if (newPwd.isEmpty())
         {
-            user.setPassword(newPwd);
+            request.setAttribute("error", "新密码不能为空");
 
-            userService.update(user);
+            request.getRequestDispatcher("/pages/info/pwd.jsp").forward(request, response);
 
-            request.getSession().setAttribute("user", user);
-
-            response.sendRedirect("/stuscore/");
+            return;
         }
-        else
+
+        if (!Password.verify(oldPwd, user.getPassword()))
         {
             request.setAttribute("error", "原始密码输入有误");
 
             request.getRequestDispatcher("/pages/info/pwd.jsp").forward(request, response);
+
+            return;
         }
+
+        user.setPassword(newPwd);
+
+        userService.update(user);
+
+        request.getSession().setAttribute("user", user);
+
+        Web.redirect(request, response, "/");
     }
 }

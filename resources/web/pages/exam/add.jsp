@@ -39,8 +39,8 @@
 								考试班级
 							</span>
 							<select name="gId">
-								<c:forEach var="grade" items="${grades}">
-									<option value="${grade.id}">${grade.displayName}</option>
+								<c:forEach var="classroom" items="${classes}">
+									<option value="${classroom.id}">${classroom.displayName}</option>
 								</c:forEach>
 							</select>
 						</div>
@@ -49,8 +49,8 @@
 								考试科目
 							</span>
 							<select name="epId">
-								<c:forEach var="project" items="${projects}">
-									<option value="${project.id}">${project.name}</option>
+								<c:forEach var="subject" items="${subjects}">
+									<option value="${subject.id}">${subject.name}</option>
 								</c:forEach>
 							</select>
 						</div>

@@ -20,7 +20,7 @@
 						/
 					</span>
 					<span class="main-nav-active">
-						<a href="/stuscore/project?action=page&pageIndex=1&pageSize=10">考试科目管理</a>
+						<a href="/stuscore/subject?action=page&pageIndex=1&pageSize=10">考试科目管理</a>
 					</span>
 					<span class="main-nav-sep">
 						/
@@ -33,15 +33,15 @@
 			
 			<div class="panel">
 				<div class="panel-desc">
-					<form class="form-edit" action="/stuscore/project?action=upd" method="post">
+					<form class="form-edit" action="/stuscore/subject?action=upd" method="post">
 						<div class="form-input">
 							<span>
 								科目名称
 							</span>
-							<input type="text" name="name" value="${project.name}"/>
+							<input type="text" name="name" value="${subject.name}"/>
 							<span style="color:red;width:180px;"> ${error}</span>
 						</div>
-						<input type="hidden" name="id" value="${project.id}"/>
+						<input type="hidden" name="id" value="${subject.id}"/>
 						<div class="form-btn">
 							<button class="form-btn-sub" type="submit">提交</button>
 							<button class="form-btn-res" type="reset">重置</button>

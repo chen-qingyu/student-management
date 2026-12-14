@@ -1,6 +1,8 @@
 package stuscore.controller;
 
+import stuscore.comm.Params;
 import stuscore.comm.Password;
+import stuscore.comm.Web;
 import stuscore.model.User;
 import stuscore.service.UserService;
 
@@ -24,21 +26,24 @@ public class LoginServlet extends HttpServlet
     {
         request.setCharacterEncoding("UTF-8");
 
-        String userName = request.getParameter("userName");
-        String passWord = request.getParameter("passWord");
+        String userName = Params.toStr(request.getParameter("userName"));
+
+        String passWord = Params.toStr(request.getParameter("passWord"));
 
         User user = userService.getUserByName(userName);
 
         if (user == null || !Password.verify(passWord, user.getPassword()))
         {
             request.setAttribute("error", "账号或密码错误");
+
             request.getRequestDispatcher("/login.jsp").forward(request, response);
+
+            return;
         }
-        else
-        {
-            request.getSession().setAttribute("user", user);
-            response.sendRedirect("/stuscore/");
-        }
+
+        request.getSession().setAttribute("user", user);
+
+        Web.redirect(request, response, "/");
     }
 
     @Override

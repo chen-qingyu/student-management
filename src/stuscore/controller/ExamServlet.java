@@ -1,13 +1,15 @@
 package stuscore.controller;
 
 import stuscore.comm.Page;
+import stuscore.comm.Params;
+import stuscore.comm.Web;
 import stuscore.model.Classroom;
 import stuscore.model.Exam;
 import stuscore.model.Subject;
-import stuscore.service.EProjectService;
+import stuscore.service.ClassService;
 import stuscore.service.ExamService;
-import stuscore.service.GradeService;
 import stuscore.service.StudentService;
+import stuscore.service.SubjectService;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -26,9 +28,9 @@ public class ExamServlet extends HttpServlet
 {
     private final ExamService examService = new ExamService();
 
-    private final EProjectService eProjectService = new EProjectService();
+    private final SubjectService subjectService = new SubjectService();
 
-    private final GradeService gradeService = new GradeService();
+    private final ClassService classService = new ClassService();
 
     private final StudentService studentService = new StudentService();
 
@@ -37,13 +39,10 @@ public class ExamServlet extends HttpServlet
     {
         request.setCharacterEncoding("UTF-8");
 
-        String action = request.getParameter("action");
+        String action = Params.toStr(request.getParameter("action"));
 
         switch (action)
         {
-            case "page":
-                pageInfo(request, response);
-                break;
             case "add":
                 addInfo(request, response);
                 break;
@@ -62,6 +61,9 @@ public class ExamServlet extends HttpServlet
             case "scoreView":
                 openScoreView(request, response);
                 break;
+            default:
+                pageInfo(request, response);
+                break;
         }
     }
 
@@ -76,18 +78,28 @@ public class ExamServlet extends HttpServlet
      */
     public void addInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
-        String eTime = request.getParameter("eTime");
-        int epId = Integer.parseInt(request.getParameter("epId"));
-        int gId = Integer.parseInt(request.getParameter("gId"));
+        String date = Params.toStr(request.getParameter("eTime"));
+
+        Integer subjectId = Params.toInteger(request.getParameter("epId"));
+
+        Integer classId = Params.toInteger(request.getParameter("gId"));
+
+        if (date.isEmpty() || subjectId == null || classId == null)
+        {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "考试信息不完整");
+
+            return;
+        }
 
         Exam exam = new Exam();
-        exam.setDate(eTime);
-        exam.setSubjectId(epId);
-        exam.setClassId(gId);
+
+        exam.setDate(date);
+        exam.setSubjectId(subjectId);
+        exam.setClassId(classId);
 
         examService.add(exam);
 
-        response.sendRedirect("/stuscore/exam?action=page&pageIndex=1&pageSize=10");
+        Web.redirect(request, response, "/exam?action=page&pageIndex=1&pageSize=10");
     }
 
     /**
@@ -95,19 +107,37 @@ public class ExamServlet extends HttpServlet
      */
     public void updInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
-        String eTime = request.getParameter("eTime");
-        int epId = Integer.parseInt(request.getParameter("epId"));
-        int gId = Integer.parseInt(request.getParameter("gId"));
-        int id = Integer.parseInt(request.getParameter("id"));
+        Integer id = Params.toInteger(request.getParameter("id"));
+
+        String date = Params.toStr(request.getParameter("eTime"));
+
+        Integer subjectId = Params.toInteger(request.getParameter("epId"));
+
+        Integer classId = Params.toInteger(request.getParameter("gId"));
+
+        if (id == null || date.isEmpty() || subjectId == null || classId == null)
+        {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "考试信息不完整");
+
+            return;
+        }
 
         Exam exam = examService.getOne(id);
-        exam.setDate(eTime);
-        exam.setSubjectId(epId);
-        exam.setClassId(gId);
+
+        if (exam == null)
+        {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "考试不存在");
+
+            return;
+        }
+
+        exam.setDate(date);
+        exam.setSubjectId(subjectId);
+        exam.setClassId(classId);
 
         examService.update(exam);
 
-        response.sendRedirect("/stuscore/exam?action=page&pageIndex=1&pageSize=10");
+        Web.redirect(request, response, "/exam?action=page&pageIndex=1&pageSize=10");
     }
 
     /**
@@ -115,13 +145,27 @@ public class ExamServlet extends HttpServlet
      */
     public void delInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
-        int id = Integer.parseInt(request.getParameter("id"));
+        Integer id = Params.toInteger(request.getParameter("id"));
+
+        if (id == null)
+        {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "缺少参数 id");
+
+            return;
+        }
 
         Exam exam = examService.getOne(id);
 
+        if (exam == null)
+        {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "考试不存在");
+
+            return;
+        }
+
         examService.delete(exam);
 
-        response.sendRedirect("/stuscore/exam?action=page&pageIndex=1&pageSize=10");
+        Web.redirect(request, response, "/exam?action=page&pageIndex=1&pageSize=10");
     }
 
     /**
@@ -129,18 +173,31 @@ public class ExamServlet extends HttpServlet
      */
     public void pageInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        int pageIndex = Integer.parseInt(request.getParameter("pageIndex"));
-        int pageSize = Integer.parseInt(request.getParameter("pageSize"));
-        String name = request.getParameter("name");
+        int pageIndex = Params.toInt(request.getParameter("pageIndex"), 1);
+
+        int pageSize = Params.toInt(request.getParameter("pageSize"), 10);
+
+        if (pageIndex < 1)
+        {
+            pageIndex = 1;
+        }
+
+        if (pageSize < 1 || pageSize > 100)
+        {
+            pageSize = 10;
+        }
+
+        String name = Params.toStr(request.getParameter("name"));
 
         Page page;
-        if (name != null && !name.equals(""))
+
+        if (name.isEmpty())
         {
-            page = examService.getPageExams(pageIndex, pageSize, name);
+            page = examService.getPageExams(pageIndex, pageSize);
         }
         else
         {
-            page = examService.getPageExams(pageIndex, pageSize);
+            page = examService.getPageExams(pageIndex, pageSize, name);
         }
 
         request.setAttribute("page", page);
@@ -153,11 +210,12 @@ public class ExamServlet extends HttpServlet
      */
     public void openAddView(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        List<Subject> projects = eProjectService.getEProjects();
-        List<Classroom> classrooms = gradeService.getGrades();
+        List<Subject> subjects = subjectService.getSubjects();
 
-        request.setAttribute("projects", projects);
-        request.setAttribute("grades", classrooms);
+        List<Classroom> classes = classService.getClasses();
+
+        request.setAttribute("subjects", subjects);
+        request.setAttribute("classes", classes);
 
         request.getRequestDispatcher("/pages/exam/add.jsp").forward(request, response);
     }
@@ -167,14 +225,26 @@ public class ExamServlet extends HttpServlet
      */
     public void openUpdView(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        int id = Integer.parseInt(request.getParameter("id"));
+        Integer id = Params.toInteger(request.getParameter("id"));
+
+        if (id == null)
+        {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "缺少参数 id");
+
+            return;
+        }
 
         Exam exam = examService.getOne(id);
-        List<Subject> projects = eProjectService.getEProjects();
-        List<Classroom> classrooms = gradeService.getGrades();
 
-        request.setAttribute("projects", projects);
-        request.setAttribute("grades", classrooms);
+        if (exam == null)
+        {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "考试不存在");
+
+            return;
+        }
+
+        request.setAttribute("subjects", subjectService.getSubjects());
+        request.setAttribute("classes", classService.getClasses());
         request.setAttribute("exam", exam);
 
         request.getRequestDispatcher("/pages/exam/upd.jsp").forward(request, response);
@@ -185,20 +255,39 @@ public class ExamServlet extends HttpServlet
      */
     public void openScoreView(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        int gId = Integer.parseInt(request.getParameter("gId"));
-        int eId = Integer.parseInt(request.getParameter("eId"));
-        String name = request.getParameter("name");
+        Integer classId = Params.toInteger(request.getParameter("gId"));
 
-        Exam exam = examService.getOne(eId);
-        List<Map<String, Object>> students;
-        if (name != null && !name.equals(""))
+        Integer examId = Params.toInteger(request.getParameter("eId"));
+
+        if (classId == null || examId == null)
         {
-            students = studentService.getStudentsWithGradeAndScore(gId, eId, name);
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "缺少参数 gId 或 eId");
+
+            return;
+        }
+
+        Exam exam = examService.getOne(examId);
+
+        if (exam == null)
+        {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "考试不存在");
+
+            return;
+        }
+
+        String name = Params.toStr(request.getParameter("name"));
+
+        List<Map<String, Object>> students;
+
+        if (name.isEmpty())
+        {
+            students = studentService.getStudentsWithClassAndScore(classId, examId);
         }
         else
         {
-            students = studentService.getStudentsWithGradeAndScore(gId, eId);
+            students = studentService.getStudentsWithClassAndScore(classId, examId, name);
         }
+
         request.setAttribute("exam", exam);
         request.setAttribute("students", students);
 

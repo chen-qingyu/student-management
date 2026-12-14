@@ -1,8 +1,8 @@
 package stuscore.controller;
 
+import stuscore.comm.Params;
 import stuscore.service.ScoreService;
 
-import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -18,30 +18,36 @@ public class ScoreServlet extends HttpServlet
     private final ScoreService scoreService = new ScoreService();
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
         request.setCharacterEncoding("UTF-8");
 
-        String action = request.getParameter("action");
+        String action = Params.toStr(request.getParameter("action"));
 
-        if (action.equals("edit"))
+        if (!"edit".equals(action))
         {
-            editScore(request);
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "未知操作");
+
+            return;
         }
+
+        Integer examId = Params.toInteger(request.getParameter("eId"));
+
+        if (examId == null)
+        {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "缺少参数 eId");
+
+            return;
+        }
+
+        scoreService.editScore(request.getParameterValues("sIds[]"), request.getParameterValues("scores[]"), examId);
+
+        response.setStatus(HttpServletResponse.SC_NO_CONTENT);
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
         doGet(request, response);
-    }
-
-    protected void editScore(HttpServletRequest request)
-    {
-        String[] sIds = request.getParameterValues("sIds[]");
-        String[] scores = request.getParameterValues("scores[]");
-        int eId = Integer.parseInt(request.getParameter("eId"));
-
-        scoreService.editScore(sIds, scores, eId);
     }
 }

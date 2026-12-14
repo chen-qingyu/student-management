@@ -1,9 +1,11 @@
 package stuscore.controller;
 
 import stuscore.comm.Page;
+import stuscore.comm.Params;
+import stuscore.comm.Web;
 import stuscore.model.Classroom;
 import stuscore.model.Student;
-import stuscore.service.GradeService;
+import stuscore.service.ClassService;
 import stuscore.service.StudentService;
 
 import javax.servlet.ServletException;
@@ -22,21 +24,18 @@ public class StudentServlet extends HttpServlet
 {
     private final StudentService studentService = new StudentService();
 
-    private final GradeService gradeService = new GradeService();
+    private final ClassService classService = new ClassService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        response.setContentType("text/html;charset=utf-8");
         request.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html;charset=utf-8");
 
-        String action = request.getParameter("action");
+        String action = Params.toStr(request.getParameter("action"));
 
         switch (action)
         {
-            case "page":
-                pageInfo(request, response);
-                break;
             case "add":
                 addInfo(request, response);
                 break;
@@ -52,6 +51,9 @@ public class StudentServlet extends HttpServlet
             case "updView":
                 openUpdView(request, response);
                 break;
+            default:
+                pageInfo(request, response);
+                break;
         }
     }
 
@@ -66,18 +68,28 @@ public class StudentServlet extends HttpServlet
      */
     public void addInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
-        String name = request.getParameter("name");
-        String sex = request.getParameter("sex");
-        int gId = Integer.parseInt(request.getParameter("gid"));
+        String name = Params.toStr(request.getParameter("name"));
+
+        String sex = Params.toStr(request.getParameter("sex"));
+
+        Integer classId = Params.toInteger(request.getParameter("gid"));
+
+        if (name.isEmpty() || sex.isEmpty() || classId == null)
+        {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "学生信息不完整");
+
+            return;
+        }
 
         Student student = new Student();
+
         student.setName(name);
         student.setSex(sex);
-        student.setClassId(gId);
+        student.setClassId(classId);
 
         studentService.add(student);
 
-        response.sendRedirect("/stuscore/student?action=page&pageIndex=1&pageSize=10");
+        Web.redirect(request, response, "/student?action=page&pageIndex=1&pageSize=10");
     }
 
     /**
@@ -85,19 +97,37 @@ public class StudentServlet extends HttpServlet
      */
     public void updInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
-        int id = Integer.parseInt(request.getParameter("id"));
-        String name = request.getParameter("name");
-        String sex = request.getParameter("sex");
-        int gId = Integer.parseInt(request.getParameter("gid"));
+        Integer id = Params.toInteger(request.getParameter("id"));
+
+        String name = Params.toStr(request.getParameter("name"));
+
+        String sex = Params.toStr(request.getParameter("sex"));
+
+        Integer classId = Params.toInteger(request.getParameter("gid"));
+
+        if (id == null || name.isEmpty() || sex.isEmpty() || classId == null)
+        {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "学生信息不完整");
+
+            return;
+        }
 
         Student student = studentService.getOne(id);
+
+        if (student == null)
+        {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "学生不存在");
+
+            return;
+        }
+
         student.setName(name);
         student.setSex(sex);
-        student.setClassId(gId);
+        student.setClassId(classId);
 
         studentService.update(student);
 
-        response.sendRedirect("/stuscore/student?action=page&pageIndex=1&pageSize=10");
+        Web.redirect(request, response, "/student?action=page&pageIndex=1&pageSize=10");
     }
 
     /**
@@ -105,13 +135,27 @@ public class StudentServlet extends HttpServlet
      */
     public void delInfo(HttpServletRequest request, HttpServletResponse response) throws IOException
     {
-        int id = Integer.parseInt(request.getParameter("id"));
+        Integer id = Params.toInteger(request.getParameter("id"));
+
+        if (id == null)
+        {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "缺少参数 id");
+
+            return;
+        }
 
         Student student = studentService.getOne(id);
 
+        if (student == null)
+        {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "学生不存在");
+
+            return;
+        }
+
         studentService.delete(student);
 
-        response.sendRedirect("/stuscore/student?action=page&pageIndex=1&pageSize=10");
+        Web.redirect(request, response, "/student?action=page&pageIndex=1&pageSize=10");
     }
 
     /**
@@ -119,18 +163,31 @@ public class StudentServlet extends HttpServlet
      */
     public void pageInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        int pageIndex = Integer.parseInt(request.getParameter("pageIndex"));
-        int pageSize = Integer.parseInt(request.getParameter("pageSize"));
-        String name = request.getParameter("name");
+        int pageIndex = Params.toInt(request.getParameter("pageIndex"), 1);
+
+        int pageSize = Params.toInt(request.getParameter("pageSize"), 10);
+
+        if (pageIndex < 1)
+        {
+            pageIndex = 1;
+        }
+
+        if (pageSize < 1 || pageSize > 100)
+        {
+            pageSize = 10;
+        }
+
+        String name = Params.toStr(request.getParameter("name"));
 
         Page page;
-        if (name != null && !name.equals(""))
+
+        if (name.isEmpty())
         {
-            page = studentService.getPageStudent(pageIndex, pageSize, name);
+            page = studentService.getPageStudent(pageIndex, pageSize);
         }
         else
         {
-            page = studentService.getPageStudent(pageIndex, pageSize);
+            page = studentService.getPageStudent(pageIndex, pageSize, name);
         }
 
         request.setAttribute("page", page);
@@ -143,9 +200,9 @@ public class StudentServlet extends HttpServlet
      */
     public void openAddView(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        List<Classroom> classrooms = gradeService.getGrades();
+        List<Classroom> classes = classService.getClasses();
 
-        request.setAttribute("grades", classrooms);
+        request.setAttribute("classes", classes);
 
         request.getRequestDispatcher("/pages/student/add.jsp").forward(request, response);
     }
@@ -155,13 +212,25 @@ public class StudentServlet extends HttpServlet
      */
     public void openUpdView(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        int id = Integer.parseInt(request.getParameter("id"));
+        Integer id = Params.toInteger(request.getParameter("id"));
+
+        if (id == null)
+        {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "缺少参数 id");
+
+            return;
+        }
 
         Student student = studentService.getOne(id);
 
-        List<Classroom> classrooms = gradeService.getGrades();
+        if (student == null)
+        {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "学生不存在");
 
-        request.setAttribute("grades", classrooms);
+            return;
+        }
+
+        request.setAttribute("classes", classService.getClasses());
 
         request.setAttribute("student", student);
 

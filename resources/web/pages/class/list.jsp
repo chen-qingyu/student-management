@@ -20,10 +20,18 @@
 						/
 					</span>
 					<span class="main-nav-this">
-						考试科目管理
+						班级信息管理
 					</span>
 				</div>
 			</div>
+			
+			<c:if test="${param.msg == 'busy'}">
+			<div class="panel">
+				<div class="panel-desc">
+					<span style="color:red">该班级下仍有学生或考试，无法删除。</span>
+				</div>
+			</div>
+			</c:if>
 			
 			<div class="panel">
 				<div class="panel-title">
@@ -33,7 +41,7 @@
 					<form action="" class="search">
 						<div>
 							<span class="search-label">
-								科目名称:
+								班级名称:
 							</span>
 							<input type="text" class="search-input"/>
 						</div>
@@ -57,7 +65,9 @@
 						<thead>
 							<tr>
 								<td>编号</td>
-								<td>科目名</td>
+								<td>学院</td>
+								<td>年级</td>
+								<td>班级</td>
 								<td>处理</td>
 							</tr>
 						</thead>
@@ -65,7 +75,9 @@
 							<c:forEach var="data" items="${page.data}" varStatus="index">
 								<tr>
 									<td>${index.index  + 1}</td>
-									<td>${data.name}</td>
+									<td>${data.college}</td>
+									<td>${data.grade}</td>
+									<td>${data.classroom}</td>
 									<td>
 										<button value="${data.id}" class="btn btn-edit" type="button">
 											<span  class="fa fa-pencil"></span>
@@ -90,12 +102,12 @@
 						<c:choose>
 							<c:when test="${index == page.pageIndex}">
 								<li class="page-panel-this">
-									<a href="/stuscore/project?action=page&pageIndex=${index}&pageSize=${page.pageSize}">${index}</a>
+									<a href="/stuscore/class?action=page&pageIndex=${index}&pageSize=${page.pageSize}">${index}</a>
 								</li>
 							</c:when>
 							<c:otherwise>
 								<li>
-									<a href="/stuscore/project?action=page&pageIndex=${index}&pageSize=${page.pageSize}">${index}</a>
+									<a href="/stuscore/class?action=page&pageIndex=${index}&pageSize=${page.pageSize}">${index}</a>
 								</li>
 							</c:otherwise>
 						</c:choose>
@@ -121,13 +133,13 @@
 				
 				var qryText = $(".search-input").val();
 				
-				window.location.href = "/stuscore/project?action=page&pageIndex=1&pageSize=10&name=" + qryText;
+				window.location.href = "/stuscore/class?action=page&pageIndex=1&pageSize=10&name=" + qryText;
 			});
 			
 			// 添加按钮绑定
 			$(".btn-add").on("click", function(e){
 				
-				window.location.href = "/stuscore/pages/project/add.jsp";
+				window.location.href = "/stuscore/pages/class/add.jsp";
 			});
 			
 			// 修改按钮绑定
@@ -135,7 +147,7 @@
 				
 				var id = $(this).attr("value");
 
-				window.location.href = "/stuscore/project?action=info&id=" + id;
+				window.location.href = "/stuscore/class?action=info&id=" + id;
 			});
 			
 			// 删除按钮绑定
@@ -143,7 +155,7 @@
 				
 				var id = $(this).prop("value");
 				
-				window.location.href = "/stuscore/project?action=del&id=" + id;
+				window.location.href = "/stuscore/class?action=del&id=" + id;
 			});
 		});
 	</script>

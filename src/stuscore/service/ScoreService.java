@@ -1,5 +1,6 @@
 package stuscore.service;
 
+import stuscore.comm.Params;
 import stuscore.dao.ScoreDao;
 import stuscore.model.Score;
 
@@ -8,6 +9,10 @@ import stuscore.model.Score;
  */
 public class ScoreService
 {
+    private static final double MIN_SCORE = 0;
+
+    private static final double MAX_SCORE = 100;
+
     private final ScoreDao scoreDao = new ScoreDao();
 
     public void add(Score score)
@@ -25,15 +30,36 @@ public class ScoreService
         scoreDao.delete(score);
     }
 
+    /**
+     * 批量保存成绩：空值表示删除，非法值（非数字或超出 0~100）忽略不改
+     */
     public void editScore(String[] sIds, String[] scores, int eId)
     {
+        if (sIds == null || scores == null || sIds.length != scores.length)
+        {
+            return;
+        }
+
         for (int i = 0; i < sIds.length; i++)
         {
-            int sId = Integer.parseInt(sIds[i]);
+            Integer sId = Params.toInteger(sIds[i]);
 
-            boolean empty = scores[i] == null || scores[i].equals("");
+            if (sId == null)
+            {
+                continue;
+            }
 
-            double score = empty ? 0 : Double.parseDouble(scores[i]);
+            String raw = Params.toStr(scores[i]);
+
+            boolean empty = raw.isEmpty();
+
+            Double score = parse(raw);
+
+            if (!empty && score == null)
+            {
+                // 非法分数：保持原值不动
+                continue;
+            }
 
             Score temp = getScore(sId, eId);
 
@@ -62,7 +88,6 @@ public class ScoreService
                 scoreDao.update(temp);
             }
         }
-
     }
 
     public Score getScore(int sId, int eId)
@@ -70,8 +95,25 @@ public class ScoreService
         return scoreDao.qryScore(sId, eId);
     }
 
-    public Score getOne(int id)
+    /**
+     * 解析分数，非法或越界返回 null
+     */
+    private Double parse(String raw)
     {
-        return null;
+        try
+        {
+            double value = Double.parseDouble(raw);
+
+            if (value < MIN_SCORE || value > MAX_SCORE)
+            {
+                return null;
+            }
+
+            return value;
+        }
+        catch (NumberFormatException e)
+        {
+            return null;
+        }
     }
 }

@@ -86,7 +86,7 @@ public class SubjectDao extends BaseDao
         return subject;
     }
 
-    public Page qryEProjects(int pageIndex, int pageSize)
+    public Page qrySubjects(int pageIndex, int pageSize)
     {
         Page page = new Page();
 
@@ -106,7 +106,7 @@ public class SubjectDao extends BaseDao
         return page;
     }
 
-    public Page qryEProjects(int pageIndex, int pageSize, String name)
+    public Page qrySubjects(int pageIndex, int pageSize, String name)
     {
         Page page = new Page();
 
@@ -128,7 +128,7 @@ public class SubjectDao extends BaseDao
         return page;
     }
 
-    public List<Subject> qryEProjects()
+    public List<Subject> qrySubjects()
     {
         String sql = "SELECT id, name FROM subject";
 

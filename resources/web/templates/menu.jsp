@@ -12,13 +12,13 @@
 				</li>
 				<li>
 					<span class="fa fa-book"></span>
-					<a href="/stuscore/project?action=page&pageIndex=1&pageSize=10">考试科目管理</a>
+					<a href="/stuscore/subject?action=page&pageIndex=1&pageSize=10">考试科目管理</a>
 				</li>
 			</c:when>
 			<c:when test="${user.type == 1}">
 				<li>
 					<span class="fa fa-building-o"></span>
-					<a href="/stuscore/grade?action=page&pageIndex=1&pageSize=10">年级信息管理</a>
+					<a href="/stuscore/class?action=page&pageIndex=1&pageSize=10">班级信息管理</a>
 				</li>
 				<li>
 					<span class="fa fa-child"></span>

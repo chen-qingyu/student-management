@@ -55,14 +55,14 @@
 			
 			<div class="panel">
 				<div class="panel-desc">
-					<form class="form-edit" action="/stuscore/exam?action=add" method="post">
+					<form class="form-edit" onsubmit="return false;">
 						<table class="table-data">
 							<thead>
 								<tr>
 									<td>编号</td>
 									<td>学生姓名</td>
 									<td>学生性别</td>
-									<td>所在年级</td>
+									<td>所在班级</td>
 									<td>考试成绩</td>
 								</tr>
 							</thead>
@@ -74,7 +74,7 @@
 										<td>${student.sex}</td>
 										<td>${student.class_name}</td>
 										<td>
-											<input type="text" name="score"  value="${student.score == null ? '未录入' : student.score}"/>
+											<input type="number" name="score" min="0" max="100" step="0.1" placeholder="未录入" value="${student.score == null ? '' : student.score}"/>
 											<input type="hidden" name="sid" value="${student.id}"/>
 										</td>
 									</tr>
@@ -112,25 +112,7 @@
 				    gId = $("input[name=gid]").val(),
 				    eId = $("input[name=eid]").val();
 				
-				window.location.href =  "/stuscore/exam?action=scoreView&gId=" + gId + "&eId=" + eId + "&name=" + qryText;
-			});
-			
-			$("table td input[name=score]").on("focus", function(){
-				
-				var val = $(this).val();
-				
-				if(val == "未录入"){
-					$(this).val("");
-				}
-			});
-			
-			$("table td input[name=score]").on("blur", function(){
-				
-				var val = $(this).val();
-				
-				if(val == ""){
-					$(this).val("未录入");
-				}
+				window.location.href =  "/stuscore/exam?action=scoreView&gId=" + gId + "&eId=" + eId + "&name=" + encodeURIComponent(qryText);
 			});
 			
 			$(".editscore").on("click", function(){
@@ -139,26 +121,41 @@
 					scores = new Array(),
 					eId = $("input[name=eid]").val();
 				
+				var invalid = false;
+				
 				$("table tr").each(function(i, item){
 					
-					var sid = $(item).find("input[name=sid]").val(),
-						score = $(item).find("input[name=score]").val();
+					var sid = $(item).find("input[name=sid]").val();
 					
-					if(!isNaN(score)){
-						sIds.push(sid);
-						scores.push(score);
+					if(!sid){
+						return;
 					}
+					
+					var score = $(item).find("input[name=score]").val();
+					
+					if(score !== "" && (isNaN(score) || Number(score) < 0 || Number(score) > 100)){
+						invalid = true;
+					}
+					
+					sIds.push(sid);
+					scores.push(score);
 				});
 				
+				if(invalid){
+					alert("成绩必须是 0 到 100 之间的数字");
+					return;
+				}
+				
 				$.ajax({
-					url: "http://localhost:8080/stuscore/score",
+					url: "${pageContext.request.contextPath}/score",
+					type: "post",
 					data: {
 						action: "edit",
 						sIds: sIds,
 						scores: scores,
 						eId: eId
 					},
-					success: function(data){
+					success: function(){
 						
 						window.location.href="/stuscore/exam?action=page&pageIndex=1&pageSize=10";
 					}

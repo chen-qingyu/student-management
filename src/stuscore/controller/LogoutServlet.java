@@ -1,5 +1,7 @@
 package stuscore.controller;
 
+import stuscore.comm.Web;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -16,9 +18,9 @@ public class LogoutServlet extends HttpServlet
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
     {
-        request.getSession().removeAttribute("user");
+        request.getSession().invalidate();
 
-        response.sendRedirect("/stuscore/login.jsp");
+        Web.redirect(request, response, "/login.jsp");
     }
 
     @Override

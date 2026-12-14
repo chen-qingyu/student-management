@@ -20,7 +20,7 @@
 						/
 					</span>
 					<span class="main-nav-active">
-						<a href="/stuscore/project?action=page&pageIndex=1&pageSize=10">考试科目管理</a>
+						<a href="/stuscore/subject?action=page&pageIndex=1&pageSize=10">考试科目管理</a>
 					</span>
 					<span class="main-nav-sep">
 						/
@@ -33,7 +33,7 @@
 			
 			<div class="panel">
 				<div class="panel-desc">
-					<form class="form-edit" action="/stuscore/project?action=add" method="post">
+					<form class="form-edit" action="/stuscore/subject?action=add" method="post">
 						<div class="form-input">
 							<span>
 								科目名称

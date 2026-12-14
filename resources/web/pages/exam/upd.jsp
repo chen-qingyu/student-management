@@ -39,13 +39,13 @@
 								考试班级
 							</span>
 							<select name="gId">
-								<c:forEach var="grade" items="${grades}">
+								<c:forEach var="classroom" items="${classes}">
 									<c:choose>
-										<c:when test="${grade.id == exam.classId}">
-											<option value="${grade.id}" selected="selected">${grade.displayName}</option>
+										<c:when test="${classroom.id == exam.classId}">
+											<option value="${classroom.id}" selected="selected">${classroom.displayName}</option>
 										</c:when>
 										<c:otherwise>
-											<option value="${grade.id}">${grade.displayName}</option>
+											<option value="${classroom.id}">${classroom.displayName}</option>
 										</c:otherwise>
 									</c:choose>
 								</c:forEach>
@@ -56,13 +56,13 @@
 								考试科目
 							</span>
 							<select name="epId">
-								<c:forEach var="project" items="${projects}">
+								<c:forEach var="subject" items="${subjects}">
 									<c:choose>
-										<c:when test="${project.id == exam.subjectId}">
-											<option value="${project.id}"  selected="selected">${project.name}</option>
+										<c:when test="${subject.id == exam.subjectId}">
+											<option value="${subject.id}"  selected="selected">${subject.name}</option>
 										</c:when>
 										<c:otherwise>
-											<option value="${project.id}">${project.name}</option>
+											<option value="${subject.id}">${subject.name}</option>
 										</c:otherwise>
 									</c:choose>
 								</c:forEach>
