@@ -2,7 +2,7 @@
     pageEncoding="UTF-8"%>
 <div class="top">
 	<h2 class="top-logo">
-		<a href="#">学生成绩管理系统</a>
+		<a href="#">学生信息管理系统</a>
 	</h2>
 
 	<div class="top-user">

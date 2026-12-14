@@ -4,11 +4,11 @@
 <!DOCTYPE html>
 <html lang="zh">
 	<meta charset="UTF-8">
-	<title>登录 - 学生成绩管理系统</title>
+	<title>登录 - 学生信息管理系统</title>
 	<link rel="stylesheet" href="/stuscore/css/login.css"/>
 <body>
 	<div class="login-win">
-		<h2>学生成绩管理系统</h2>
+		<h2>学生信息管理系统</h2>
 		<div class="login-form">
 			<form action="/stuscore/login" method="post">
 				<div class="form-input">
