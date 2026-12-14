@@ -99,9 +99,9 @@ CREATE TABLE IF NOT EXISTS user (
 );
 
 INSERT INTO user (id, username, password, type) VALUES
-    (1, '管理员张老师', '123456', 0),
-    (2, '杨丽老师', '123456', 1),
-    (3, '刘远社老师', '123456', 1),
-    (4, '王术群老师', '123456', 1),
-    (5, '王欣强', '123456', 1),
-    (6, '杨悦老师', '123456', 1);
+    (1, '管理员张老师', 'pbkdf2$sha256$100000$JximDu+MtqXw5HhXbIwtdw==$Fh13u3T1MBwAYpW/Wxul11GZtyKF55Mp0Wez6Nm62aU=', 0),
+    (2, '杨丽老师', 'pbkdf2$sha256$100000$fsT0tigi8bBh53oWyMCEAA==$rmZ9MoV46U6TgvfxiAoo5v1tipaFLFA9rU1adNFH9wo=', 1),
+    (3, '刘远社老师', 'pbkdf2$sha256$100000$84073i3IwDDxQg5VhHWOPw==$xqqZk+wzwK+gRC4r1wGfXCZwf6T+QdwClcbfeFbV6ak=', 1),
+    (4, '王术群老师', 'pbkdf2$sha256$100000$ol+YYUpMj0qKMMYvmcKtaA==$Rj4HrR+GpwFaKkB4yzEMLtqGkoUYp5jCVp/OhvNv7xg=', 1),
+    (5, '王欣强', 'pbkdf2$sha256$100000$zZIpIHlScB13wEkcbQdoBQ==$IKohvt1Os313NUXZKsUK5cpLnKV3hgeTyzubahb9uxc=', 1),
+    (6, '杨悦老师', 'pbkdf2$sha256$100000$tH78nt6I5df0DnXaesnTKg==$O3vG8r+NqlPkAwbNxQXDYav3hs8a1rvlgKgAb+BhvjM=', 1);

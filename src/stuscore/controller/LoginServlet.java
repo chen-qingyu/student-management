@@ -1,5 +1,6 @@
 package stuscore.controller;
 
+import stuscore.comm.Password;
 import stuscore.model.User;
 import stuscore.service.UserService;
 
@@ -28,7 +29,7 @@ public class LoginServlet extends HttpServlet
 
         User user = userService.getUserByName(userName);
 
-        if (user == null || !user.getPassword().equals(passWord))
+        if (user == null || !Password.verify(passWord, user.getPassword()))
         {
             request.setAttribute("error", "账号或密码错误");
             request.getRequestDispatcher("/login.jsp").forward(request, response);

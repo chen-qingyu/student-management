@@ -1,5 +1,6 @@
 package stuscore.controller;
 
+import stuscore.comm.Password;
 import stuscore.model.User;
 import stuscore.service.UserService;
 
@@ -70,7 +71,7 @@ public class InfoServlet extends HttpServlet
 
         User user = (User) request.getSession().getAttribute("user");
 
-        if (oldPwd.equals(user.getPassword()))
+        if (Password.verify(oldPwd, user.getPassword()))
         {
             user.setPassword(newPwd);
 

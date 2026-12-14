@@ -1,6 +1,7 @@
 package stuscore.service;
 
 import stuscore.comm.Page;
+import stuscore.comm.Password;
 import stuscore.dao.UserDao;
 import stuscore.model.User;
 
@@ -13,11 +14,18 @@ public class UserService
 
     public void add(User user)
     {
+        user.setPassword(Password.hash(user.getPassword()));
+
         userDao.add(user);
     }
 
     public void update(User user)
     {
+        if (!Password.isHashed(user.getPassword()))
+        {
+            user.setPassword(Password.hash(user.getPassword()));
+        }
+
         userDao.update(user);
     }
 
